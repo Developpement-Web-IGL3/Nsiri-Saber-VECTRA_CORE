@@ -137,7 +137,7 @@ export class LoginPage {
     this.loading.set(true);
     this.auth.login(this.loginForm.controls.identifier.value, this.loginForm.controls.password.value)
       .pipe(finalize(() => this.loading.set(false)))
-      .subscribe({ next: () => void this.router.navigateByUrl('/overview'), error: (error: Error) => this.error.set(error.message) });
+      .subscribe({ next: (session) => void this.router.navigateByUrl(session.user.role === 'ADMIN' ? '/admin' : '/overview'), error: (error: Error) => this.error.set(error.message) });
   }
 
   submitRegistration(): void {
@@ -149,7 +149,7 @@ export class LoginPage {
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (result) => {
-          if (result.token) void this.router.navigateByUrl('/overview');
+          if (result.token) void this.router.navigateByUrl(result.user.role === 'ADMIN' ? '/admin' : '/overview');
           else this.message.set('Votre demande est enregistrée. Vous pourrez vous connecter après activation de votre compte.');
         },
         error: (error: Error) => this.error.set(error.message),
