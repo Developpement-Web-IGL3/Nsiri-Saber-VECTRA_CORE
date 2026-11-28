@@ -28,6 +28,23 @@ model Company {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   users     User[]
+  countries Country[]
+}
+
+model Country {
+  id                         Int      @id @default(autoincrement())
+  companyId                  Int
+  nomPays                    String   @db.VarChar(100)
+  codeIso                    String   @db.Char(2)
+  taxeDouanierePourcentage   Float
+  directeurZone              String   @db.VarChar(120)
+  budgetInfrastructure      Float
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
+  company                    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, codeIso])
+  @@index([companyId, nomPays])
 }
 
 model User {

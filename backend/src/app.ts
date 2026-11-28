@@ -5,6 +5,7 @@ import { env } from "./config/env.js";
 import { healthRouter } from "./modules/platform/http/health.routes.js";
 import { authRouter, identityErrorHandler } from "./modules/identity/http/auth.routes.js";
 import { adminRouter } from "./modules/admin/http/admin.routes.js";
+import { countryRouter } from "./modules/countries/http/country.routes.js";
 import { openApiDocument, swaggerUiMiddleware } from "./modules/platform/http/openapi.js";
 
 export const app = express();
@@ -16,6 +17,7 @@ app.use(express.json({ limit: "64kb" }));
 app.use("/health/", healthRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/admin", adminRouter);
+app.use("/api/countries", countryRouter);
 app.get("/swagger.json", (_request, response) => response.json(openApiDocument));
 app.use("/swagger", swaggerUiMiddleware);
 
