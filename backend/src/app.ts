@@ -7,6 +7,7 @@ import { authRouter, identityErrorHandler } from "./modules/identity/http/auth.r
 import { adminRouter } from "./modules/admin/http/admin.routes.js";
 import { countryRouter } from "./modules/countries/http/country.routes.js";
 import { warehouseRouter } from "./modules/warehouses/http/warehouse.routes.js";
+import { shipmentRouter } from "./modules/shipments/http/shipment.routes.js";
 import { openApiDocument, swaggerUiMiddleware } from "./modules/platform/http/openapi.js";
 
 export const app = express();
@@ -20,6 +21,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/countries", countryRouter);
 app.use("/api/warehouses", warehouseRouter);
+app.use("/api/shipments", shipmentRouter);
 app.get("/swagger.json", (_request, response) => response.json(openApiDocument));
 app.use("/swagger", swaggerUiMiddleware);
 

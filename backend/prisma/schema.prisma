@@ -20,6 +20,13 @@ enum UserStatus {
   SUSPENDU
 }
 
+enum ShipmentStatus {
+  EN_PREPARATION
+  EN_TRANSIT
+  DEDOUANEMENT
+  LIVRE
+}
+
 model Company {
   id         Int         @id @default(autoincrement())
   nom        String      @db.VarChar(120)
@@ -30,6 +37,7 @@ model Company {
   users      User[]
   countries  Country[]
   warehouses Warehouse[]
+  shipments  Shipment[]
 }
 
 model Country {
@@ -65,9 +73,34 @@ model Warehouse {
   company          Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
   pays             Country         @relation(fields: [paysId, companyId], references: [id, companyId], onDelete: Restrict, onUpdate: Cascade)
   userAssignments  UserWarehouse[]
+  departures       Shipment[]      @relation("ShipmentDeparture")
+  arrivals         Shipment[]      @relation("ShipmentArrival")
 
   @@unique([id, companyId])
   @@index([companyId, paysId, archivee])
+}
+
+model Shipment {
+  id                 Int            @id @default(autoincrement())
+  companyId          Int
+  referenceCargaison String         @db.VarChar(80)
+  entrepotDepartId   Int
+  entrepotArriveeId  Int
+  valeurMarchandise  Float
+  volumeUnites       Int
+  statut             ShipmentStatus @default(EN_PREPARATION)
+  dateExpedition     DateTime       @default(now())
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  company            Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  entrepotDepart     Warehouse      @relation("ShipmentDeparture", fields: [entrepotDepartId, companyId], references: [id, companyId], onDelete: Restrict, onUpdate: Cascade)
+  entrepotArrivee    Warehouse      @relation("ShipmentArrival", fields: [entrepotArriveeId, companyId], references: [id, companyId], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([companyId, referenceCargaison])
+  @@index([companyId, statut])
+  @@index([companyId, entrepotDepartId])
+  @@index([companyId, entrepotArriveeId])
+  @@index([companyId, dateExpedition])
 }
 
 model UserWarehouse {

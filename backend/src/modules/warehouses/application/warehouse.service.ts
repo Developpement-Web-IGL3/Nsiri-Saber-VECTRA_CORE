@@ -95,9 +95,23 @@ export async function updateWarehouse(id: number, companyId: number, input: Upda
 }
 
 export async function archiveWarehouse(id: number, companyId: number) {
-  const result = await prisma.warehouse.updateMany({ where: { id, companyId, archivee: false }, data: { archivee: true } });
-  if (!result.count) throw new IdentityError(404, "WAREHOUSE_NOT_FOUND", "Entrepôt introuvable.");
-  return { id, archivee: true };
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const warehouse = await tx.warehouse.findFirst({ where: { id, companyId, archivee: false }, select: { id: true } });
+      if (!warehouse) throw new IdentityError(404, "WAREHOUSE_NOT_FOUND", "Entrepôt introuvable.");
+      const activeShipments = await tx.shipment.count({
+        where: { companyId, statut: { not: "LIVRE" }, OR: [{ entrepotDepartId: id }, { entrepotArriveeId: id }] },
+      });
+      if (activeShipments) throw new IdentityError(409, "WAREHOUSE_HAS_ACTIVE_SHIPMENTS", "Cet entrepôt est lié à des expéditions en cours.");
+      await tx.warehouse.update({ where: { id }, data: { archivee: true } });
+      return { id, archivee: true };
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
+      throw new IdentityError(409, "WAREHOUSE_CONFLICT", "L'entrepôt a changé pendant l'opération. Rechargez puis réessayez.");
+    }
+    throw error;
+  }
 }
 
 async function assertAssignableWarehouse(tx: Prisma.TransactionClient, warehouseId: number, companyId: number) {
@@ -127,10 +141,4 @@ export async function setWarehouseAssignments(warehouseId: number, companyId: nu
     if (userIds.length) await tx.userWarehouse.createMany({ data: userIds.map((userId) => ({ userId, warehouseId })) });
     return { warehouseId, userIds };
   }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
-}
-
-export async function listWarehouseShipmentsPlaceholder(warehouseId: number, companyId: number, user: AuthenticatedUser) {
-  // Shipment records are introduced by F05; keep this route tenant and scope checked until then.
-  await getWarehouse(warehouseId, companyId, user);
-  return [];
 }
