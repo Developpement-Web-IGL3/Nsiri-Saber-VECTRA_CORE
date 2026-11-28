@@ -10,6 +10,11 @@ export const routes: Routes = [
   { path: "login", loadComponent: () => import("./pages/login-page").then((module) => module.LoginPage) },
   { path: "admin", canActivate: [adminGuard], loadComponent: () => import("./pages/admin-page").then((module) => module.AdminPage) },
   { path: "pays", canActivate: [tenantGuard], loadComponent: () => import("./pages/countries-page").then((module) => module.CountriesPage) },
+  { path: "entrepots", canActivate: [tenantGuard], loadComponent: () => import("./pages/warehouses-page").then((module) => module.WarehousesPage) },
+  { path: "entrepots/:warehouseId", canActivate: [tenantGuard], loadComponent: () => import("./pages/warehouse-detail-page").then((module) => module.WarehouseDetailPage) },
+  { path: "pays/:paysId/entrepots", canActivate: [tenantGuard], loadComponent: () => import("./pages/warehouses-page").then((module) => module.WarehousesPage) },
+  { path: "pays/:paysId/entrepots/nouveau", canActivate: [companyRoleGuard], loadComponent: () => import("./pages/warehouse-form-page").then((module) => module.WarehouseFormPage), canDeactivate: [unsavedChangesGuard] },
+  { path: "pays/:paysId/entrepots/:warehouseId/modifier", canActivate: [companyRoleGuard], loadComponent: () => import("./pages/warehouse-form-page").then((module) => module.WarehouseFormPage), canDeactivate: [unsavedChangesGuard] },
   { path: "pays/nouveau", canActivate: [companyRoleGuard], loadComponent: () => import("./pages/country-form-page").then((module) => module.CountryFormPage), canDeactivate: [unsavedChangesGuard] },
   { path: "pays/:paysId/modifier", canActivate: [companyRoleGuard], loadComponent: () => import("./pages/country-form-page").then((module) => module.CountryFormPage), canDeactivate: [unsavedChangesGuard] },
   {

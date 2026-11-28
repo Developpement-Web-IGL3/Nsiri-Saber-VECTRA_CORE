@@ -7,7 +7,8 @@ import {
   createCountrySchema,
   updateCountrySchema,
 } from "../domain/country.schemas.js";
-import { createCountry, deleteCountry, getCountry, listCountries, listCountryWarehousesPlaceholder, updateCountry } from "../application/country.service.js";
+import { createCountry, deleteCountry, getCountry, listCountries, updateCountry } from "../application/country.service.js";
+import { listWarehousesByCountry } from "../../warehouses/application/warehouse.service.js";
 
 export const countryRouter = Router();
 countryRouter.use(requireAuth);
@@ -16,6 +17,12 @@ function companyIdFor(response: Response): number {
   const user = response.locals.authUser as AuthenticatedUser | undefined;
   if (!user?.companyId) throw new IdentityError(403, "COMPANY_REQUIRED", "Un compte d’entreprise est requis.");
   return user.companyId;
+}
+
+function authenticatedUserFor(response: Response): AuthenticatedUser {
+  const user = response.locals.authUser as AuthenticatedUser | undefined;
+  if (!user?.companyId) throw new IdentityError(403, "COMPANY_REQUIRED", "Un compte d’entreprise est requis.");
+  return user;
 }
 
 countryRouter.get("/", requireRoles("PDG", "CHEF_EQUIPE", "EMPLOYE"), async (_request, response, next) => {
@@ -31,7 +38,10 @@ countryRouter.post("/", requireRoles("PDG"), async (request, response, next) => 
 countryRouter.get("/:countryId/warehouses", requireRoles("PDG", "CHEF_EQUIPE", "EMPLOYE"), async (request, response, next) => {
   const parsed = countryWarehousesParamsSchema.safeParse(request.params);
   if (!parsed.success) return response.status(400).json({ error: { code: "VALIDATION_ERROR", message: "Identifiant invalide.", details: parsed.error.flatten() } });
-  try { response.json(await listCountryWarehousesPlaceholder(parsed.data.countryId, companyIdFor(response))); } catch (error) { next(error); }
+  try {
+    const user = authenticatedUserFor(response);
+    response.json(await listWarehousesByCountry(parsed.data.countryId, user.companyId!, user));
+  } catch (error) { next(error); }
 });
 
 countryRouter.get("/:id", requireRoles("PDG", "CHEF_EQUIPE", "EMPLOYE"), async (request, response, next) => {
