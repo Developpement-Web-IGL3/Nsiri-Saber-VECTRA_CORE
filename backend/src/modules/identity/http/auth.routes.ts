@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type ErrorRequestHandler } from "express";
 import rateLimit from "express-rate-limit";
 import { loginSchema, registerSchema } from "../domain/auth.schemas.js";
 import { IdentityError, listSignupCompanies, login, register } from "../application/identity.service.js";
@@ -23,7 +23,7 @@ authRouter.post("/login", loginLimit, async (request, response, next) => {
   try { response.json(await login(parsed.data)); } catch (error) { next(error); }
 });
 
-export function identityErrorHandler(error: unknown, _request: unknown, response: { status: (code: number) => { json: (body: unknown) => void } }, next: (error?: unknown) => void) {
+export const identityErrorHandler: ErrorRequestHandler = (error, _request, response, next) => {
   if (error instanceof IdentityError) return response.status(error.status).json({ error: { code: error.code, message: error.message } });
   next(error);
-}
+};

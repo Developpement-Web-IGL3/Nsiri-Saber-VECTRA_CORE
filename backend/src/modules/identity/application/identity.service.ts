@@ -28,7 +28,7 @@ const issueToken = (user: { id: number; role: string; companyId: number | null }
   jwt.sign(
     { sub: String(user.id), role: user.role, companyId: user.companyId },
     env.JWT_SECRET,
-    { algorithm: "HS256", expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions["expiresIn"] },
+    { algorithm: "HS256", expiresIn: env.JWT_EXPIRES_IN as NonNullable<jwt.SignOptions["expiresIn"]> },
   );
 
 export async function listSignupCompanies() {
