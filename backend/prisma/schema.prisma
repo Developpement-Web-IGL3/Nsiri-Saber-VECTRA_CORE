@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  PDG
+  CHEF_EQUIPE
+  EMPLOYE
+}
+
+enum UserStatus {
+  EN_ATTENTE
+  ACTIF
+  SUSPENDU
+}
+
+model Company {
+  id        Int      @id @default(autoincrement())
+  nom       String   @db.VarChar(120)
+  slug      String   @unique @db.VarChar(140)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  users     User[]
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  nomComplet   String     @db.VarChar(100)
+  username     String     @unique @db.VarChar(40)
+  email        String     @unique @db.VarChar(254)
+  passwordHash String     @db.VarChar(255)
+  role         UserRole   @default(EMPLOYE)
+  status       UserStatus @default(EN_ATTENTE)
+  companyId    Int?
+  createdAt    DateTime   @default(now())
+  company      Company?   @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, status])
+}
