@@ -8,6 +8,18 @@ export const openApiDocument = {
     description: "Platform health and logistics operations API.",
   },
   paths: {
+    "/api/dashboard/overview": {
+      get: {
+        summary: "Get tenant and site-scoped executive dashboard aggregates",
+        operationId: "getDashboardOverview",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Warehouse capacity, active shipment totals, estimated duties, status and destination distributions, and recent shipment updates" },
+          "401": { description: "Authentication required" },
+          "403": { description: "Active company account required" },
+        },
+      },
+    },
     "/health/": {
       get: {
         summary: "Check API and PostgreSQL availability",

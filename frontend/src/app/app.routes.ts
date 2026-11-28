@@ -1,5 +1,4 @@
 import { Routes } from "@angular/router";
-import { authGuard } from "./core/auth/auth.guard";
 import { adminGuard } from "./core/auth/admin.guard";
 import { companyRoleGuard } from "./core/auth/company-role.guard";
 import { unsavedChangesGuard } from "./core/auth/unsaved-changes.guard";
@@ -24,7 +23,7 @@ export const routes: Routes = [
   { path: "pays/:paysId/modifier", canActivate: [companyRoleGuard], loadComponent: () => import("./pages/country-form-page").then((module) => module.CountryFormPage), canDeactivate: [unsavedChangesGuard] },
   {
     path: "overview",
-    canActivate: [authGuard],
+    canActivate: [tenantGuard],
     loadComponent: () => import("./pages/overview-page").then((module) => module.OverviewPage),
   },
   { path: "**", redirectTo: "overview" },
