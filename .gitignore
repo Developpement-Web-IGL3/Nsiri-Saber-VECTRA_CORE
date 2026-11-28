@@ -1,0 +1,13 @@
+.agents/
+VECTRA_CORE_SPEC/
+graphify-out/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+.angular/
+.turbo/
+*.log
+backend/src/generated/prisma/
