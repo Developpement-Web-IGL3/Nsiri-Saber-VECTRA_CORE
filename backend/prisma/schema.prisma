@@ -21,43 +21,77 @@ enum UserStatus {
 }
 
 model Company {
-  id        Int      @id @default(autoincrement())
-  nom       String   @db.VarChar(120)
-  slug      String   @unique @db.VarChar(140)
-  active    Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  users     User[]
-  countries Country[]
+  id         Int         @id @default(autoincrement())
+  nom        String      @db.VarChar(120)
+  slug       String      @unique @db.VarChar(140)
+  active     Boolean     @default(true)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  users      User[]
+  countries  Country[]
+  warehouses Warehouse[]
 }
 
 model Country {
-  id                         Int      @id @default(autoincrement())
-  companyId                  Int
-  nomPays                    String   @db.VarChar(100)
-  codeIso                    String   @db.Char(2)
-  taxeDouanierePourcentage   Float
-  directeurZone              String   @db.VarChar(120)
-  budgetInfrastructure      Float
-  createdAt                  DateTime @default(now())
-  updatedAt                  DateTime @updatedAt
-  company                    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  id                       Int         @id @default(autoincrement())
+  companyId                Int
+  nomPays                  String      @db.VarChar(100)
+  codeIso                  String      @db.Char(2)
+  taxeDouanierePourcentage Float
+  directeurZone            String      @db.VarChar(120)
+  budgetInfrastructure     Float
+  createdAt                DateTime    @default(now())
+  updatedAt                DateTime    @updatedAt
+  company                  Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  warehouses               Warehouse[]
 
+  @@unique([id, companyId])
   @@unique([companyId, codeIso])
   @@index([companyId, nomPays])
 }
 
+model Warehouse {
+  id               Int             @id @default(autoincrement())
+  companyId        Int
+  paysId           Int
+  ville            String          @db.VarChar(100)
+  nomEntrepot      String          @db.VarChar(140)
+  capaciteActuelle Int             @default(0)
+  capaciteTotale   Int
+  responsableSite  String          @db.VarChar(120)
+  archivee         Boolean         @default(false)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  company          Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  pays             Country         @relation(fields: [paysId, companyId], references: [id, companyId], onDelete: Restrict, onUpdate: Cascade)
+  userAssignments  UserWarehouse[]
+
+  @@unique([id, companyId])
+  @@index([companyId, paysId, archivee])
+}
+
+model UserWarehouse {
+  userId      Int
+  warehouseId Int
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  warehouse   Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@id([userId, warehouseId])
+  @@index([warehouseId])
+}
+
 model User {
-  id           Int        @id @default(autoincrement())
-  nomComplet   String     @db.VarChar(100)
-  username     String     @unique @db.VarChar(40)
-  email        String     @unique @db.VarChar(254)
-  passwordHash String     @db.VarChar(255)
-  role         UserRole   @default(EMPLOYE)
-  status       UserStatus @default(EN_ATTENTE)
-  companyId    Int?
-  createdAt    DateTime   @default(now())
-  company      Company?   @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  id                   Int             @id @default(autoincrement())
+  nomComplet           String          @db.VarChar(100)
+  username             String          @unique @db.VarChar(40)
+  email                String          @unique @db.VarChar(254)
+  passwordHash         String          @db.VarChar(255)
+  role                 UserRole        @default(EMPLOYE)
+  status               UserStatus      @default(EN_ATTENTE)
+  companyId            Int?
+  createdAt            DateTime        @default(now())
+  company              Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  warehouseAssignments UserWarehouse[]
 
   @@index([companyId, status])
 }

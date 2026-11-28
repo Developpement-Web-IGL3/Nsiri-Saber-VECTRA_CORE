@@ -17,7 +17,6 @@ const countryFields = {
 export function listCountries(companyId: number) {
   return prisma.country.findMany({ where: { companyId }, select: countryFields, orderBy: { nomPays: "asc" } });
 }
-
 export async function createCountry(companyId: number, input: CreateCountryInput) {
   try {
     return await prisma.country.create({ data: { ...input, companyId }, select: countryFields });
@@ -65,9 +64,4 @@ export async function deleteCountry(id: number, companyId: number) {
     }
     throw error;
   }
-}
-
-export async function listCountryWarehousesPlaceholder(countryId: number, companyId: number) {
-  await getCountry(countryId, companyId);
-  return [];
 }
