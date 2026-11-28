@@ -27,6 +27,7 @@ import { WarehouseService } from '../core/warehouses/warehouse.service';
           <article class="panel"><p class="text-xs font-semibold uppercase tracking-[.14em] text-slate-500">Responsable du site</p><p class="mt-3 text-lg font-medium">{{ site.responsableSite }}</p><p class="mt-1 text-sm text-slate-500">{{ site.ville }}, {{ site.pays.nomPays }}</p></article>
           <article class="panel"><p class="text-xs font-semibold uppercase tracking-[.14em] text-slate-500">Référence géographique</p><p class="mt-3 font-mono text-lg font-medium tracking-wider">{{ site.pays.codeIso }}</p><p class="mt-1 text-sm text-slate-500">{{ site.pays.nomPays }}</p></article>
         </section>
+        <section class="panel mt-6 flex flex-wrap items-center justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[.14em] text-cyan-300">MOUVEMENTS DU SITE</p><h2 class="mt-2 text-lg font-semibold">Expéditions entrantes et sortantes</h2><p class="mt-1 text-sm text-slate-400">Consultez les cargaisons associées à cet entrepôt.</p></div><a [routerLink]="['/entrepots', site.id, 'expeditions']" class="rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-cyan-700">Voir les mouvements</a></section>
 
         @if (canManage()) {
           <section class="panel mt-6">

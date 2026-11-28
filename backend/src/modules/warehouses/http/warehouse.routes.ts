@@ -1,6 +1,8 @@
 import { Router, type Response } from "express";
 import { IdentityError } from "../../identity/application/identity.service.js";
 import { requireAuth, requireRoles, type AuthenticatedUser } from "../../identity/http/auth.middleware.js";
+import { listWarehouseShipments } from "../../shipments/application/shipment.service.js";
+import { warehouseShipmentParamsSchema, warehouseShipmentQuerySchema } from "../../shipments/domain/shipment.schemas.js";
 import {
   createWarehouseSchema,
   updateWarehouseSchema,
@@ -13,7 +15,6 @@ import {
   createWarehouse,
   getWarehouse,
   getWarehouseAssignments,
-  listWarehouseShipmentsPlaceholder,
   listWarehouses,
   setWarehouseAssignments,
   updateWarehouse,
@@ -58,11 +59,13 @@ warehouseRouter.put("/:id/assignments", requireRoles("PDG"), async (request, res
 });
 
 warehouseRouter.get("/:id/shipments", requireRoles("PDG", "CHEF_EQUIPE", "EMPLOYE"), async (request, response, next) => {
-  const parsed = warehouseIdParamsSchema.safeParse(request.params);
-  if (!parsed.success) return response.status(400).json({ error: { code: "VALIDATION_ERROR", message: "Identifiant invalide.", details: parsed.error.flatten() } });
+  const params = warehouseShipmentParamsSchema.safeParse({ warehouseId: request.params.id });
+  if (!params.success) return response.status(400).json({ error: { code: "VALIDATION_ERROR", message: "Identifiant invalide.", details: params.error.flatten() } });
+  const query = warehouseShipmentQuerySchema.safeParse(request.query);
+  if (!query.success) return response.status(400).json({ error: { code: "VALIDATION_ERROR", message: "Filtres invalides.", details: query.error.flatten() } });
   try {
     const user = userFor(response);
-    response.json(await listWarehouseShipmentsPlaceholder(parsed.data.id, user.companyId!, user));
+    response.json(await listWarehouseShipments(params.data.warehouseId, user.companyId!, user, query.data));
   } catch (error) { next(error); }
 });
 
