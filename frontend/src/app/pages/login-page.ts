@@ -23,12 +23,12 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
             <button type="button" role="tab" [attr.aria-selected]="registering()" [class.selected]="registering()" (click)="setMode(true)">Créer un compte</button>
           </div>
           @if (!registering()) {
-            <form [formGroup]="loginForm" (ngSubmit)="submitLogin()" class="login-form">
+            <form [formGroup]="loginForm" (ngSubmit)="submitLogin()" class="login-form" [attr.aria-busy]="loading()">
               <label for="identifier">Nom d’utilisateur ou e-mail</label>
               <input id="identifier" formControlName="identifier" autocomplete="username" placeholder="admin ou nom@entreprise.com" required>
               <label for="login-password">Mot de passe</label>
               <div class="password-field"><input id="login-password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" placeholder="Votre mot de passe" required><button type="button" (click)="showPassword.update(v => !v)" [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">{{ showPassword() ? 'Masquer' : 'Afficher' }}</button></div>
-              <button class="button button-primary login-submit" type="submit" [disabled]="loginForm.invalid || loading()">{{ loading() ? 'Connexion…' : 'Entrer dans mon espace' }}<span aria-hidden="true">→</span></button>
+              <button class="button button-primary login-submit" type="submit" [disabled]="loginForm.invalid || loading()"><span>{{ loading() ? 'Connexion…' : 'Entrer dans mon espace' }}</span>@if (loading()) { <span class="login-spinner" role="status" aria-label="Connexion en cours"></span> } @else { <span aria-hidden="true">→</span> }</button>
             </form>
             <div class="demo-note"><span class="demo-dot"></span><span><strong>Compte administrateur local</strong><small>Utilisez le compte système créé par seed et les identifiants configurés dans le fichier .env local.</small></span></div>
           } @else if (registered()) {
@@ -38,7 +38,7 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
               <div class="registration-success" role="status"><span aria-hidden="true">✓</span><div><strong>Demande envoyée</strong><p>Le PDG de l’entreprise doit autoriser votre compte. Vous pourrez ensuite vous connecter ici.</p><button type="button" class="text-link" (click)="setMode(false)">Retour à la connexion</button></div></div>
             }
           } @else {
-            <form [formGroup]="registerForm" (ngSubmit)="submitRegistration()" class="login-form register-form">
+            <form [formGroup]="registerForm" (ngSubmit)="submitRegistration()" class="login-form register-form" [attr.aria-busy]="loading()">
               <label for="full-name">Nom complet</label><input id="full-name" formControlName="nomComplet" autocomplete="name" placeholder="Prénom et nom" required>
               <label for="username">Nom d’utilisateur</label><input id="username" formControlName="username" autocomplete="username" placeholder="prenom.nom" required>
               <fieldset class="role-options"><legend>Je rejoins l’entreprise en tant que</legend><div class="role-choice-grid">
@@ -50,7 +50,7 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
               <label for="company">Entreprise</label><select id="company" formControlName="companyId" required><option value="">Choisir une entreprise</option>@for (company of companies(); track company.id) { <option [value]="company.id">{{ company.nom }}</option> }</select>
               @if (!companies().length && !loadingCompanies()) { <small class="field-error">Aucune entreprise disponible. Contactez l’administrateur système.</small> }
               <label for="register-password">Mot de passe <span class="label-hint">10 caractères minimum</span></label><input id="register-password" type="password" formControlName="password" autocomplete="new-password" placeholder="Créer un mot de passe" required>
-              <button class="button button-primary login-submit" type="submit" [disabled]="registerForm.invalid || loading() || !companies().length">{{ loading() ? 'Envoi…' : 'Demander un accès' }}<span aria-hidden="true">→</span></button>
+              <button class="button button-primary login-submit" type="submit" [disabled]="registerForm.invalid || loading() || !companies().length"><span>{{ loading() ? 'Envoi…' : 'Demander un accès' }}</span>@if (loading()) { <span class="login-spinner" role="status" aria-label="Envoi en cours"></span> } @else { <span aria-hidden="true">→</span> }</button>
             </form>
           }
         </div>
