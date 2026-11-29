@@ -10,7 +10,7 @@
 - [x] A05 Générer le graphe initial et son rapport Graphify. Preuve : `graphify-out/graph.json` et `graphify-out/GRAPH_REPORT.md`.
 - [x] A06 Découvrir toutes les skills disponibles. Preuve : skills listées depuis `.agents/skills/` et le catalogue de session.
 - [x] A07 Lire les skills pertinentes avant chaque étape et consigner les skills consultées. Preuve bootstrap : token-efficient-workflow, Graphify, Angular Developer, Express, Docker Compose Patterns et Docker Build Strategies.
-- [ ] A08 Vérifier les inconnues du blueprint et obtenir les décisions humaines nécessaires.
+- [ ] A08 Vérifier les inconnues du blueprint et obtenir les décisions humaines nécessaires. Audit comparé à `VECTRA_CORE_SPEC/01-inventaire-et-completude.md`, `project_spec.md` §14 et aux résultats Graphify (744 nœuds). Les inconnues restent ouvertes : données/DDL du volume SQLite historique; permissions CHEF_EQUIPE/EMPLOYE; formules KPI/droits; pagination, fuseau et audit; besoin d'exports/fichiers/notifications/intégrations; backup/restore, rotation JWT et bootstrap production; validation responsive pixel-perfect. Aucune décision métier n'a été fournie; ne pas inférer ni cocher avant validation humaine.
 - [ ] A09 Créer le nouveau dépôt avec le nom `nom-prenom-projet-angular` confirmé.
 - [ ] A10 Protéger `main` et exiger CI/review avant merge.
 
