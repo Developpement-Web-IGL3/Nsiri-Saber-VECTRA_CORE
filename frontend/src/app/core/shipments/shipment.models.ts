@@ -11,8 +11,18 @@ export interface Shipment {
   dateExpedition: string | null;
   createdAt: string;
   updatedAt: string;
-  entrepotDepart: { id: number; nomEntrepot: string; ville: string; pays: { nomPays: string; codeIso: string } };
-  entrepotArrivee: { id: number; nomEntrepot: string; ville: string; pays: { nomPays: string; codeIso: string } };
+  entrepotDepart: {
+    id: number;
+    nomEntrepot: string;
+    ville: string;
+    pays: { nomPays: string; codeIso: string };
+  };
+  entrepotArrivee: {
+    id: number;
+    nomEntrepot: string;
+    ville: string;
+    pays: { nomPays: string; codeIso: string };
+  };
 }
 
 export interface ShipmentInput {

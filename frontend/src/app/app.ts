@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
-import { Router, RouterLink, RouterOutlet } from "@angular/router";
-import { AuthService } from "./core/auth/auth.service";
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { AuthService } from './core/auth/auth.service';
 
 @Component({
-  selector: "app-root",
+  selector: 'app-root',
   imports: [RouterLink, RouterOutlet],
-  templateUrl: "./app.html",
-  styleUrl: "./app.css",
+  templateUrl: './app.html',
+  styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {

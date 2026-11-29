@@ -4,7 +4,8 @@ process.env['DATABASE_URL'] ??= 'postgresql://vectra:test@localhost:5432/vectra_
 process.env['JWT_SECRET'] ??= 'unit-test-secret-with-at-least-32-characters';
 process.env['FRONTEND_ORIGIN'] ??= 'http://localhost:4200';
 import { teamMemberParamsSchema, updateTeamMemberSchema } from './team.schemas.js';
-const { teamMemberListWhere, teamMemberUpdateWhere } = await import('../application/team.service.js');
+const { teamMemberListWhere, teamMemberUpdateWhere } =
+  await import('../application/team.service.js');
 const { requireRoles } = await import('../../identity/http/auth.middleware.js');
 
 describe('team approval request schemas', () => {
@@ -30,13 +31,21 @@ describe('team approval request schemas', () => {
   it('allows PDG requests and rejects other company roles', () => {
     const access = requireRoles('PDG');
     let allowed = false;
-    const next = () => { allowed = true; };
+    const next = () => {
+      allowed = true;
+    };
     const makeResponse = (role: 'PDG' | 'CHEF_EQUIPE') => ({
       locals: { authUser: { id: 8, role, status: 'ACTIF', companyId: 21 } },
       statusCode: 200,
       body: undefined as unknown,
-      status(code: number) { this.statusCode = code; return this; },
-      json(body: unknown) { this.body = body; return this; },
+      status(code: number) {
+        this.statusCode = code;
+        return this;
+      },
+      json(body: unknown) {
+        this.body = body;
+        return this;
+      },
     });
 
     access({} as never, makeResponse('PDG') as never, next as never);

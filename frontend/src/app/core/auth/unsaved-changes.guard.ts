@@ -4,4 +4,5 @@ export interface DirtyFormPage {
   canLeave(): boolean;
 }
 
-export const unsavedChangesGuard: CanDeactivateFn<DirtyFormPage> = (component) => component.canLeave();
+export const unsavedChangesGuard: CanDeactivateFn<DirtyFormPage> = (component) =>
+  component.canLeave();

@@ -10,7 +10,9 @@ describe('ResourceService', () => {
   let http: HttpTestingController;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
     service = TestBed.inject(ResourceService);
     http = TestBed.inject(HttpTestingController);
   });
@@ -19,18 +21,23 @@ describe('ResourceService', () => {
 
   it('lists resources using the tenant inventory endpoint', () => {
     let result: Resource[] = [];
-    service.list().subscribe((resources) => result = resources);
+    service.list().subscribe((resources) => (result = resources));
     http.expectOne({ method: 'GET', url: '/api/resources' }).flush([]);
     expect(result).toEqual([]);
   });
 
   it('creates a resource without accepting tenant identifiers in the input model', () => {
     const input: ResourceInput = {
-      nom: 'Terminal mobile', categorie: 'Informatique', description: null,
-      quantite: 1, unite: 'unité', emplacement: null, statut: 'DISPONIBLE' satisfies ResourceStatus,
+      nom: 'Terminal mobile',
+      categorie: 'Informatique',
+      description: null,
+      quantite: 1,
+      unite: 'unité',
+      emplacement: null,
+      statut: 'DISPONIBLE' satisfies ResourceStatus,
     };
     let result: Resource | undefined;
-    service.create(input).subscribe((resource) => result = resource);
+    service.create(input).subscribe((resource) => (result = resource));
     const request = http.expectOne({ method: 'POST', url: '/api/resources' });
     expect(request.request.body).toEqual(input);
     request.flush({ id: 3, companyId: 4, createdById: 7, ...input, createdAt: '', updatedAt: '' });
@@ -39,8 +46,13 @@ describe('ResourceService', () => {
 
   it('updates the full resource with PUT and deletes by tenant-scoped resource id', () => {
     const input: ResourceInput = {
-      nom: 'Terminal mobile', categorie: 'Informatique', description: null,
-      quantite: 3, unite: 'unité', emplacement: 'Bureau 2', statut: 'UTILISEE',
+      nom: 'Terminal mobile',
+      categorie: 'Informatique',
+      description: null,
+      quantite: 3,
+      unite: 'unité',
+      emplacement: 'Bureau 2',
+      statut: 'UTILISEE',
     };
     service.update(9, input).subscribe();
     const update = http.expectOne({ method: 'PUT', url: '/api/resources/9' });
@@ -48,7 +60,7 @@ describe('ResourceService', () => {
     update.flush({ id: 9, companyId: 4, createdById: 7, ...input, createdAt: '', updatedAt: '' });
 
     let deleted = false;
-    service.delete(9).subscribe(() => deleted = true);
+    service.delete(9).subscribe(() => (deleted = true));
     http.expectOne({ method: 'DELETE', url: '/api/resources/9' }).flush({ id: 9, deleted: true });
     expect(deleted).toBe(true);
   });

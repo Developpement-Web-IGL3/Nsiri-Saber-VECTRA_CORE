@@ -21,4 +21,7 @@ export interface AdminUser {
 }
 
 export type EditableUserRole = Exclude<UserRole, 'ADMIN'>;
-export interface UserDraft { role: EditableUserRole | 'ADMIN'; status: UserStatus; }
+export interface UserDraft {
+  role: EditableUserRole | 'ADMIN';
+  status: UserStatus;
+}
