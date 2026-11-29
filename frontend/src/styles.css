@@ -2,17 +2,17 @@
 
 :root {
   color-scheme: light;
-  --ink: #172337;
-  --ink-soft: #33445d;
-  --muted: #748196;
-  --muted-light: #99a4b4;
-  --line: #e7ebf0;
-  --line-strong: #dbe1e9;
-  --paper: #f4f6f8;
+  --ink: #202842;
+  --ink-soft: #3d4965;
+  --muted: #6f7b95;
+  --muted-light: #98a2b8;
+  --line: #e8eafa;
+  --line-strong: #d8def2;
+  --paper: #f8f9ff;
   --surface: #fff;
-  --indigo: #344bc4;
-  --indigo-deep: #263aab;
-  --indigo-pale: #eff2ff;
+  --indigo: #6268b8;
+  --indigo-deep: #5057a3;
+  --indigo-pale: #f0f1ff;
   --emerald: #13836d;
   --emerald-pale: #e6f5f0;
   --amber: #a8630a;
@@ -253,5 +253,55 @@ svg { display: block; }
 .team-member-actions .button { min-height: 34px; padding: 0 11px; font-size: 9px; }
 .team-empty { padding: 34px 20px; text-align: center; }
 .team-empty p { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+
+/* White, lavender and sky-blue workspace palette */
+.sidebar { border-right: 1px solid #e3e6f8; color: #35405f; background: #f1f2ff; }
+.brand { color: #27334f; }
+.brand-mark { border-color: #cad3f6; color: #4f5b9c; background: #e1e7ff; }
+.brand small, .workspace-label { color: #818ba6; }
+.role-switch button, .login-role-switch button { color: #65718c; }
+.role-switch button:hover, .role-switch button.selected { color: #3e4b83; background: #e4e9ff; }
+.main-nav a { color: #5d6883; }
+.main-nav a:hover { color: #414d87; background: #e8ebff; }
+.main-nav a.active { border-color: #d4daf8; color: #424c88; background: #e2e7ff; box-shadow: inset 3px 0 #7180cf; }
+.nav-glyph { color: #6d7bb1; }
+.network-status { border-color: #dfe4f5; }
+.network-status strong { color: #3b4865; }
+.network-status small, .profile-copy small { color: #77839d; }
+.profile-copy strong { color: #34405d; }
+.avatar { border-color: #d7def5; color: #48558d; background: #e5eaff; }
+.logout-button { border-color: #dce2f2; color: #5e6a84; background: #fff; }
+.logout-button:hover { color: #424d88; background: #e8ebff; }
+.company-chip { border-color: #dfe4f5; background: #fff; }
+.company-chip strong { color: #394661; }
+.company-chip small { color: #7b86a0; }
+.company-avatar { color: #515e9e; background: #e6eaff; }
+.nav-section-label { color: #8992ab; }
+.button-primary { border-color: #c6cdf2; color: #414a83; background: #dfe4ff; box-shadow: 0 3px 9px #7583d51c; }
+.button-primary:hover:not(:disabled) { border-color: #b7c2ee; color: #38447c; background: #d2dbff; }
+.customs-panel { border: 1px solid #dce3fb; color: #34415e; background: #edf1ff; }
+.customs-symbol { border-color: #d3dcf7; color: #5c68ae; }
+.customs-panel .eyebrow { color: #727da1; }
+.customs-panel p { color: #64708a; }
+.customs-panel .text-link { color: #505c9e; }
+.shipment-summary, .resource-summary { border-color: #dce3f7; color: #35425f; background: #edf2ff; }
+.summary-kicker, .resource-summary span { color: #6d7898; }
+.shipment-summary-mark, .resource-symbol { color: #6472ad; }
+.shipment-summary-mark span { color: #7d89a6; }
+.login-brand .brand-mark { color: #4f5b9c; }
+.login-visual { color: #2e3b5c; background: #eef2ff; }
+.login-visual::after { background: linear-gradient(135deg, #f7f8ff, #e7edff 78%); }
+.visual-grid { opacity: .38; background-image: linear-gradient(#aab9e4 1px, transparent 1px), linear-gradient(90deg, #aab9e4 1px, transparent 1px); }
+.visual-copy .eyebrow { color: #6573a9; }
+.visual-copy h2 { color: #293654; }
+.visual-copy p { color: #596987; }
+.route-line { stroke: #7c8fca; opacity: .52; }
+.route-dashed { stroke: #8d9ed0; opacity: .34; }
+.hub-halo { fill: #8c9ce1; opacity: .23; }
+.hub-dot { fill: #5d6bb3; }
+.network-map text { fill: #607094; }
+.visual-caption { color: #7784a2; }
+.visual-caption strong { color: #414f72; }
+.caption-rule { background: #9eadd233; }
 .team-error { padding: 20px; }
 @media (max-width: 760px) { .team-member-row { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; }.team-member-role { grid-column: 2; }.team-member-row > .account-status { grid-column: 3; grid-row: 1; }.team-member-actions { grid-column: 2 / -1; justify-content: flex-start; } }

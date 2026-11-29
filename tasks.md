@@ -159,8 +159,8 @@ Pour chaque feature, ajouter une entrée avec : ID, date, skills consultées, br
 - Date : 2026-11-29.
 - Branche : `feature/reference-frontend-parity` (empilée sur les correctifs Docker et migrations en attente de fusion).
 - Skills consultées : `token-efficient-workflow`, `angular-developer`, `frontend-design`, `graphify`; skill navigateur lue, CLI non installé.
-- Progression : styles globaux copiés à l’identique depuis `C:\DEV\VECTRA-CORE\frontend\src\styles.css`; shell/nav responsive alignés sur le projet de référence; routes existantes, pages API et écrans Admin/login préservés. Le nom d’entreprise utilise l’identifiant tenant car l’API locale ne fournit pas `companyName`.
-- Vérifications : styles SHA-256 identiques à la référence; `frontend npm run build` passe; images Docker reconstruites; API healthy, migrations à jour et frontend HTTP 200 sur `localhost:4200`. Pas de capture navigateur, agent-browser absent.
+- Progression: reference styles retained with a white, light-lavender, and light-blue palette; responsive shell aligned and existing API, admin, and login screens preserved. Tenant label uses its ID because the API does not return a company name.
+- Verification: original stylesheet hash matched the reference before palette adjustment; frontend production build passed; Docker images rebuilt; API healthy, migrations current, frontend HTTP 200 and served CSS contains lavender/blue colors. No browser screenshot: agent-browser CLI unavailable.
 - Graphify : actualisé en code-only, 884 nœuds, 1698 arêtes, 57 communautés; huit migrations SQL restent hors graphe faute de `tree_sitter_sql`.
 - Commit UI `672a234` poussé; PR : https://github.com/SaberOps/VECTRA_CORE/pull/new/feature/reference-frontend-parity. Merge/pull de `main` en attente.
 - Inconnues : parité visuelle contrôlée par égalité des styles et build, sans comparaison de captures d’écran.
