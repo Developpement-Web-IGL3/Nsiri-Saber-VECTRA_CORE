@@ -8,6 +8,46 @@ export const openApiDocument = {
     description: "Platform health and logistics operations API.",
   },
   paths: {
+    "/api/company/members": {
+      get: {
+        summary: "List members of the authenticated president's company",
+        operationId: "listCompanyMembers",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Company members excluding the authenticated president" },
+          "401": { description: "Authentication required" },
+          "403": { description: "PDG role and active company account required" },
+        },
+      },
+    },
+    "/api/company/members/{id}": {
+      parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer", minimum: 1 } }],
+      patch: {
+        summary: "Approve or suspend a member of the authenticated president's company",
+        operationId: "updateCompanyMemberStatus",
+        security: [{ bearerAuth: [] }],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                additionalProperties: false,
+                required: ["status"],
+                properties: { status: { type: "string", enum: ["ACTIF", "SUSPENDU"] } },
+              },
+            },
+          },
+        },
+        responses: {
+          "200": { description: "Member status updated" },
+          "400": { description: "Invalid member identifier or status" },
+          "401": { description: "Authentication required" },
+          "403": { description: "PDG role and active company account required" },
+          "404": { description: "Member not found in the president's company" },
+        },
+      },
+    },
     "/api/dashboard/overview": {
       get: {
         summary: "Get tenant and site-scoped executive dashboard aggregates",

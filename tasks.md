@@ -69,7 +69,7 @@
 - [ ] F04 — Entrepôts et affectations : CRUD, capacité, archivage, périmètre utilisateur. Branche `feature/warehouse-management`.
 - [ ] F05 — Expéditions : registre, recherche/filtres, création, modification, suppression, transactions capacité. Branche `feature/shipment-operations`.
 - [ ] F06 — Cockpit exécutif : KPI, occupation, alertes, agrégats, navigation. Branche `feature/executive-dashboard`.
-- [ ] F07 — Approbation équipe : demandes, approbation/suspension et permissions PDG. Branche `feature/team-approvals`.
+- [ ] F07 — Approbation équipe : demandes, approbation/suspension et permissions PDG. Branche `feature/team-approvals`. En cours : UI/API et tests unitaires ajoutés; intégration HTTP/PostgreSQL et livraison Git à confirmer avant de cocher.
 - [ ] F08 — Ressources entreprise : liste, création, édition, suppression/statuts. Branche `feature/company-resources`.
 - [ ] F09 — Messagerie interne : personnes, inbox, sent, composer, marquer lu. Branche `feature/internal-messaging`.
 - [ ] F10 — Santé API, Swagger/OpenAPI et observabilité de base. Branche `feature/platform-health-docs` ou incluse dans la fondation selon décision approuvée.
@@ -124,6 +124,8 @@
 ## Journal de livraison des features
 
 Pour chaque feature, ajouter une entrée avec : ID, date, skills consultées, branche `feature/...`, résumé du cœur livré, tests exécutés, Graphify, commit SHA, PR, merge SHA et pull de `main` confirmé. Ne remplir que les résultats observés.
+
+- **F07 — 2026-11-29 (en cours)** : skills consultées — `token-efficient-workflow`, `angular-developer`, `express`, `ui-ux`; branche `feature/team-approvals`. Page d’approbation PDG, endpoints membres tenant, validation Zod, documentation OpenAPI et tests de schémas/rôle/périmètre ajoutés. Vérifications : `frontend npm run build`, `backend npm run typecheck`, `backend npm test` (4 tests réussis). Intégration HTTP/PostgreSQL non exécutée (aucune configuration DB locale disponible); Graphify, commit, PR, merge et pull restent à confirmer.
 
 ## Journal du bootstrap
 
