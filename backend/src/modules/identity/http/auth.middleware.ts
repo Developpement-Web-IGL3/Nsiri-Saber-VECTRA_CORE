@@ -10,9 +10,17 @@ export interface AuthenticatedUser {
   companyId: number | null;
 }
 
+export function isActiveAccount(user: Pick<AuthenticatedUser, 'status'>): boolean {
+  return user.status === 'ACTIF';
+}
+
+export function hasValidAccountScope(user: Pick<AuthenticatedUser, 'role' | 'companyId'>): boolean {
+  return (user.role === 'ADMIN') === (user.companyId === null);
+}
+
 export async function requireAuth(request: Request, response: Response, next: NextFunction) {
-  const [scheme, token] = (request.get('authorization') ?? '').split(' ');
-  if (scheme !== 'Bearer' || !token) {
+  const token = request.get('authorization')?.match(/^Bearer ([^\s]+)$/i)?.[1];
+  if (!token) {
     return response
       .status(401)
       .json({ error: { code: 'AUTH_REQUIRED', message: 'Authentification requise.' } });
@@ -42,12 +50,12 @@ export async function requireAuth(request: Request, response: Response, next: Ne
         company: { select: { active: true } },
       },
     });
-    if (!user || user.status !== 'ACTIF' || (user.companyId !== null && !user.company?.active)) {
+    if (!user || !isActiveAccount(user) || (user.companyId !== null && !user.company?.active)) {
       return response
         .status(401)
         .json({ error: { code: 'SESSION_INACTIVE', message: "Cette session n'est plus active." } });
     }
-    if ((user.role === 'ADMIN') !== (user.companyId === null)) {
+    if (!hasValidAccountScope(user)) {
       return response.status(403).json({
         error: { code: 'INVALID_ACCOUNT_SCOPE', message: 'Le périmètre du compte est invalide.' },
       });
