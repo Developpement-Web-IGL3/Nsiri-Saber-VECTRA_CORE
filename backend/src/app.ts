@@ -13,6 +13,7 @@ import { teamRouter } from "./modules/team/http/team.routes.js";
 import { resourceRouter } from "./modules/resources/http/resource.routes.js";
 import { messageRouter } from "./modules/messages/http/message.routes.js";
 import { openApiDocument, swaggerUiMiddleware } from "./modules/platform/http/openapi.js";
+import { apiErrorHandler } from "./modules/platform/http/api-error-handler.js";
 
 export const app = express();
 
@@ -34,6 +35,7 @@ app.get("/swagger.json", (_request, response) => response.json(openApiDocument))
 app.use("/swagger", swaggerUiMiddleware);
 
 app.use(identityErrorHandler);
+app.use(apiErrorHandler);
 
 app.use((_request, response) => {
   response.status(404).json({ error: { code: "NOT_FOUND", message: "Route not found" } });

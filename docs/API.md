@@ -1,11 +1,33 @@
-# Platform API
+# API
 
-The API base path is `/`. The initial platform release exposes only health and OpenAPI documentation; business routes are added with their vertical features.
+The Express API listens on port `5000` by default. The JSON request body limit is `64 KiB`; Helmet sets security headers, and CORS allows the configured `FRONTEND_ORIGIN` only.
 
-| Method | Path | Access | Purpose |
+## Discovery and availability
+
+| Method | Path | Access | Result |
 |---|---|---|---|
-| GET | `/health/` | Public | Executes `SELECT 1`; returns 200 when PostgreSQL is reachable and 503 otherwise. |
+| GET | `/health/` | Public | Probes PostgreSQL with `SELECT 1`; returns 200 when connected and 503 when unavailable. |
 | GET | `/swagger` | Public | Interactive Swagger UI. |
-| GET | `/swagger.json` | Public | OpenAPI document for the implemented platform routes. |
+| GET | `/swagger.json` | Public | OpenAPI 3.1 document for registered API routes and request contracts. |
 
-The JSON body limit is 64 KiB. Helmet headers are enabled and CORS allows only `FRONTEND_ORIGIN`.
+The route-to-OpenAPI test compares registered Express operations with the published document to catch missing paths or methods. Operations document their known validation, authentication, permission, not-found, conflict, and rate-limit responses. Each operation also documents the generic server-error fallback.
+
+## Business routes
+
+| Area | Methods and paths | Access |
+|---|---|---|
+| Authentication | `GET /api/auth/companies`, `POST /api/auth/register`, `POST /api/auth/login` | Public; registration limited to 5 requests/hour and login to 10 requests/15 minutes. |
+| System administration | `GET/POST /api/admin/companies`, `GET /api/admin/users`, `PATCH /api/admin/users/:id` | ADMIN |
+| Team approvals | `GET /api/company/members`, `PATCH /api/company/members/:id` | PDG in the same company |
+| Countries | `GET/POST /api/countries`, `GET /api/countries/:id`, `PUT/DELETE /api/countries/:id`, `GET /api/countries/:countryId/warehouses` | Member reads; PDG mutations |
+| Warehouses | `GET/POST /api/warehouses`, `GET /api/warehouses/:id`, `PATCH/DELETE /api/warehouses/:id`, `GET/PUT /api/warehouses/:id/assignments`, `GET /api/warehouses/:id/shipments` | Tenant and warehouse scope; PDG mutations |
+| Shipments | `GET/POST /api/shipments`, `GET/PATCH/DELETE /api/shipments/:id` | Active tenant member and applicable warehouse scope |
+| Dashboard | `GET /api/dashboard/overview` | Active tenant member |
+| Company resources | `GET/POST /api/resources`, `PUT/DELETE /api/resources/:id` | Active tenant member |
+| Internal messages | `GET /api/messages/people`, `GET /api/messages/inbox`, `GET /api/messages/sent`, `POST /api/messages`, `PATCH /api/messages/:id/read` | Active tenant member; recipient and tenant scopes enforced by the API |
+
+The OpenAPI document is the detailed contract for request fields, validation bounds, and known response codes. Tenant identifiers come from the authenticated user, not request bodies.
+
+## Errors and logs
+
+Known identity and validation errors return their documented status and JSON error object. Unexpected errors return HTTP 500 with `{ "error": { "code": "INTERNAL_ERROR", "message": "An unexpected error occurred." } }`. The API emits a JSON error log with the HTTP method, path, and error type; it does not log the exception message or request body.
