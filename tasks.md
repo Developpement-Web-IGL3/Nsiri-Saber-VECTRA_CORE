@@ -153,3 +153,14 @@ Pour chaque feature, ajouter une entrée avec : ID, date, skills consultées, br
 - Graphify : graphe actualisé après la fondation; 293 nœuds et 352 arêtes. Le SQL n'est pas analysé car l'extracteur `tree_sitter_sql` est absent; le dépôt ignore les artefacts Graphify.
 - Commit/PR/merge/pull : commit bootstrap `bec967c` poussé sur `main`; commit de la feature, PR, merge et pull restent à faire.
 - Inconnues : le dépôt distant s'appelle `VECTRA_CORE` alors que le blueprint contient un placeholder de nom; permissions fines CHEF_EQUIPE/EMPLOYE et décisions métier restantes inchangées.
+
+## Journal de la parité frontend de référence
+
+- Date : 2026-11-29.
+- Branche : `feature/reference-frontend-parity` (empilée sur les correctifs Docker et migrations en attente de fusion).
+- Skills consultées : `token-efficient-workflow`, `angular-developer`, `frontend-design`, `graphify`; skill navigateur lue, CLI non installé.
+- Progression: reference styles retained with a white, light-lavender, and light-blue palette; responsive shell aligned and existing API, admin, and login screens preserved. Tenant label uses its ID because the API does not return a company name.
+- Verification: original stylesheet hash matched the reference before palette adjustment; frontend production build passed; Docker images rebuilt; API healthy, migrations current, frontend HTTP 200 and served CSS contains lavender/blue colors. No browser screenshot: agent-browser CLI unavailable.
+- Graphify : actualisé en code-only, 884 nœuds, 1698 arêtes, 57 communautés; huit migrations SQL restent hors graphe faute de `tree_sitter_sql`.
+- Commit UI `672a234` poussé; PR : https://github.com/SaberOps/VECTRA_CORE/pull/new/feature/reference-frontend-parity. Merge/pull de `main` en attente.
+- Inconnues : parité visuelle contrôlée par égalité des styles et build, sans comparaison de captures d’écran.
