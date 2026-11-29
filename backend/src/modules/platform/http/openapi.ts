@@ -48,6 +48,58 @@ export const openApiDocument = {
         },
       },
     },
+    "/api/resources": {
+      get: {
+        summary: "List resources in the authenticated member's company",
+        operationId: "listResources",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Company resource inventory" },
+          "401": { description: "Authentication required" },
+          "403": { description: "Active company member account required" },
+        },
+      },
+      post: {
+        summary: "Create a resource for the authenticated member's company",
+        operationId: "createResource",
+        security: [{ bearerAuth: [] }],
+        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/ResourceInput" } } } },
+        responses: {
+          "201": { description: "Resource created" },
+          "400": { description: "Invalid resource data" },
+          "401": { description: "Authentication required" },
+          "403": { description: "Active company member account required" },
+        },
+      },
+    },
+    "/api/resources/{id}": {
+      parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer", minimum: 1 } }],
+      put: {
+        summary: "Update a resource in the authenticated member's company",
+        operationId: "updateResource",
+        security: [{ bearerAuth: [] }],
+        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/ResourceUpdate" } } } },
+        responses: {
+          "200": { description: "Resource updated" },
+          "400": { description: "Invalid resource identifier or data" },
+          "401": { description: "Authentication required" },
+          "403": { description: "Active company member account required" },
+          "404": { description: "Resource not found in this company" },
+        },
+      },
+      delete: {
+        summary: "Remove a resource from the authenticated member's company",
+        operationId: "deleteResource",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Resource removed" },
+          "400": { description: "Invalid resource identifier" },
+          "401": { description: "Authentication required" },
+          "403": { description: "Active company member account required" },
+          "404": { description: "Resource not found in this company" },
+        },
+      },
+    },
     "/api/dashboard/overview": {
       get: {
         summary: "Get tenant and site-scoped executive dashboard aggregates",
@@ -249,6 +301,35 @@ export const openApiDocument = {
   components: {
     securitySchemes: { bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" } },
     schemas: {
+      ResourceStatus: { type: "string", enum: ["DISPONIBLE", "UTILISEE", "MAINTENANCE"] },
+      ResourceInput: {
+        type: "object",
+        additionalProperties: false,
+        required: ["nom", "categorie"],
+        properties: {
+          nom: { type: "string", minLength: 2, maxLength: 120 },
+          categorie: { type: "string", minLength: 2, maxLength: 60 },
+          description: { type: ["string", "null"], maxLength: 1000 },
+          quantite: { type: "integer", minimum: 0, maximum: 1000000, default: 1 },
+          unite: { type: "string", minLength: 1, maxLength: 24, default: "unité" },
+          emplacement: { type: ["string", "null"], maxLength: 120 },
+          statut: { $ref: "#/components/schemas/ResourceStatus", default: "DISPONIBLE" },
+        },
+      },
+      ResourceUpdate: {
+        type: "object",
+        additionalProperties: false,
+        minProperties: 1,
+        properties: {
+          nom: { type: "string", minLength: 2, maxLength: 120 },
+          categorie: { type: "string", minLength: 2, maxLength: 60 },
+          description: { type: ["string", "null"], maxLength: 1000 },
+          quantite: { type: "integer", minimum: 0, maximum: 1000000 },
+          unite: { type: "string", minLength: 1, maxLength: 24 },
+          emplacement: { type: ["string", "null"], maxLength: 120 },
+          statut: { $ref: "#/components/schemas/ResourceStatus" },
+        },
+      },
       CountryInput: {
         type: "object",
         additionalProperties: false,

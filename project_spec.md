@@ -110,6 +110,7 @@ Rôles : `ADMIN`, `PDG`, `CHEF_EQUIPE`, `EMPLOYE`. Statuts utilisateur : `EN_ATT
 - PDG gère les opérations de son entreprise et l'approbation des membres.
 - CHEF_EQUIPE dispose d'un périmètre associé à `UserWarehouse`; les mutations exactes restent à confirmer.
 - EMPLOYE est présent dans le modèle; permissions fines à confirmer.
+- Les routes de ressources sont réservées aux membres actifs de l'entreprise; les restrictions d'écriture plus fines par rôle restent UNKNOWN.
 - Chaque requête privée revalide compte actif, rôle, tenant et affectation côté backend.
 - Ne jamais faire confiance à un `companyId` fourni par le client; le dériver de l'acteur authentifié.
 - Angular guards contrôlent l'expérience utilisateur mais ne remplacent jamais l'autorisation serveur.
@@ -127,6 +128,7 @@ Rôles : `ADMIN`, `PDG`, `CHEF_EQUIPE`, `EMPLOYE`. Statuts utilisateur : `EN_ATT
 - Première inscription PDG active; inscriptions suivantes en attente; approbation par PDG du même tenant.
 - Comptes suspendus doivent perdre l'accès lors de la requête suivante.
 - Ressources et messages isolés par tenant.
+- Resource comprend nom, catégorie, description optionnelle, quantité (0–1 000 000), unité, emplacement optionnel, créateur et statut DISPONIBLE/UTILISEE/MAINTENANCE; companyId et createdById sont dérivés du membre authentifié. Les quantités et statuts sont validés côté API et PostgreSQL.
 - Messages envoyés seulement à un membre actif du même tenant; seul destinataire marque reçu comme lu.
 - Cockpit agrège données tenant et périmètre autorisé; formule exacte de droits douaniers, arrondi, devise et période restent à confirmer.
 
