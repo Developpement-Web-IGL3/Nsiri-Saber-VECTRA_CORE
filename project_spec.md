@@ -69,21 +69,26 @@ Les fiches `features/F01...F10` sont les fiches détaillées. Les nombres ne doi
 |---|---|---|
 | `/login` | LoginPage | public, connexion/inscription |
 | `/admin` | AdminPage | ADMIN |
-| `/` → `/overview` | OverviewPage | session + entreprise |
-| `/pays` | CountriesPage | consultation |
-| `/pays/nouveau` | CountriesPage | PDG, création |
-| `/pays/:paysId/modifier` | CountriesPage | PDG, édition |
-| `/pays/:paysId/entrepots` | WarehousesPage | liste pays |
-| `/pays/:paysId/entrepots/nouveau` | WarehousesPage | PDG, création |
-| `/pays/:paysId/entrepots/:warehouseId/modifier` | WarehousesPage | PDG, édition |
-| `/entrepots` | WarehouseIndexPage | index |
-| `/entrepots/:entrepotId/expeditions` | ShipmentsPage | mouvements d'un site |
-| `/expeditions` | ShipmentsPage | registre |
+| `/` | — | redirige vers `/overview` |
+| `/overview` | OverviewPage | session + entreprise |
+| `/equipe/acces` | TeamApprovalsPage | PDG via `companyRoleGuard` |
 | `/ressources` | ResourcesPage | ressources tenant |
 | `/messagerie` | MessagesPage | messagerie |
-| `/equipe/acces` | TeamApprovalsPage | PDG |
+| `/pays` | CountriesPage | consultation tenant |
+| `/pays/nouveau` | CountryFormPage | PDG, création |
+| `/pays/:paysId/modifier` | CountryFormPage | PDG, édition |
+| `/pays/:paysId/entrepots` | WarehousesPage | liste du pays |
+| `/pays/:paysId/entrepots/nouveau` | WarehouseFormPage | PDG, création |
+| `/pays/:paysId/entrepots/:warehouseId/modifier` | WarehouseFormPage | PDG, édition |
+| `/entrepots` | WarehousesPage | index tenant |
+| `/entrepots/:warehouseId` | WarehouseDetailPage | détail tenant |
+| `/entrepots/:warehouseId/expeditions` | ShipmentsPage | mouvements du site |
+| `/expeditions` | ShipmentsPage | registre tenant |
+| `/expeditions/nouveau` | ShipmentFormPage | création tenant, garde de formulaire non enregistré |
+| `/expeditions/:id/modifier` | ShipmentFormPage | édition tenant, garde de formulaire non enregistré |
+| `/expeditions/:id` | ShipmentDetailPage | détail tenant |
 
-Le nouveau routeur doit déclarer ces parcours avec Angular Router natif, guards appropriés et lazy loading. Vérifier la liste exacte contre le catalogue original avant l'implémentation.
+Le catalogue décrit les 20 chemins déclarés, dont un redirect racine, et les 14 types de composants de page lazy-loaded. Le routeur comporte aussi un fallback `**` qui redirige les chemins inconnus vers `/overview`. Les guards Angular contrôlent la navigation, tandis que les permissions métier restent appliquées par l'API.
 
 ## 6. API backend observée
 
