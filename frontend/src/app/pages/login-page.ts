@@ -31,15 +31,19 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
               <button class="button button-primary login-submit" type="submit" [disabled]="loginForm.invalid || loading()">{{ loading() ? 'Connexion…' : 'Entrer dans mon espace' }}<span aria-hidden="true">→</span></button>
             </form>
             <div class="demo-note"><span class="demo-dot"></span><span><strong>Accès administrateur système</strong><small>Utilisez l’identifiant configuré dans votre environnement local.</small></span></div>
-          } @else if (message()) {
-            <div class="registration-success" role="status"><span aria-hidden="true">✓</span><div><strong>Demande envoyée</strong><p>{{ message() }}</p><button type="button" class="text-link" (click)="setMode(false)">Retour à la connexion</button></div></div>
+          } @else if (registered()) {
+            @if (registeredStatus() === 'ACTIF') {
+              <div class="registration-success" role="status"><span aria-hidden="true">✓</span><div><strong>Compte PDG actif</strong><p>Le premier PDG de l’entreprise peut se connecter sans attendre une autorisation.</p><button type="button" class="text-link" (click)="setMode(false)">Se connecter</button></div></div>
+            } @else {
+              <div class="registration-success" role="status"><span aria-hidden="true">✓</span><div><strong>Demande envoyée</strong><p>Le PDG de l’entreprise doit autoriser votre compte. Vous pourrez ensuite vous connecter ici.</p><button type="button" class="text-link" (click)="setMode(false)">Retour à la connexion</button></div></div>
+            }
           } @else {
             <form [formGroup]="registerForm" (ngSubmit)="submitRegistration()" class="login-form register-form">
               <label for="full-name">Nom complet</label><input id="full-name" formControlName="nomComplet" autocomplete="name" placeholder="Prénom et nom" required>
               <label for="username">Nom d’utilisateur</label><input id="username" formControlName="username" autocomplete="username" placeholder="prenom.nom" required>
               <fieldset class="role-options"><legend>Je rejoins l’entreprise en tant que</legend><div class="role-choice-grid">
                 <label class="role-choice" [class.selected]="registerForm.controls.role.value === 'PDG'"><input type="radio" formControlName="role" value="PDG"><span class="role-choice-mark">↗</span><span><strong>PDG</strong><small>Direction générale</small></span></label>
-                <label class="role-choice" [class.selected]="registerForm.controls.role.value === 'CHEF_EQUIPE'"><input type="radio" formControlName="role" value="CHEF_EQUIPE"><span class="role-choice-mark">⌘</span><span><strong>Chef d’équipe</strong><small>Pilotage d’équipe</small></span></label>
+                <label class="role-choice" [class.selected]="registerForm.controls.role.value === 'CHEF_EQUIPE'"><input type="radio" formControlName="role" value="CHEF_EQUIPE"><span class="role-choice-mark">⌘</span><span><strong>Chef de projet</strong><small>Pilotage d’équipe</small></span></label>
                 <label class="role-choice" [class.selected]="registerForm.controls.role.value === 'EMPLOYE'"><input type="radio" formControlName="role" value="EMPLOYE"><span class="role-choice-mark">○</span><span><strong>Employé</strong><small>Collaborateur</small></span></label>
               </div></fieldset>
               <label for="register-email">E-mail professionnel</label><input id="register-email" type="email" formControlName="email" autocomplete="email" placeholder="nom@entreprise.com" required>
@@ -63,48 +67,6 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
       </aside>
     </main>
   `,
-  styles: [
-    `
-      :host {
-        display: block;
-      }
-      .field {
-        display: block;
-        width: 100%;
-        margin-top: 0.5rem;
-        border: 1px solid #dce2e9;
-        border-radius: 0.75rem;
-        background: #fff;
-        padding: 0.75rem 0.875rem;
-        color: #26354b;
-        outline: none;
-      }
-      .field:focus {
-        border-color: #7483dc;
-        box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
-      }
-      .field::placeholder {
-        color: #8490a2;
-      }
-      .primary {
-        width: 100%;
-        margin-top: 0.5rem;
-        border-radius: 0.75rem;
-        background: #dfe4ff;
-        padding: 0.8rem 1rem;
-        color: #414a83;
-        font-weight: 600;
-        transition: background 0.15s;
-      }
-      .primary:hover:not(:disabled) {
-        background: #d2dbff;
-      }
-      .primary:disabled {
-        cursor: not-allowed;
-        opacity: 0.55;
-      }
-    `,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
@@ -116,9 +78,10 @@ export class LoginPage {
   readonly registering = signal(false);
   readonly showPassword = signal(false);
   readonly loading = signal(false);
+  readonly registered = signal(false);
+  readonly registeredStatus = signal<'EN_ATTENTE' | 'ACTIF' | null>(null);
   readonly loadingCompanies = signal(false);
   readonly error = signal('');
-  readonly message = signal('');
   readonly companies = signal<SignupCompany[]>([]);
   readonly points = [
     { x: 99, y: 412, label: 'CASABLANCA' }, { x: 220, y: 330, label: 'MADRID' },
@@ -152,7 +115,8 @@ export class LoginPage {
   setMode(register: boolean): void {
     this.registering.set(register);
     this.error.set('');
-    this.message.set('');
+    this.registered.set(false);
+    this.registeredStatus.set(null);
     if (register && this.companies().length === 0) {
       this.loadingCompanies.set(true);
       this.auth
@@ -168,7 +132,6 @@ export class LoginPage {
 
   submitLogin(): void {
     this.error.set('');
-    this.message.set('');
     this.loginForm.markAllAsTouched();
     if (this.loginForm.invalid) {
       this.error.set('Vérifiez votre identifiant et votre mot de passe.');
@@ -192,7 +155,6 @@ export class LoginPage {
 
   submitRegistration(): void {
     this.error.set('');
-    this.message.set('');
     this.registerForm.markAllAsTouched();
     if (this.registerForm.invalid) {
       this.error.set('Complétez les champs avec des valeurs valides.');
@@ -208,10 +170,10 @@ export class LoginPage {
         next: (result) => {
           if (result.token)
             void this.router.navigateByUrl(result.user.role === 'ADMIN' ? '/admin' : '/overview');
-          else
-            this.message.set(
-              'Votre demande est enregistrée. Vous pourrez vous connecter après activation de votre compte.',
-            );
+          else {
+            this.registeredStatus.set(result.user.status === 'ACTIF' ? 'ACTIF' : 'EN_ATTENTE');
+            this.registered.set(true);
+          }
         },
         error: (error: Error) => this.error.set(error.message),
       });
