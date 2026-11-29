@@ -4,7 +4,7 @@
 
 ## A. Préparation et gouvernance
 - [x] A01 Lire `agent.md`, `project_spec.md`, README et l'intégralité du blueprint. Preuve : tous les fichiers Markdown de `VECTRA_CORE_SPEC/` consultés le 2026-11-28.
-- [ ] A02 Vérifier le dépôt de référence, le commit audité, les versions et lockfiles.
+- [x] A02 Vérifier le dépôt de référence, le commit audité, les versions et lockfiles. Preuve : `origin` = `SaberOps/VECTRA_CORE`; audit depuis `main` au commit `4461074`; lockfiles backend/frontend suivis. Node `v26.10.0`, npm `12.1.0` (conforme au `packageManager` frontend); backend exige Node `>=26`.
 - [ ] A03 Vérifier les accès Git, remote, protections de `main`, GitHub CLI et droits PR/merge.
 - [x] A04 Installer Graphify via sa procédure officielle et vérifier son fonctionnement. Preuve : Graphify 0.9.120; skill projet installée sous `.agents/skills/graphify/`.
 - [x] A05 Générer le graphe initial et son rapport Graphify. Preuve : `graphify-out/graph.json` et `graphify-out/GRAPH_REPORT.md`.
