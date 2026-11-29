@@ -69,8 +69,8 @@
 - [ ] F04 — Entrepôts et affectations : CRUD, capacité, archivage, périmètre utilisateur. Branche `feature/warehouse-management`.
 - [ ] F05 — Expéditions : registre, recherche/filtres, création, modification, suppression, transactions capacité. Branche `feature/shipment-operations`.
 - [ ] F06 — Cockpit exécutif : KPI, occupation, alertes, agrégats, navigation. Branche `feature/executive-dashboard`.
-- [ ] F07 — Approbation équipe : demandes, approbation/suspension et permissions PDG. Branche `feature/team-approvals`. UI/API et tests unitaires livrés; intégration HTTP/PostgreSQL, PR et merge à confirmer avant de cocher.
-- [ ] F08 — Ressources entreprise : liste, création, édition, suppression/statuts. Branche `feature/company-resources`.
+- [ ] F07 — Approbation équipe : demandes, approbation/suspension et permissions PDG. Branche `feature/team-approvals`. PR #8 fusionnée dans `main` (`0701cfe`), pull confirmé et Graphify code actualisé; tests d'intégration HTTP/PostgreSQL restent à exécuter avant de cocher.
+- [ ] F08 — Ressources entreprise : liste, création, édition, suppression/statuts. Branche `feature/company-resources`. UI/API, migration et tests unitaires en place; rester décochée jusqu'aux tests HTTP/PostgreSQL et à la fusion.
 - [ ] F09 — Messagerie interne : personnes, inbox, sent, composer, marquer lu. Branche `feature/internal-messaging`.
 - [ ] F10 — Santé API, Swagger/OpenAPI et observabilité de base. Branche `feature/platform-health-docs` ou incluse dans la fondation selon décision approuvée.
 
@@ -125,7 +125,8 @@
 
 Pour chaque feature, ajouter une entrée avec : ID, date, skills consultées, branche `feature/...`, résumé du cœur livré, tests exécutés, Graphify, commit SHA, PR, merge SHA et pull de `main` confirmé. Ne remplir que les résultats observés.
 
-- **F07 — 2026-11-29 (en cours)** : skills consultées — `token-efficient-workflow`, `angular-developer`, `express`, `ui-ux`; branche `feature/team-approvals`. Page d’approbation PDG, endpoints membres tenant, validation Zod, documentation OpenAPI et tests de schémas/rôle/périmètre ajoutés. Vérifications : `frontend npm run build`, `backend npm run typecheck`, `backend npm test` (4 tests réussis). Commits `373d04b` (feature), `135769a` (journal); branche poussée. Intégration HTTP/PostgreSQL non exécutée (configuration DB locale absente); création de PR refusée par GitHub API 403 « Resource not accessible by integration ». Graphify après merge, PR, merge et pull restent à confirmer.
+- **F07 — 2026-11-29 (livrée, intégration DB à vérifier)** : skills consultées — `token-efficient-workflow`, `angular-developer`, `express`, `ui-ux`; branche `feature/team-approvals`. UI/API et tests unitaires livrés; `frontend npm run build`, `backend npm run typecheck`, `backend npm test` (4 tests réussis). Commits `373d04b`, `135769a`, `2e00734`; PR #8 fusionnée, merge `0701cfe`, pull de `main` confirmé. Graphify code mis à jour après merge. Tests HTTP/PostgreSQL non exécutés (pas de configuration DB locale); F07 reste décochée pour cette preuve manquante.
+- **F08 — 2026-11-29 (en cours)** : skills consultées — `token-efficient-workflow`, `angular-developer` (Reactive Forms, HttpClient, tests), `express`, `ui-ux`; branche `feature/company-resources`. Modèle/migration PostgreSQL, API tenant, OpenAPI et interface CRUD implémentés. Vérifications : `frontend npm run build`, `frontend npm test -- --watch=false` (3 tests réussis), `backend npm test` (9 tests réussis), `backend npm run typecheck`, `backend npm run build`; validation du modèle Prisma et génération de SQL effectuées. Commit feature `c73a09e`. Graphify code rafraîchi après la fusion F07; actualisation F08 prévue après sa fusion. Tests d'intégration HTTP/PostgreSQL non exécutés faute de configuration DB locale; PR, merge et pull à confirmer.
 
 ## Journal du bootstrap
 
