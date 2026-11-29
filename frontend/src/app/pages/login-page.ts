@@ -11,6 +11,7 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
   imports: [ReactiveFormsModule],
   template: `
     <main class="login-page">
+      @if (error()) { <p class="auth-error" role="alert">{{ error() }}</p> }
       <section class="login-panel">
         <a class="brand login-brand" href="/login"><span class="brand-mark">V</span><span><strong>VECTRA</strong><small>CORE · LOGISTICS OS</small></span></a>
         <div class="login-content" [class.registering]="registering()">
@@ -21,7 +22,6 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
             <button type="button" role="tab" [attr.aria-selected]="!registering()" [class.selected]="!registering()" (click)="setMode(false)">Connexion</button>
             <button type="button" role="tab" [attr.aria-selected]="registering()" [class.selected]="registering()" (click)="setMode(true)">Créer un compte</button>
           </div>
-          @if (error()) { <p class="auth-error" role="alert">{{ error() }}</p> }
           @if (!registering()) {
             <form [formGroup]="loginForm" (ngSubmit)="submitLogin()" class="login-form">
               <label for="identifier">Nom d’utilisateur ou e-mail</label>
@@ -30,7 +30,7 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
               <div class="password-field"><input id="login-password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" placeholder="Votre mot de passe" required><button type="button" (click)="showPassword.update(v => !v)" [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">{{ showPassword() ? 'Masquer' : 'Afficher' }}</button></div>
               <button class="button button-primary login-submit" type="submit" [disabled]="loginForm.invalid || loading()">{{ loading() ? 'Connexion…' : 'Entrer dans mon espace' }}<span aria-hidden="true">→</span></button>
             </form>
-            <div class="demo-note"><span class="demo-dot"></span><span><strong>Accès administrateur système</strong><small>Utilisez l’identifiant configuré dans votre environnement local.</small></span></div>
+            <div class="demo-note"><span class="demo-dot"></span><span><strong>Compte administrateur local</strong><small>Utilisez le compte système créé par seed et les identifiants configurés dans le fichier .env local.</small></span></div>
           } @else if (registered()) {
             @if (registeredStatus() === 'ACTIF') {
               <div class="registration-success" role="status"><span aria-hidden="true">✓</span><div><strong>Compte PDG actif</strong><p>Le premier PDG de l’entreprise peut se connecter sans attendre une autorisation.</p><button type="button" class="text-link" (click)="setMode(false)">Se connecter</button></div></div>
