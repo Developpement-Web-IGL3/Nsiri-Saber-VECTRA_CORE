@@ -9,6 +9,7 @@ import { countryRouter } from "./modules/countries/http/country.routes.js";
 import { warehouseRouter } from "./modules/warehouses/http/warehouse.routes.js";
 import { shipmentRouter } from "./modules/shipments/http/shipment.routes.js";
 import { dashboardRouter } from "./modules/dashboard/http/dashboard.routes.js";
+import { teamRouter } from "./modules/team/http/team.routes.js";
 import { openApiDocument, swaggerUiMiddleware } from "./modules/platform/http/openapi.js";
 
 export const app = express();
@@ -24,6 +25,7 @@ app.use("/api/countries", countryRouter);
 app.use("/api/warehouses", warehouseRouter);
 app.use("/api/shipments", shipmentRouter);
 app.use("/api/dashboard", dashboardRouter);
+app.use("/api/company", teamRouter);
 app.get("/swagger.json", (_request, response) => response.json(openApiDocument));
 app.use("/swagger", swaggerUiMiddleware);
 
