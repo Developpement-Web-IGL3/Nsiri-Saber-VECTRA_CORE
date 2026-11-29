@@ -21,7 +21,7 @@ import { UserStatus } from '../core/auth/auth.models';
   imports: [ReactiveFormsModule, DecimalPipe],
   template: `
     <main class="admin-page">
-      <header class="admin-top"><a class="brand login-brand" href="/admin"><span class="brand-mark">V</span><span><strong>VECTRA</strong><small>ADMIN CONSOLE</small></span></a><div class="admin-top-right"><span class="admin-signal"></span>SYSTEM ADMIN<span class="admin-user">{{ auth.user()?.username }}</span><button class="button button-quiet" type="button" (click)="logout()">Déconnexion</button></div></header>
+      <header class="admin-top"><a class="brand login-brand" href="/admin"><span class="brand-mark">V</span><span><strong>VECTRA</strong><small>ADMIN CONSOLE</small></span></a><div class="admin-top-right"><span class="admin-signal"></span>SYSTEM ADMIN<span class="admin-user">{{ auth.user()?.username }}</span><button class="button button-secondary logout-button" type="button" (click)="logout()">Déconnexion</button></div></header>
       @if (error()) { <p class="auth-error" role="alert">{{ error() }}</p> }
       @if (success()) { <p class="auth-success" role="status">{{ success() }}</p> }
       <section class="admin-heading"><div><p class="eyebrow">CONTRÔLE DE LA PLATEFORME</p><h1>Console d’administration</h1><p>Entreprises, demandes d’accès et rôles utilisateurs, réunis dans un seul tableau de bord.</p></div><div class="admin-stat"><span>ORGANISATIONS</span><strong>{{ companies().length | number:'2.0' }}</strong></div><div class="admin-stat"><span>COMPTES À VALIDER</span><strong>{{ pendingCount() | number:'2.0' }}</strong></div></section>

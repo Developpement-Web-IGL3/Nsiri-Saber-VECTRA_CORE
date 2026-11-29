@@ -33,7 +33,7 @@
         <div class="profile-card">
           <span class="avatar">{{ initials() }}</span>
           <span class="profile-copy"><strong>{{ user.nomComplet }}</strong><small>{{ user.username }}</small></span>
-          <button class="icon-button logout-button" type="button" (click)="logout()" aria-label="Se déconnecter" title="Se déconnecter">↗</button>
+          <button class="button button-secondary logout-button" type="button" (click)="logout()" aria-label="Se déconnecter" title="Se déconnecter"><span aria-hidden="true">⏻</span><span class="logout-label">Déconnexion</span></button>
         </div>
       </aside>
       @if (menuOpen()) {
