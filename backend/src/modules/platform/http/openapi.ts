@@ -8,6 +8,72 @@ export const openApiDocument = {
     description: "Platform health and logistics operations API.",
   },
   paths: {
+    "/api/auth/companies": {
+      get: {
+        summary: "List active companies available during registration",
+        operationId: "listSignupCompanies",
+        responses: { "200": { description: "Active signup companies" } },
+      },
+    },
+    "/api/auth/register": {
+      post: {
+        summary: "Register a company member",
+        operationId: "register",
+        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/RegisterInput" } } } },
+        responses: {
+          "201": { description: "Account created" },
+          "400": { description: "Invalid registration data" },
+          "409": { description: "Email, username, or company registration conflict" },
+          "429": { description: "Registration rate limit exceeded (5 requests per hour)" },
+        },
+      },
+    },
+    "/api/auth/login": {
+      post: {
+        summary: "Sign in with username or email and password",
+        operationId: "login",
+        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/LoginInput" } } } },
+        responses: {
+          "200": { description: "Authenticated user and bearer token" },
+          "400": { description: "Invalid login data" },
+          "401": { description: "Credentials are invalid or the account is inactive" },
+          "429": { description: "Login rate limit exceeded (10 requests per 15 minutes)" },
+        },
+      },
+    },
+    "/api/admin/companies": {
+      get: {
+        summary: "List companies and member counts",
+        operationId: "listCompanies",
+        security: [{ bearerAuth: [] }],
+        responses: { "200": { description: "Companies and user counts" }, "401": { description: "Authentication required" }, "403": { description: "ADMIN role required" } },
+      },
+      post: {
+        summary: "Create a company",
+        operationId: "createCompany",
+        security: [{ bearerAuth: [] }],
+        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/CompanyInput" } } } },
+        responses: { "201": { description: "Company created" }, "400": { description: "Invalid company data" }, "401": { description: "Authentication required" }, "403": { description: "ADMIN role required" }, "409": { description: "Company name or slug already in use" } },
+      },
+    },
+    "/api/admin/users": {
+      get: {
+        summary: "List users and their company assignments",
+        operationId: "listUsers",
+        security: [{ bearerAuth: [] }],
+        responses: { "200": { description: "Users and company details" }, "401": { description: "Authentication required" }, "403": { description: "ADMIN role required" } },
+      },
+    },
+    "/api/admin/users/{id}": {
+      parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer", minimum: 1 } }],
+      patch: {
+        summary: "Change a user's role or account status",
+        operationId: "updateUser",
+        security: [{ bearerAuth: [] }],
+        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/AdminUserUpdate" } } } },
+        responses: { "200": { description: "User updated" }, "400": { description: "Invalid identifier or user fields" }, "401": { description: "Authentication required" }, "403": { description: "ADMIN role required" }, "404": { description: "User not found" } },
+      },
+    },
     "/api/company/members": {
       get: {
         summary: "List members of the authenticated president's company",
@@ -190,16 +256,44 @@ export const openApiDocument = {
                 schema: {
                   type: "object",
                   properties: {
-                    status: { type: "string", example: "ok" },
-                    database: { type: "string", example: "connected" },
+                    status: { type: "string", enum: ["ok"], example: "ok" },
+                    database: { type: "string", enum: ["connected"], example: "connected" },
                   },
                   required: ["status", "database"],
                 },
               },
             },
           },
-          "503": { description: "Database is unavailable" },
+          "503": {
+            description: "Database is unavailable",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    status: { type: "string", enum: ["unavailable"], example: "unavailable" },
+                    database: { type: "string", enum: ["disconnected"], example: "disconnected" },
+                  },
+                  required: ["status", "database"],
+                },
+              },
+            },
+          },
         },
+      },
+    },
+    "/swagger": {
+      get: {
+        summary: "Open the interactive API documentation",
+        operationId: "getSwaggerUi",
+        responses: { "200": { description: "Swagger UI HTML page" } },
+      },
+    },
+    "/swagger.json": {
+      get: {
+        summary: "Return the OpenAPI 3.1 document",
+        operationId: "getOpenApiDocument",
+        responses: { "200": { description: "OpenAPI specification as JSON", content: { "application/json": { schema: { type: "object" } } } } },
       },
     },
     "/api/countries": {
@@ -367,6 +461,36 @@ export const openApiDocument = {
   components: {
     securitySchemes: { bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" } },
     schemas: {
+      LoginInput: {
+        type: "object", additionalProperties: false, required: ["identifier", "password"],
+        properties: {
+          identifier: { type: "string", minLength: 3, maxLength: 254, description: "Username or email address" },
+          password: { type: "string", minLength: 1, maxLength: 200 },
+        },
+      },
+      RegisterInput: {
+        type: "object", additionalProperties: false,
+        required: ["nomComplet", "username", "email", "password", "role", "companyId"],
+        properties: {
+          nomComplet: { type: "string", minLength: 2, maxLength: 100 },
+          username: { type: "string", minLength: 3, maxLength: 40, pattern: "^[A-Za-z0-9._-]+$" },
+          email: { type: "string", format: "email", maxLength: 254 },
+          password: { type: "string", minLength: 10, maxLength: 200 },
+          role: { type: "string", enum: ["PDG", "CHEF_EQUIPE", "EMPLOYE"] },
+          companyId: { type: "integer", minimum: 1 },
+        },
+      },
+      CompanyInput: {
+        type: "object", additionalProperties: false, required: ["nom"],
+        properties: { nom: { type: "string", minLength: 2, maxLength: 120 } },
+      },
+      AdminUserUpdate: {
+        type: "object", additionalProperties: false, minProperties: 1,
+        properties: {
+          status: { type: "string", enum: ["EN_ATTENTE", "ACTIF", "SUSPENDU"] },
+          role: { type: "string", enum: ["PDG", "CHEF_EQUIPE", "EMPLOYE"] },
+        },
+      },
       ResourceStatus: { type: "string", enum: ["DISPONIBLE", "UTILISEE", "MAINTENANCE"] },
       ResourceInput: {
         type: "object",
@@ -491,6 +615,18 @@ export const openApiDocument = {
     },
   },
 } as const;
+
+type OpenApiOperation = { responses?: Record<string, unknown> };
+type OpenApiPathItem = Record<string, OpenApiOperation>;
+const methods = new Set(["get", "post", "put", "patch", "delete", "options", "head"]);
+const mutablePaths = openApiDocument.paths as unknown as Record<string, OpenApiPathItem>;
+for (const pathItem of Object.values(mutablePaths)) {
+  for (const [method, operation] of Object.entries(pathItem)) {
+    if (!methods.has(method)) continue;
+    operation.responses ??= {};
+    operation.responses.default = { description: "Unexpected server error; safe JSON error response" };
+  }
+}
 
 export const swaggerUiMiddleware = [
   ...swaggerUi.serve,
