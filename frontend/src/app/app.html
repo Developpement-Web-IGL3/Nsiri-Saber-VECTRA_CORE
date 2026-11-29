@@ -10,7 +10,7 @@
       </a>
       <div class="flex items-center gap-3">
         @if (auth.session(); as session) {
-          <nav class="hidden items-center gap-1 sm:flex" aria-label="Navigation principale">
+          <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
             @if (session.user.role === 'ADMIN') {
               <a routerLink="/admin" class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white">Administration</a>
             } @else {
@@ -18,12 +18,13 @@
               <a routerLink="/entrepots" class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white">Entrepôts</a>
               <a routerLink="/expeditions" class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white">Expéditions</a>
               <a routerLink="/ressources" class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white">Ressources</a>
+              <a routerLink="/messagerie" class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white">Messagerie</a>
               @if (session.user.role === 'PDG') {
                 <a routerLink="/equipe/acces" class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white">Équipe</a>
               }
             }
           </nav>
-          <details class="relative sm:hidden">
+          <details class="relative lg:hidden">
             <summary class="flex min-h-11 cursor-pointer list-none items-center rounded-lg border border-slate-700 px-3 text-sm text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">Menu</summary>
             <nav class="absolute right-0 top-12 z-10 grid min-w-48 gap-1 rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-xl" aria-label="Navigation mobile">
               @if (session.user.role === 'ADMIN') {
@@ -33,6 +34,7 @@
                 <a routerLink="/entrepots" class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800">Entrepôts</a>
                 <a routerLink="/expeditions" class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800">Expéditions</a>
                 <a routerLink="/ressources" class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800">Ressources</a>
+                <a routerLink="/messagerie" class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800">Messagerie</a>
                 @if (session.user.role === 'PDG') {
                   <a routerLink="/equipe/acces" class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800">Accès de l’équipe</a>
                 }

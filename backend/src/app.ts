@@ -11,6 +11,7 @@ import { shipmentRouter } from "./modules/shipments/http/shipment.routes.js";
 import { dashboardRouter } from "./modules/dashboard/http/dashboard.routes.js";
 import { teamRouter } from "./modules/team/http/team.routes.js";
 import { resourceRouter } from "./modules/resources/http/resource.routes.js";
+import { messageRouter } from "./modules/messages/http/message.routes.js";
 import { openApiDocument, swaggerUiMiddleware } from "./modules/platform/http/openapi.js";
 
 export const app = express();
@@ -28,6 +29,7 @@ app.use("/api/shipments", shipmentRouter);
 app.use("/api/dashboard", dashboardRouter);
 app.use("/api/company", teamRouter);
 app.use("/api/resources", resourceRouter);
+app.use("/api/messages", messageRouter);
 app.get("/swagger.json", (_request, response) => response.json(openApiDocument));
 app.use("/swagger", swaggerUiMiddleware);
 

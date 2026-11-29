@@ -10,6 +10,7 @@ export const routes: Routes = [
   { path: "admin", canActivate: [adminGuard], loadComponent: () => import("./pages/admin-page").then((module) => module.AdminPage) },
   { path: "equipe/acces", canActivate: [companyRoleGuard], loadComponent: () => import("./pages/team-approvals-page").then((module) => module.TeamApprovalsPage) },
   { path: "ressources", canActivate: [tenantGuard], loadComponent: () => import("./pages/resources-page").then((module) => module.ResourcesPage) },
+  { path: "messagerie", canActivate: [tenantGuard], loadComponent: () => import("./pages/messages-page").then((module) => module.MessagesPage) },
   { path: "pays", canActivate: [tenantGuard], loadComponent: () => import("./pages/countries-page").then((module) => module.CountriesPage) },
   { path: "entrepots", canActivate: [tenantGuard], loadComponent: () => import("./pages/warehouses-page").then((module) => module.WarehousesPage) },
   { path: "entrepots/:warehouseId", canActivate: [tenantGuard], loadComponent: () => import("./pages/warehouse-detail-page").then((module) => module.WarehouseDetailPage) },
