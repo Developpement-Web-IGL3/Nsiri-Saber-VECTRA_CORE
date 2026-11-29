@@ -173,30 +173,30 @@ import { DirtyFormPage } from '../core/auth/unsaved-changes.guard';
         display: block;
         width: 100%;
         margin-top: 0.55rem;
-        border: 1px solid #334155;
+        border: 1px solid #dfe4ea;
         border-radius: 0.75rem;
-        background: #020617;
+        background: #ffffff;
         padding: 0.78rem 0.9rem;
-        color: #f1f5f9;
+        color: #26354b;
         outline: none;
       }
       .field:focus {
-        border-color: #22d3ee;
-        box-shadow: 0 0 0 3px rgb(34 211 238 / 0.12);
+        border-color: #7483dc;
+        box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
       }
       .field::placeholder {
-        color: #64748b;
+        color: #8490a2;
       }
       .primary {
         border-radius: 0.75rem;
-        background: #0e7490;
+        background: #dfe4ff;
         padding: 0.78rem 1.1rem;
-        color: white;
+        color: #414a83;
         font-size: 0.875rem;
         font-weight: 600;
       }
       .primary:hover:not(:disabled) {
-        background: #0891b2;
+        background: #d2dbff;
       }
       .primary:disabled {
         cursor: not-allowed;

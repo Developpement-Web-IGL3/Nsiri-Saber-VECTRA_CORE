@@ -121,16 +121,16 @@ import { ShipmentService } from '../core/shipments/shipment.service';
         display: block;
       }
       .panel {
-        border: 1px solid #1e293b;
+        border: 1px solid #e0e4f0;
         border-radius: 1rem;
-        background: rgb(15 23 42 / 0.55);
+        background: #ffffff;
         padding: 1.25rem;
       }
       .eyebrow {
         font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.16em;
-        color: #94a3b8;
+        color: #68758d;
       }
     `,
   ],

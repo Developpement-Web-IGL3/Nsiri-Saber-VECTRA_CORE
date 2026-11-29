@@ -207,9 +207,9 @@ import { WarehouseService } from '../core/warehouses/warehouse.service';
         display: block;
       }
       .panel {
-        border: 1px solid #1e293b;
+        border: 1px solid #e0e4f0;
         border-radius: 1rem;
-        background: rgb(15 23 42 / 0.55);
+        background: #ffffff;
         padding: 1.25rem;
       }
     `,

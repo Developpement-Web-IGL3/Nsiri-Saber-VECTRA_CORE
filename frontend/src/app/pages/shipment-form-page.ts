@@ -139,21 +139,21 @@ import { ShipmentService } from '../core/shipments/shipment.service';
         display: block;
         width: 100%;
         margin-top: 0.5rem;
-        border: 1px solid #334155;
+        border: 1px solid #dfe4ea;
         border-radius: 0.75rem;
-        background: #020617;
+        background: #ffffff;
         padding: 0.75rem 0.85rem;
-        color: #f1f5f9;
+        color: #26354b;
         outline: none;
       }
       .field:focus {
-        border-color: #22d3ee;
-        box-shadow: 0 0 0 3px rgb(34 211 238 / 0.12);
+        border-color: #7483dc;
+        box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
       }
       small {
         display: block;
         margin-top: 0.35rem;
-        color: #94a3b8;
+        color: #68758d;
         font-size: 0.75rem;
       }
     `,
