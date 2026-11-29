@@ -66,7 +66,6 @@ test('OpenAPI documents every registered Express route and its safe server-error
     );
   }
   assert.deepEqual(missing, []);
-  assert.ok(paths['/swagger']?.get, 'Swagger UI route must be discoverable in the API document');
   assert.ok(
     paths['/swagger.json']?.get,
     'OpenAPI JSON route must be discoverable in the API document',

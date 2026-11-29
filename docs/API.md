@@ -1,14 +1,15 @@
 # API
 
-The Express API listens on port `5000` by default. The JSON request body limit is `64 KiB`; Helmet sets security headers, and CORS allows the configured `FRONTEND_ORIGIN` only.
+The Express API listens on port `5000` by default. The JSON request body limit is `64 KiB`; Helmet sets security headers, and CORS allows the configured `FRONTEND_ORIGIN` and `SWAGGER_ORIGIN` only.
 
 ## Discovery and availability
 
 | Method | Path | Access | Result |
 |---|---|---|---|
 | GET | `/health/` | Public | Probes PostgreSQL with `SELECT 1`; returns 200 when connected and 503 when unavailable. |
-| GET | `/swagger` | Public | Interactive Swagger UI. |
 | GET | `/swagger.json` | Public | OpenAPI 3.1 document for registered API routes and request contracts. |
+
+Swagger UI is hosted by the standalone `swagger-ui` Compose service at <http://localhost:8081/>. It loads the OpenAPI JSON from `http://localhost:5000/swagger.json` and sends interactive requests to the API.
 
 The route-to-OpenAPI test compares registered Express operations with the published document to catch missing paths or methods. Operations document their known validation, authentication, permission, not-found, conflict, and rate-limit responses. Each operation also documents the generic server-error fallback.
 

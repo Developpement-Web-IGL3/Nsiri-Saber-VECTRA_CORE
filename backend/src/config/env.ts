@@ -8,6 +8,7 @@ const environmentSchema = z.object({
   JWT_SECRET: z.string().min(32),
   JWT_EXPIRES_IN: z.string().default('8h'),
   FRONTEND_ORIGIN: z.string().url().default('http://localhost:4200'),
+  SWAGGER_ORIGIN: z.string().url().default('http://localhost:8081'),
 });
 
 export const env = environmentSchema.parse(process.env);
