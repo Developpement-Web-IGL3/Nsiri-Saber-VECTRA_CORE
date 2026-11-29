@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:26.10.0-alpine3.22 AS dependencies
+FROM node:26.10.0-alpine3.24 AS dependencies
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
@@ -10,7 +10,7 @@ COPY prisma ./prisma
 COPY src ./src
 RUN npm run build
 
-FROM node:26.10.0-alpine3.22 AS runtime
+FROM node:26.10.0-alpine3.24 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
