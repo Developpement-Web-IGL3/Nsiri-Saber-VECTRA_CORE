@@ -20,21 +20,21 @@
 - [x] B03 Créer `docker-compose.yml` pour frontend, backend et PostgreSQL. Preuve : `docker compose --env-file .env.example config --quiet` termine avec succès.
 - [x] B04 Créer `.env.example` sans secrets. Preuve : `.env.example` contient uniquement des valeurs de démonstration locales.
 - [x] B05 Créer `frontend/` Angular et son Dockerfile. Preuve : Angular 22.2 scaffoldé et `npm run build` réussi.
-- [x] B06 Créer `backend/` API et son Dockerfile. Preuve : Prisma Client 7.10.1 généré et `npm run build` réussi.
+- [x] B06 Créer `backend/` API et son Dockerfile. Preuve : Prisma Client 7.10.1 généré et `npm run build` réussi; runtime non-root lance `npm start`, qui déploie les migrations avant l'API.
 - [x] B07 Créer `docs/`, `rapport/`, `presentation/`. Preuve : documentation de démarrage, architecture et fichiers README de livraison.
 - [x] B08 Ajouter lint, format, typecheck, tests et builds dans les scripts. Preuve : scripts frontend/backend ajoutés pour lint, format/format:check et typecheck (les scripts test/build existaient). Angular ESLint 22.8 avec règles TS/templates/accessibilité; ESLint 10/TypeScript ESLint backend; Prettier 3.8. Vérifié : lint et format:check passent dans les deux apps; frontend typecheck/build et tests (7) passent; backend typecheck/build et tests (15) passent.
-- [ ] B09 Configurer CI pour frontend, backend, tests, architecture et PostgreSQL.
-- [ ] B10 Mettre en place les tests de dépendances et cycles de modules.
-- [ ] B11 Mettre en place les contrôles statiques des règles Angular natives.
-- [ ] B12 Mettre en place les contrôles interdisant SQLite dans dépendances, configuration et tests.
-- [ ] B13 Définir les conventions de nommage, erreurs, logs et configuration.
-- [ ] B14 Valider les frontières Clean Architecture et modular monolith.
+- [x] B09 Configurer CI pour frontend, backend, tests, architecture et PostgreSQL. Preuve : `.github/workflows/ci.yml` exécute lint, format, typecheck, tests, builds, contrôles architecture et migrations/seed sur PostgreSQL 18.1; YAML vérifié par Prettier. Exécution GitHub à confirmer après ouverture de la PR.
+- [x] B10 Mettre en place les tests de dépendances et cycles de modules. Preuve : `backend/scripts/quality-gates.mjs` analyse le graphe d'import backend; les tests couvrent graphes acyclique et cyclique; 5 tests de gates passent; analyse actuelle = 41 fichiers TypeScript backend, zéro cycle. Graphify code-only actualisé : 850 nœuds/1594 arêtes, 49 communautés; documentation omise faute de clé LLM et extracteur SQL indisponible (`tree_sitter_sql`).
+- [x] B11 Mettre en place les contrôles statiques des règles Angular natives. Preuve : Angular ESLint analyse TS, templates et accessibilité; `backend/scripts/quality-gates.mjs` interdit router tiers, HTTP direct en composant, NgModule, composants explicitement non standalone et navigation `window/document.location`; `npm run lint`, gate et tests passent.
+- [x] B12 Mettre en place les contrôles interdisant SQLite dans dépendances, configuration et tests. Preuve : `backend/scripts/quality-gates.mjs` inspecte package.json/lockfiles et code/tests/config DB; 5 tests de gates passent; scan actuel ne trouve aucune dépendance ni configuration SQLite dans son périmètre.
+- [x] B13 Définir les conventions de nommage, erreurs, logs et configuration. Preuve : `docs/CONVENTIONS.md` décrit conventions TypeScript/Angular, enveloppe d'erreur, journalisation sans données sensibles et validation Zod des variables.
+- [ ] B14 Valider les frontières Clean Architecture et modular monolith. Audit : zéro cycle et domaines sans dépendances externes, mais application importe directement Prisma et certaines routes appellent les services d'autres modules (`docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md`). Frontières incomplètes; refactor nécessaire avant validation.
 - [x] B15 Créer le socle PostgreSQL, healthcheck, Prisma et migrations initiales. Preuve : schéma Company/User et migration SQL ajoutés; Prisma Client 7.10.1 généré pendant le build.
-- [ ] B16 Vérifier migrations depuis une base PostgreSQL vide.
-- [ ] B17 Configurer les seeds sûrs et reproductibles.
+- [ ] B16 Vérifier migrations depuis une base PostgreSQL vide. Le job `postgres-migrations` exécute les migrations deux fois sur une instance PostgreSQL vierge; ce workflow n'a pas encore tourné. Vérification locale bloquée par l'absence de Docker daemon; garder ouvert jusqu'au résultat CI observé.
+- [ ] B17 Configurer les seeds sûrs et reproductibles. Le seed admin valide une adresse et un mot de passe de 12+ caractères, hash bcrypt, refuse l'élévation d'un compte non-admin et utilise upsert. La CI prévoit deux exécutions sur PostgreSQL, mais aucune exécution runtime n'est encore observée; validation en attente.
 - [x] B18 Créer health endpoint, Swagger/OpenAPI et documentation API initiale. Preuve : routes health, Swagger UI/JSON, `docs/API.md`; backend build réussi.
-- [ ] B19 Configurer sécurité HTTP, CORS, Helmet, limites de payload et secrets.
-- [ ] B20 Configurer Nginx/proxy et communication frontend-backend.
+- [x] B19 Configurer sécurité HTTP, CORS, Helmet, limites de payload et secrets. Preuve : `backend/src/app.ts` active Helmet, allowlist CORS et JSON 64 KiB; `backend/src/config/env.ts` valide URL DB, secret JWT de 32+ caractères et origine; routes auth limitent inscriptions/connexions.
+- [x] B20 Configurer Nginx/proxy et communication frontend-backend. Preuve : `frontend/nginx.conf` proxy `/api/`, health et Swagger vers l'API; Compose attend healthchecks DB/API; `docker compose --env-file .env.example config --quiet` passe.
 
 ## C. Règles Angular natives — gates de fondation
 - [ ] C01 Configurer Angular standalone et bootstrap moderne.
