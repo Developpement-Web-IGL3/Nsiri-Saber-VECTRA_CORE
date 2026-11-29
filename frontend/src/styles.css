@@ -254,6 +254,27 @@ svg { display: block; }
 .team-empty { padding: 34px 20px; text-align: center; }
 .team-empty p { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
 
+.callout-success { border: 1px solid #c7e8d9; color: #287251; background: #f1fbf6; }
+.warehouse-occupancy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 4px 4px 12px; }
+.warehouse-occupancy > span:not(.market-row-meter) { display: grid; gap: 4px; }
+.warehouse-occupancy > span > strong { color: var(--ink); font: 650 18px var(--font-display); letter-spacing: -.03em; }
+.warehouse-occupancy small { color: var(--muted); font-size: 9px; }
+.warehouse-occupancy .market-row-meter { width: 100%; grid-column: 1 / -1; }
+.shipment-list { margin-top: 15px; }
+.shipment-row { display: grid; grid-template-columns: minmax(130px, .8fr) minmax(220px, 1.4fr) auto auto; align-items: center; gap: 18px; min-height: 78px; padding: 13px 18px; border-bottom: 1px solid #edf0f3; color: inherit; transition: background .15s; }
+.shipment-row:last-child { border-bottom: 0; }
+.shipment-row:hover { background: #fafbfe; }
+.shipment-row > div:first-child > p:first-child { color: #5262b6; font-size: 11px; font-weight: 650; }
+.mail-folder-tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 8px; background: #f0f2f7; }
+.mail-folder-tabs button { border: 0; color: #69768b; background: transparent; cursor: pointer; }
+.mail-folder-tabs button[aria-pressed="true"] { color: #4153a8; background: white; box-shadow: 0 1px 4px #1b2b4317; }
+.team-access-page { max-width: 1000px; }
+.team-access-panel { margin-top: 18px; }
+.team-empty { color: var(--muted); font-size: 11px; }
+.team-empty strong { color: var(--ink-soft); }
+.team-access-note { margin: 14px 0 0; }
+@media (max-width: 760px) { .shipment-row { grid-template-columns: 1fr auto; gap: 10px 14px; }.shipment-row > p { grid-column: 1 / -1; grid-row: 2; }.shipment-row > span:last-child { grid-column: 2; grid-row: 1; }.shipment-row > span:nth-last-child(2) { grid-column: 1; grid-row: 3; } }
+
 /* White, lavender and sky-blue workspace palette */
 .sidebar { border-right: 1px solid #e3e6f8; color: #35405f; background: #f1f2ff; }
 .brand { color: #27334f; }
@@ -288,20 +309,43 @@ svg { display: block; }
 .summary-kicker, .resource-summary span { color: #6d7898; }
 .shipment-summary-mark, .resource-symbol { color: #6472ad; }
 .shipment-summary-mark span { color: #7d89a6; }
-.login-brand .brand-mark { color: #4f5b9c; }
-.login-visual { color: #2e3b5c; background: #eef2ff; }
-.login-visual::after { background: linear-gradient(135deg, #f7f8ff, #e7edff 78%); }
-.visual-grid { opacity: .38; background-image: linear-gradient(#aab9e4 1px, transparent 1px), linear-gradient(90deg, #aab9e4 1px, transparent 1px); }
-.visual-copy .eyebrow { color: #6573a9; }
-.visual-copy h2 { color: #293654; }
-.visual-copy p { color: #596987; }
-.route-line { stroke: #7c8fca; opacity: .52; }
-.route-dashed { stroke: #8d9ed0; opacity: .34; }
-.hub-halo { fill: #8c9ce1; opacity: .23; }
-.hub-dot { fill: #5d6bb3; }
-.network-map text { fill: #607094; }
-.visual-caption { color: #7784a2; }
-.visual-caption strong { color: #414f72; }
-.caption-rule { background: #9eadd233; }
 .team-error { padding: 20px; }
 @media (max-width: 760px) { .team-member-row { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; }.team-member-role { grid-column: 2; }.team-member-row > .account-status { grid-column: 3; grid-row: 1; }.team-member-actions { grid-column: 2 / -1; justify-content: flex-start; } }
+
+/* Normalize the legacy dark utility classes used throughout role workspaces. */
+[class~="bg-slate-950"], [class~="bg-slate-950/50"], [class~="bg-slate-950/70"] { background-color: #fff !important; }
+[class~="bg-slate-900"], [class~="bg-slate-900/30"], [class~="bg-slate-900/40"], [class~="bg-slate-900/50"], [class~="bg-slate-900/60"], [class~="bg-slate-900/70"], [class~="bg-slate-900/80"] { background-color: #f7f8ff !important; }
+[class~="bg-slate-800"], [class~="bg-slate-800/50"], [class~="bg-slate-800/60"], [class~="bg-slate-800/70"] { background-color: #edf0ff !important; }
+[class~="bg-slate-700"], [class~="bg-slate-700/50"] { background-color: #e8efff !important; }
+[class~="bg-cyan-950"], [class~="bg-cyan-950/40"], [class~="bg-cyan-950/50"], [class~="bg-cyan-950/60"] { background-color: #edf5ff !important; }
+[class~="bg-cyan-900"], [class~="bg-cyan-900/40"] { background-color: #e8f2ff !important; }
+[class~="bg-cyan-700"], [class~="bg-cyan-600"], [class~="bg-cyan-500"], [class~="bg-cyan-400"] { background-color: #dfeeff !important; }
+[class~="bg-violet-950"], [class~="bg-violet-900"] { background-color: #f0efff !important; }
+[class~="bg-emerald-950"], [class~="bg-emerald-950/40"], [class~="bg-emerald-950/50"], [class~="bg-emerald-950/60"] { background-color: #edf8f2 !important; }
+[class~="bg-rose-950"], [class~="bg-rose-950/40"], [class~="bg-rose-950/50"], [class~="bg-rose-950/60"] { background-color: #fff1f1 !important; }
+[class~="bg-amber-950"], [class~="bg-amber-950/30"], [class~="bg-amber-950/40"], [class~="bg-amber-950/50"], [class~="bg-amber-950/60"] { background-color: #fff7e8 !important; }
+[class~="bg-slate-900/45"], [class~="bg-slate-900/65"] { background-color: #f7f8ff !important; }
+[class~="text-white"], [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"] { color: #34415e !important; }
+[class~="text-slate-400"], [class~="text-slate-500"], [class~="text-slate-600"] { color: #68758d !important; }
+[class~="text-cyan-100"], [class~="text-cyan-200"], [class~="text-cyan-300"], [class~="text-cyan-400"] { color: #5262a5 !important; }
+[class~="text-violet-200"], [class~="text-violet-300"] { color: #62549a !important; }
+[class~="text-emerald-200"], [class~="text-emerald-300"] { color: #36745a !important; }
+[class~="text-rose-100"], [class~="text-rose-200"], [class~="text-rose-300"] { color: #a14e54 !important; }
+[class~="text-amber-200"], [class~="text-amber-300"] { color: #8d641d !important; }
+[class~="border-slate-800"], [class~="border-slate-800/80"], [class~="border-slate-700"], [class~="border-slate-600"], [class~="border-slate-500"] { border-color: #e0e4f0 !important; }
+[class~="border-cyan-900"], [class~="border-cyan-900/70"], [class~="border-cyan-800"], [class~="border-cyan-700"], [class~="border-cyan-400"] { border-color: #d6e4f8 !important; }
+[class~="border-emerald-900"], [class~="border-rose-900"], [class~="border-rose-900/70"], [class~="border-rose-800"], [class~="border-amber-900"], [class~="border-amber-900/60"], [class~="border-amber-800/70"] { border-color: #e4e7ef !important; }
+[class~="hover:bg-slate-900"]:hover, [class~="hover:bg-slate-800"]:hover, [class~="hover:bg-slate-700"]:hover { background-color: #e8ebff !important; }
+[class~="hover:bg-cyan-600"]:hover, [class~="hover:bg-cyan-700"]:hover { background-color: #d2dbff !important; }
+[class~="hover:bg-cyan-950/50"]:hover { background-color: #e5f0ff !important; }
+[class~="hover:bg-slate-800/60"]:hover, [class~="hover:bg-slate-800/70"]:hover, [class~="hover:bg-slate-950/40"]:hover { background-color: #e8ebff !important; }
+[class~="hover:bg-rose-900/50"]:hover, [class~="hover:bg-rose-950/40"]:hover, [class~="hover:bg-rose-950/50"]:hover { background-color: #fff0f1 !important; }
+[class~="hover:text-cyan-200"]:hover, [class~="hover:text-cyan-300"]:hover { color: #414a83 !important; }
+[class~="hover:text-rose-300"]:hover { color: #a14e54 !important; }
+.login-page { --ink: #172337; color: #172337; }
+.login-brand .brand-mark { border-color: #6a7caa; color: #fff; background: #344a78; }
+.login-page .login-submit { border-color: #344bc4; color: #fff; background: #344bc4; box-shadow: 0 3px 9px #344bc425; }
+.login-page .login-submit:hover:not(:disabled) { border-color: #263aab; color: #fff; background: #263aab; }
+.login-page .login-submit:disabled { color: #fff; background: #344bc4; opacity: .55; }
+.auth-error { position: fixed; z-index: 30; top: 18px; right: 18px; max-width: min(400px, calc(100vw - 36px)); margin: 0; padding: 10px 12px; border: 1px solid #f0d4d4; border-radius: 7px; color: #9a4448; background: #fff4f4; box-shadow: 0 8px 24px #25365a18; font-size: 11px; }
+.auth-success { margin: 12px 0; padding: 10px 12px; border: 1px solid #d2e9dd; border-radius: 7px; color: #36745a; background: #f0faf5; font-size: 11px; }

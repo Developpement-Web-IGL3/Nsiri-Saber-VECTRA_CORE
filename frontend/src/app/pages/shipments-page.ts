@@ -17,7 +17,7 @@ import { Shipment, ShipmentStatus } from '../core/shipments/shipment.models';
   selector: 'app-shipments-page',
   imports: [RouterLink, DatePipe],
   template: `
-    <main class="text-slate-100">
+    <section class="page-wrap">
       @if (warehouseId()) {
         <a
           [routerLink]="['/entrepots', warehouseId()]"
@@ -26,26 +26,26 @@ import { Shipment, ShipmentStatus } from '../core/shipments/shipment.models';
         >
       }
       <header
-        class="mt-5 flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 pb-6"
+        class="page-heading"
       >
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">
+          <p class="eyebrow">
             OPÉRATIONS · TRANSPORT
           </p>
-          <h1 class="mt-2 text-3xl font-semibold tracking-tight">
+          <h1>
             {{ warehouseId() ? 'Mouvements du site' : 'Expéditions' }}
           </h1>
-          <p class="mt-2 text-sm text-slate-400">
+          <p class="page-subtitle">
             Suivez les cargaisons et les réservations de capacité à destination.
           </p>
         </div>
         <a
           routerLink="/expeditions/nouveau"
-          class="rounded-xl bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+          class="button button-primary"
           >Nouvelle expédition</a
         >
       </header>
-      <section class="mt-6 grid gap-4 sm:grid-cols-[minmax(220px,1fr)_220px_auto] sm:items-end">
+      <section class="filter-bar shipment-filters">
         <label class="text-sm font-medium text-slate-300"
           >Rechercher<input
             class="field"
@@ -90,28 +90,28 @@ import { Shipment, ShipmentStatus } from '../core/shipments/shipment.models';
       }
       @if (loading()) {
         <p
-          class="mt-8 rounded-2xl border border-slate-800 bg-slate-900/40 p-12 text-center text-sm text-slate-400"
+          class="loading-panel"
           role="status"
         >
           Chargement des expéditions…
         </p>
       } @else if (!shipments().length) {
         <section
-          class="mt-8 rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 px-6 py-14 text-center"
+          class="empty-panel"
         >
-          <p class="font-mono text-xs tracking-widest text-cyan-300">AUCUN RÉSULTAT</p>
-          <h2 class="mt-3 text-lg font-semibold">Aucune expédition à afficher</h2>
-          <p class="mt-2 text-sm text-slate-400">
+          <p class="eyebrow">AUCUN RÉSULTAT</p>
+          <h2>Aucune expédition à afficher</h2>
+          <p>
             Essayez une autre recherche ou créez une expédition.
           </p>
         </section>
       } @else {
-        <section class="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/40">
+        <section class="panel shipment-list">
           <div class="divide-y divide-slate-800">
             @for (item of shipments(); track item.id) {
               <a
                 [routerLink]="['/expeditions', item.id]"
-                class="grid gap-3 px-5 py-4 transition hover:bg-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-cyan-300 md:grid-cols-[1fr_1.5fr_auto_auto] md:items-center"
+                class="shipment-row"
               >
                 <div class="min-w-0">
                   <p class="truncate font-mono text-sm font-semibold text-cyan-200">
@@ -143,7 +143,7 @@ import { Shipment, ShipmentStatus } from '../core/shipments/shipment.models';
         </section>
       }
       <p class="mt-4 text-right text-xs text-slate-500">{{ shipments().length }} expédition(s)</p>
-    </main>
+    </section>
   `,
   styles: [
     `
@@ -151,16 +151,16 @@ import { Shipment, ShipmentStatus } from '../core/shipments/shipment.models';
         display: block;
         width: 100%;
         margin-top: 0.5rem;
-        border: 1px solid #334155;
+        border: 1px solid #dfe4ea;
         border-radius: 0.75rem;
-        background: #020617;
+        background: #ffffff;
         padding: 0.75rem 0.85rem;
-        color: #f1f5f9;
+        color: #26354b;
         outline: none;
       }
       .field:focus {
-        border-color: #22d3ee;
-        box-shadow: 0 0 0 3px rgb(34 211 238 / 0.12);
+        border-color: #7483dc;
+        box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
       }
     `,
   ],

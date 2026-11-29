@@ -14,135 +14,15 @@ import { TeamService } from '../core/team/team.service';
 @Component({
   selector: 'app-team-approvals-page',
   template: `
-    <div class="mx-auto max-w-5xl text-slate-100">
-      <header class="border-b border-slate-800 pb-6">
-        <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">
-          GESTION · ÉQUIPE
-        </p>
-        <h1 class="mt-2 text-3xl font-semibold tracking-tight">Accès de l’équipe</h1>
-        <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-          Approuvez les demandes d’accès et suspendez les comptes qui ne doivent plus accéder à
-          votre espace.
-        </p>
-      </header>
-
-      @if (error()) {
-        <p
-          class="mt-5 rounded-xl border border-rose-900 bg-rose-950/40 px-4 py-3 text-sm text-rose-200"
-          role="alert"
-        >
-          {{ error() }}
-        </p>
-      }
-      @if (notice()) {
-        <p
-          class="mt-5 rounded-xl border border-emerald-900 bg-emerald-950/40 px-4 py-3 text-sm text-emerald-200"
-          role="status"
-        >
-          {{ notice() }}
-        </p>
-      }
-
-      <section
-        class="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50"
-        aria-labelledby="members-heading"
-      >
-        <div
-          class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 px-5 py-4 sm:px-6"
-        >
-          <div>
-            <h2 id="members-heading" class="text-lg font-semibold">Membres et demandes</h2>
-            <p class="mt-1 text-sm text-slate-400">
-              {{ members().length }} compte(s) dans votre entreprise
-            </p>
-          </div>
-          <button
-            type="button"
-            class="min-h-10 rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:border-cyan-700 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
-            (click)="load()"
-            [disabled]="loading()"
-          >
-            Actualiser
-          </button>
-        </div>
-
-        @if (loading()) {
-          <p class="px-6 py-12 text-center text-sm text-slate-400" role="status">
-            Chargement des membres…
-          </p>
-        } @else if (!members().length) {
-          <div class="px-6 py-12 text-center">
-            <p class="font-medium">Aucune demande ni membre à afficher</p>
-            <p class="mt-2 text-sm text-slate-400">
-              Les nouvelles inscriptions de votre entreprise apparaîtront ici.
-            </p>
-          </div>
-        } @else {
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[640px] text-left text-sm">
-              <thead class="bg-slate-950/50 text-xs uppercase tracking-wide text-slate-500">
-                <tr>
-                  <th scope="col" class="px-5 py-3 sm:px-6">Membre</th>
-                  <th scope="col" class="px-4 py-3">Rôle</th>
-                  <th scope="col" class="px-4 py-3">Statut</th>
-                  <th scope="col" class="px-5 py-3 text-right sm:px-6">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (member of members(); track member.id) {
-                  <tr class="border-t border-slate-800">
-                    <td class="px-5 py-4 sm:px-6">
-                      <p class="font-medium">{{ member.nomComplet }}</p>
-                      <p class="mt-1 text-xs text-slate-400">
-                        {{ member.email }} · {{ member.username }}
-                      </p>
-                    </td>
-                    <td class="px-4 py-4 text-slate-300">{{ roleLabel(member.role) }}</td>
-                    <td class="px-4 py-4">
-                      <span
-                        class="inline-flex rounded-full border px-2.5 py-1 text-xs font-medium"
-                        [class]="statusClass(member.status)"
-                        >{{ statusLabel(member.status) }}</span
-                      >
-                    </td>
-                    <td class="px-5 py-4 text-right sm:px-6">
-                      @if (member.status !== 'ACTIF') {
-                        <button
-                          type="button"
-                          class="min-h-10 rounded-lg bg-cyan-700 px-3 py-2 text-xs font-semibold text-white hover:bg-cyan-600 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
-                          [disabled]="updatingId() === member.id"
-                          (click)="setStatus(member, 'ACTIF')"
-                        >
-                          {{
-                            updatingId() === member.id
-                              ? 'Mise à jour…'
-                              : member.status === 'EN_ATTENTE'
-                                ? 'Approuver'
-                                : 'Réactiver'
-                          }}
-                        </button>
-                      } @else {
-                        <button
-                          type="button"
-                          class="min-h-10 rounded-lg border border-rose-900 px-3 py-2 text-xs font-medium text-rose-200 hover:bg-rose-950/50 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-300"
-                          [disabled]="updatingId() === member.id"
-                          (click)="setStatus(member, 'SUSPENDU')"
-                        >
-                          {{ updatingId() === member.id ? 'Mise à jour…' : 'Suspendre' }}
-                        </button>
-                      }
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-          <p class="border-t border-slate-800 px-5 py-3 text-xs leading-5 text-slate-500 sm:px-6">
-            La suspension prend effet dès la prochaine requête du compte concerné.
-          </p>
+    <section class="page-wrap team-access-page"><header class="page-heading"><div><p class="eyebrow">GESTION · ÉQUIPE</p><h1>Accès de l’équipe</h1><p class="page-subtitle">Approuvez les demandes d’accès et suspendez les comptes de votre entreprise.</p></div><button class="button button-secondary" type="button" (click)="load()" [disabled]="loading()">Actualiser</button></header>
+      @if (error()) { <div class="callout callout-error" role="alert">{{ error() }}</div> } @if (notice()) { <div class="callout callout-success" role="status">{{ notice() }}</div> }
+      <section class="panel team-access-panel" aria-labelledby="members-heading"><header class="panel-heading"><div><span class="eyebrow">COLLABORATEURS</span><h2 id="members-heading">Membres et demandes</h2></div><span class="panel-count">{{ members().length }}</span></header>
+        @if (loading()) { <p class="team-empty" role="status">Chargement des membres…</p> } @else if (!members().length) { <div class="team-empty"><strong>Aucune demande ni membre à afficher</strong><p>Les nouvelles inscriptions de votre entreprise apparaîtront ici.</p></div> } @else {
+          <div class="team-member-list">@for (member of members(); track member.id) { <article class="team-member-row"><span class="company-avatar">{{ member.nomComplet.slice(0,1).toUpperCase() }}</span><span class="team-member-copy"><strong>{{ member.nomComplet }}</strong><small>{{ member.email }} · {{ member.username }}</small></span><span class="team-member-role">{{ roleLabel(member.role) }}</span><span class="account-status" [class.status-pending]="member.status === 'EN_ATTENTE'" [class.status-suspended]="member.status === 'SUSPENDU'">{{ statusLabel(member.status) }}</span><span class="team-member-actions">@if (member.status !== 'ACTIF') { <button class="button button-primary" type="button" [disabled]="updatingId() === member.id" (click)="setStatus(member, 'ACTIF')">{{ updatingId() === member.id ? 'Mise à jour…' : member.status === 'EN_ATTENTE' ? 'Approuver' : 'Réactiver' }}</button> } @else { <button class="button button-secondary danger-text" type="button" [disabled]="updatingId() === member.id" (click)="setStatus(member, 'SUSPENDU')">{{ updatingId() === member.id ? 'Mise à jour…' : 'Suspendre' }}</button> }</span></article> }</div>
+          <p class="team-access-note">La suspension prend effet dès la prochaine requête du compte concerné.</p>
         }
       </section>
-    </div>
+    </section>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

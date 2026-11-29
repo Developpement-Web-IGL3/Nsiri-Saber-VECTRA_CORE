@@ -18,20 +18,20 @@ import { ResourceService } from '../core/resources/resource.service';
   selector: 'app-resources-page',
   imports: [DecimalPipe, ReactiveFormsModule],
   template: `
-    <main class="min-h-[70vh] text-slate-100">
-      <header class="flex flex-wrap items-end justify-between gap-5 border-b border-slate-800 pb-6">
+    <section class="page-wrap">
+      <header class="page-heading">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">
+          <p class="eyebrow">
             EXPLOITATION · INVENTAIRE
           </p>
-          <h1 class="mt-2 text-3xl font-semibold tracking-tight">Ressources de l’entreprise</h1>
-          <p class="mt-2 max-w-xl text-sm leading-6 text-slate-400">
+          <h1>Ressources de l’entreprise</h1>
+          <p class="page-subtitle">
             Consultez et gérez l’inventaire partagé de votre entreprise.
           </p>
         </div>
         <button
           type="button"
-          class="min-h-11 rounded-xl bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          class="button button-primary"
           (click)="openCreate()"
         >
           Ajouter une ressource
@@ -57,15 +57,15 @@ import { ResourceService } from '../core/resources/resource.service';
 
       @if (editorOpen()) {
         <section
-          class="mt-6 rounded-2xl border border-cyan-900/70 bg-slate-900/65 p-5 sm:p-7"
+          class="panel resource-editor"
           aria-labelledby="resource-form-heading"
         >
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-[.16em] text-cyan-300">
+              <p class="eyebrow">
                 FICHE RESSOURCE
               </p>
-              <h2 id="resource-form-heading" class="mt-2 text-xl font-semibold">
+              <h2 id="resource-form-heading">
                 {{ editingId() === null ? 'Ajouter à l’inventaire' : 'Modifier la ressource' }}
               </h2>
             </div>
@@ -79,7 +79,7 @@ import { ResourceService } from '../core/resources/resource.service';
           </div>
 
           <form
-            class="mt-6 grid gap-5 sm:grid-cols-2"
+            class="resource-form"
             [formGroup]="form"
             (ngSubmit)="save()"
             novalidate
@@ -148,7 +148,7 @@ import { ResourceService } from '../core/resources/resource.service';
               </select>
             </label>
             <footer
-              class="flex flex-wrap justify-end gap-3 border-t border-slate-800 pt-5 sm:col-span-2"
+              class="resource-form-actions"
             >
               <button
                 type="button"
@@ -176,7 +176,7 @@ import { ResourceService } from '../core/resources/resource.service';
       }
 
       <section
-        class="mt-6 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
+        class="resource-heading"
         aria-label="Filtres d’inventaire"
       >
         <label class="block text-sm font-medium text-slate-300"
@@ -197,23 +197,23 @@ import { ResourceService } from '../core/resources/resource.service';
 
       @if (loading()) {
         <div
-          class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/40 px-6 py-14 text-center text-sm text-slate-400"
+          class="loading-panel"
           role="status"
         >
           Chargement de l’inventaire…
         </div>
       } @else if (!resources().length) {
         <section
-          class="mt-6 rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 px-6 py-14 text-center"
+          class="empty-panel"
         >
           <div
-            class="mx-auto grid size-12 place-items-center rounded-2xl border border-cyan-900 bg-cyan-950/50 font-mono text-sm text-cyan-200"
+            class="empty-symbol"
             aria-hidden="true"
           >
             R
           </div>
-          <h2 class="mt-4 text-lg font-semibold">Aucune ressource enregistrée</h2>
-          <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
+          <h2>Aucune ressource enregistrée</h2>
+          <p>
             Ajoutez le premier équipement ou consommable de l’inventaire partagé.
           </p>
           <button
@@ -231,30 +231,30 @@ import { ResourceService } from '../core/resources/resource.service';
           Aucune ressource ne correspond à « {{ query() }} ».
         </p>
       } @else {
-        <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div class="resource-grid">
           @for (resource of filteredResources(); track resource.id) {
             <article
-              class="flex min-w-0 flex-col rounded-2xl border border-slate-800 bg-slate-900/45 p-5"
+              class="resource-card"
             >
-              <div class="flex items-start justify-between gap-3">
+              <div class="resource-card-top">
                 <div class="min-w-0">
-                  <p class="text-[11px] font-semibold uppercase tracking-[.16em] text-cyan-300">
+                  <p class="resource-category">
                     {{ resource.categorie }}
                   </p>
-                  <h2 class="mt-2 break-words text-lg font-semibold">{{ resource.nom }}</h2>
+                  <h2>{{ resource.nom }}</h2>
                 </div>
                 <span
-                  class="shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium"
+                  class="resource-status"
                   [class]="statusClass(resource.statut)"
                   >{{ statusLabel(resource.statut) }}</span
                 >
               </div>
               @if (resource.description) {
-                <p class="mt-3 break-words text-sm leading-6 text-slate-400">
+                <p class="resource-description">
                   {{ resource.description }}
                 </p>
               }
-              <dl class="mt-5 grid grid-cols-2 gap-3 border-t border-slate-800 pt-4 text-sm">
+              <dl class="resource-meta">
                 <div>
                   <dt class="text-xs text-slate-500">Quantité</dt>
                   <dd class="mt-1 font-medium tabular-nums">
@@ -269,7 +269,7 @@ import { ResourceService } from '../core/resources/resource.service';
                   </dd>
                 </div>
               </dl>
-              <footer class="mt-auto flex justify-end gap-2 border-t border-slate-800 pt-4">
+              <footer class="resource-card-actions">
                 <button
                   type="button"
                   class="min-h-10 rounded-lg border border-slate-700 px-3 text-xs font-medium text-slate-300 hover:border-cyan-700 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
@@ -292,7 +292,7 @@ import { ResourceService } from '../core/resources/resource.service';
           }
         </div>
       }
-    </main>
+    </section>
   `,
   styles: [
     `
@@ -303,16 +303,16 @@ import { ResourceService } from '../core/resources/resource.service';
         display: block;
         width: 100%;
         margin-top: 0.55rem;
-        border: 1px solid #334155;
+        border: 1px solid #dfe4ea;
         border-radius: 0.75rem;
-        background: #020617;
+        background: #fff;
         padding: 0.78rem 0.9rem;
-        color: #f1f5f9;
+        color: #26354b;
         outline: none;
       }
       .field:focus {
-        border-color: #22d3ee;
-        box-shadow: 0 0 0 3px rgb(34 211 238 / 0.12);
+        border-color: #7483dc;
+        box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
       }
     `,
   ],

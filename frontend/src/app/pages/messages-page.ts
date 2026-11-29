@@ -20,20 +20,20 @@ type MessageFolder = 'inbox' | 'sent';
   selector: 'app-messages-page',
   imports: [DatePipe, ReactiveFormsModule],
   template: `
-    <main class="min-h-[70vh] text-slate-100">
-      <header class="flex flex-wrap items-end justify-between gap-5 border-b border-slate-800 pb-6">
+    <section class="page-wrap">
+      <header class="page-heading">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">
+          <p class="eyebrow">
             ÉQUIPE · MESSAGERIE
           </p>
-          <h1 class="mt-2 text-3xl font-semibold tracking-tight">Messagerie interne</h1>
-          <p class="mt-2 max-w-xl text-sm leading-6 text-slate-400">
+          <h1>Messagerie interne</h1>
+          <p class="page-subtitle">
             Échangez des messages privés avec les membres actifs de votre entreprise.
           </p>
         </div>
         <button
           type="button"
-          class="min-h-11 rounded-xl bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          class="button button-primary"
           (click)="openComposer()"
         >
           Nouveau message
@@ -137,12 +137,12 @@ type MessageFolder = 'inbox' | 'sent';
       }
 
       <section
-        class="mt-6 grid gap-4 lg:grid-cols-[minmax(17rem,.78fr)_minmax(0,1.22fr)]"
+        class="mail-layout panel"
         aria-label="Messages"
       >
-        <div class="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/40">
+        <aside class="mail-sidebar">
           <div
-            class="flex border-b border-slate-800 p-2"
+            class="mail-folder-tabs"
             role="group"
             aria-label="Dossiers de messagerie"
           >
@@ -251,10 +251,10 @@ type MessageFolder = 'inbox' | 'sent';
               }
             </ul>
           }
-        </div>
+        </aside>
 
         <article
-          class="min-h-72 min-w-0 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 sm:p-7"
+          class="mail-list message-detail"
           aria-live="polite"
         >
           @if (selected(); as message) {
@@ -305,7 +305,7 @@ type MessageFolder = 'inbox' | 'sent';
           }
         </article>
       </section>
-    </main>
+    </section>
   `,
   styles: [
     `
@@ -316,16 +316,16 @@ type MessageFolder = 'inbox' | 'sent';
         display: block;
         width: 100%;
         margin-top: 0.55rem;
-        border: 1px solid #334155;
+        border: 1px solid #dfe4ea;
         border-radius: 0.75rem;
-        background: #020617;
+        background: #ffffff;
         padding: 0.78rem 0.9rem;
-        color: #f1f5f9;
+        color: #26354b;
         outline: none;
       }
       .field:focus {
-        border-color: #22d3ee;
-        box-shadow: 0 0 0 3px rgb(34 211 238 / 0.12);
+        border-color: #7483dc;
+        box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
       }
     `,
   ],

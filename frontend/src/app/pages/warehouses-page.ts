@@ -20,21 +20,21 @@ import { Warehouse } from '../core/warehouses/warehouse.models';
   selector: 'app-warehouses-page',
   imports: [RouterLink],
   template: `
-    <main class="text-slate-100">
+    <section class="page-wrap">
       <a routerLink="/pays" class="text-xs font-medium text-slate-500 hover:text-cyan-200"
         >← Pays</a
       >
       <header
-        class="mt-5 flex flex-wrap items-end justify-between gap-5 border-b border-slate-800 pb-6"
+        class="page-heading"
       >
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">
+          <p class="eyebrow">
             RÉSEAU · SITES LOGISTIQUES
           </p>
-          <h1 class="mt-2 text-3xl font-semibold tracking-tight">
+          <h1>
             {{ country()?.nomPays ?? 'Entrepôts' }}
           </h1>
-          <p class="mt-2 text-sm text-slate-400">
+          <p class="page-subtitle">
             {{
               country()
                 ? 'Entrepôts rattachés à ce territoire.'
@@ -46,35 +46,35 @@ import { Warehouse } from '../core/warehouses/warehouse.models';
           @if (countryId()) {
             <a
               [routerLink]="['/pays', countryId(), 'entrepots', 'nouveau']"
-              class="rounded-xl bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600"
+              class="button button-primary"
               >Ajouter un entrepôt</a
             >
           } @else {
             <a
               routerLink="/pays"
-              class="rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-cyan-700"
+              class="button button-secondary"
               >Choisir un pays</a
             >
           }
         }
       </header>
 
-      <section class="mt-6 flex flex-wrap items-end justify-between gap-4">
-        <label class="block w-full max-w-md text-sm font-medium text-slate-300"
-          >Rechercher un site<input
-            class="field"
+      <section class="filter-bar warehouse-filters">
+        <label class="search-field"
+          ><span aria-hidden="true">⌕</span><input
             type="search"
+            aria-label="Rechercher un site"
             [value]="query()"
             (input)="query.set($any($event.target).value)"
             placeholder="Nom, ville, pays ou responsable"
         /></label>
-        <p class="pb-2 text-sm text-slate-500">
+        <p class="record-count">
           {{ filteredWarehouses().length }} site(s) actif(s)
         </p>
       </section>
       @if (error()) {
         <div
-          class="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
+          class="callout callout-error"
           role="alert"
         >
           {{ error() }}
@@ -82,52 +82,52 @@ import { Warehouse } from '../core/warehouses/warehouse.models';
       }
       @if (loading()) {
         <div
-          class="mt-8 rounded-2xl border border-slate-800 bg-slate-900/40 p-14 text-center text-sm text-slate-400"
+          class="loading-panel"
           role="status"
         >
           Chargement des sites…
         </div>
       } @else if (!warehouses().length) {
         <section
-          class="mt-8 rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 px-6 py-14 text-center"
+          class="empty-panel"
         >
           <div
-            class="mx-auto grid size-12 place-items-center rounded-2xl border border-cyan-900 bg-cyan-950/50 font-mono text-sm text-cyan-200"
+            class="empty-symbol"
           >
             WH
           </div>
-          <h2 class="mt-4 text-lg font-semibold">Aucun entrepôt actif</h2>
-          <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
+          <h2>Aucun entrepôt actif</h2>
+          <p>
             Les sites actifs de votre réseau apparaîtront ici. Sélectionnez un pays pour ajouter un
             site.
           </p>
           @if (canManage()) {
             <a
               routerLink="/pays"
-              class="mt-5 inline-flex rounded-lg border border-slate-700 px-4 py-2 text-sm hover:border-cyan-700"
+              class="button button-secondary"
               >Parcourir les pays</a
             >
           }
         </section>
       } @else if (!filteredWarehouses().length) {
-        <p class="mt-8 rounded-xl border border-slate-800 p-8 text-center text-sm text-slate-400">
+        <p class="empty-panel">
           Aucun site ne correspond à « {{ query() }} ».
         </p>
       } @else {
-        <section class="mt-6 grid gap-4 lg:grid-cols-2">
+        <section class="warehouse-grid">
           @for (warehouse of filteredWarehouses(); track warehouse.id) {
             <article
-              class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/45 transition hover:border-slate-700"
+              class="warehouse-card"
             >
-              <div class="flex items-start justify-between gap-4 p-5">
+              <div class="warehouse-card-head">
                 <div class="flex min-w-0 items-start gap-3">
                   <span
-                    class="grid size-11 shrink-0 place-items-center rounded-xl border border-slate-700 bg-slate-950 font-mono text-[11px] font-bold tracking-wider text-cyan-200"
+                    class="warehouse-symbol"
                     >{{ warehouse.pays.codeIso }}</span
                   >
                   <div class="min-w-0">
-                    <p class="truncate text-lg font-semibold">{{ warehouse.nomEntrepot }}</p>
-                    <p class="mt-1 truncate text-sm text-slate-400">
+                    <h2>{{ warehouse.nomEntrepot }}</h2>
+                    <p class="warehouse-location">
                       {{ warehouse.ville }} · {{ warehouse.pays.nomPays }}
                     </p>
                   </div>
@@ -138,7 +138,7 @@ import { Warehouse } from '../core/warehouses/warehouse.models';
                   >Détails</a
                 >
               </div>
-              <div class="px-5 pb-4">
+              <div class="warehouse-capacity">
                 <div class="mb-2 flex justify-between text-xs">
                   <span class="text-slate-500">Capacité occupée</span
                   ><span class="tabular-nums text-slate-300"
@@ -185,7 +185,7 @@ import { Warehouse } from '../core/warehouses/warehouse.models';
           }
         </section>
       }
-    </main>
+    </section>
   `,
   styles: [
     `
@@ -196,19 +196,19 @@ import { Warehouse } from '../core/warehouses/warehouse.models';
         display: block;
         width: 100%;
         margin-top: 0.5rem;
-        border: 1px solid #334155;
+        border: 1px solid #dfe4ea;
         border-radius: 0.75rem;
-        background: #020617;
+        background: #ffffff;
         padding: 0.7rem 0.85rem;
-        color: #f1f5f9;
+        color: #26354b;
         outline: none;
       }
       .field:focus {
-        border-color: #22d3ee;
-        box-shadow: 0 0 0 3px rgb(34 211 238 / 0.12);
+        border-color: #7483dc;
+        box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
       }
       .field::placeholder {
-        color: #64748b;
+        color: #8490a2;
       }
     `,
   ],
