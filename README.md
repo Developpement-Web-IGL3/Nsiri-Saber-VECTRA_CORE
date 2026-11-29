@@ -21,7 +21,7 @@ cp .env.example .env
 
 On Windows PowerShell, use `Copy-Item .env.example .env` instead. Set a local `POSTGRES_PASSWORD` and a `JWT_SECRET` with at least 32 characters. Keep `.env` private; it is ignored by Git.
 
-Build and start PostgreSQL, the API, and the frontend:
+Build and start PostgreSQL, the API, the frontend, and the standalone Swagger UI:
 
 ```sh
 docker compose up --build -d
@@ -34,11 +34,11 @@ The API waits for PostgreSQL's health check and applies pending Prisma migration
 | --- | --- |
 | Angular app (served by Nginx) | <http://localhost:4200> |
 | API health | <http://localhost:5000/health/> |
-| Swagger UI | <http://localhost:5000/swagger/> |
+| Swagger UI container | <http://localhost:8081/> |
 | OpenAPI JSON | <http://localhost:5000/swagger.json> |
 | PostgreSQL from the host | `localhost:5433` |
 
-The Nginx frontend also proxies `/api/`, `/health/`, and `/swagger` requests to the API. To view API logs, run `docker compose logs -f api`.
+The Nginx frontend proxies `/api/` and `/health/` requests to the API. Swagger UI runs independently in its own container and loads the OpenAPI JSON from the API. To view service logs, run `docker compose logs -f api` or `docker compose logs -f swagger-ui`.
 
 ## Run apps directly
 

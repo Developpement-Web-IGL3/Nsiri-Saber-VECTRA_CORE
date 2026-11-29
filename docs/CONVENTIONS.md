@@ -19,7 +19,7 @@ These conventions describe the current Angular/Express/TypeScript codebase and t
 ## Configuration and secrets
 
 - Read runtime configuration from environment variables and validate it in `backend/src/config/env.ts` with Zod.
-- Require a PostgreSQL `DATABASE_URL`, a `JWT_SECRET` of at least 32 characters, and a valid `FRONTEND_ORIGIN`.
+- Require a PostgreSQL `DATABASE_URL`, a `JWT_SECRET` of at least 32 characters, and valid `FRONTEND_ORIGIN` and `SWAGGER_ORIGIN` values.
 - Keep real `.env` files out of Git. `.env.example` contains placeholders only; never put credentials in source, workflow files, or logs.
 - Use the root Compose environment for the container stack and `backend/.env` for direct local API execution.
 

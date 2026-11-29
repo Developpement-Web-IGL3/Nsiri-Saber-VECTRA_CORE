@@ -30,6 +30,7 @@ services:
       SYSTEM_ADMIN_EMAIL: ${SYSTEM_ADMIN_EMAIL:-admin@vectracore.local}
       SYSTEM_ADMIN_PASSWORD: ${SYSTEM_ADMIN_PASSWORD:-}
       FRONTEND_ORIGIN: http://localhost:4200
+      SWAGGER_ORIGIN: ${SWAGGER_ORIGIN:-http://localhost:8081}
     ports:
       - "5000:5000"
     depends_on:
@@ -51,6 +52,23 @@ services:
     depends_on:
       api:
         condition: service_healthy
+
+  swagger-ui:
+    image: swaggerapi/swagger-ui:v5.36.0
+    restart: unless-stopped
+    environment:
+      SWAGGER_JSON_URL: http://localhost:5000/swagger.json
+    ports:
+      - "8081:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
 volumes:
   postgres_data:

@@ -7,11 +7,15 @@ flowchart LR
   Browser --> Nginx
   Nginx --> Angular
   Nginx -->|/api and /health| Express
+  Browser --> SwaggerUI
+  SwaggerUI -->|loads /swagger.json; Try it out calls API| Express
   Express --> UseCases
   UseCases --> Domain
   UseCases --> PrismaAdapter
   PrismaAdapter --> PostgreSQL
 ```
+
+Swagger UI is hosted by the standalone Compose service on port `8081`; the API serves its OpenAPI document on port `5000`.
 
 The application includes identity, administration, countries, warehouses, shipments, dashboard, team approvals, resources, messaging, and platform health. Role details marked UNKNOWN in `project_spec.md` remain unresolved until confirmed.
 

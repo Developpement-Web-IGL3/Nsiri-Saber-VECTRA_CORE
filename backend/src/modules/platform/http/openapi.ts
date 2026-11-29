@@ -1,5 +1,3 @@
-import swaggerUi from 'swagger-ui-express';
-
 export const openApiDocument = {
   openapi: '3.1.0',
   info: {
@@ -346,13 +344,6 @@ export const openApiDocument = {
             },
           },
         },
-      },
-    },
-    '/swagger': {
-      get: {
-        summary: 'Open the interactive API documentation',
-        operationId: 'getSwaggerUi',
-        responses: { '200': { description: 'Swagger UI HTML page' } },
       },
     },
     '/swagger.json': {
@@ -885,5 +876,3 @@ for (const pathItem of Object.values(mutablePaths)) {
     };
   }
 }
-
-export const swaggerUiMiddleware = [...swaggerUi.serve, swaggerUi.setup(openApiDocument)];
