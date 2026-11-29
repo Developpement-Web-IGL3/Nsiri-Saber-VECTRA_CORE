@@ -79,6 +79,8 @@
 > Les features ci-dessus reprennent le découpage du blueprint fourni. Ajouter toute feature découverte/clarifiée sans omettre de comportement existant. La liste n'est complète que lorsque le rapport de couverture confirme chaque route, écran, permission et règle.
 
 ## F. Vérification fonctionnelle et non fonctionnelle
+> CI GitHub du commit `0a98794` (run 46252340322) : frontend et backend réussis, job PostgreSQL en échec à `prisma migrate deploy`; les étapes DB suivantes ont été ignorées. Le téléchargement des logs détaillés est refusé par GitHub (403, droits admin requis), donc la cause reste UNKNOWN. Q12 et les vérifications dépendantes de PostgreSQL restent ouvertes.
+
 - [x] Q01 Vérifier parité de chaque page et route UI du catalogue. Preuve : `project_spec.md` réconcilié avec les 20 chemins Angular; `frontend npm test -- --watch=false` passe avec 7 tests, dont la comparaison chemins/composants lazy et la redirection wildcard.
 - [ ] Q02 Vérifier parité de chaque opération API et contrat JSON.
 - [ ] Q03 Vérifier toutes les règles métier et cas limites.
@@ -89,12 +91,12 @@
 - [ ] Q08 Vérifier responsive et accessibilité clavier/lecteur d'écran.
 - [ ] Q09 Vérifier sécurité auth, JWT, CORS, rate limit et secrets.
 - [ ] Q10 Vérifier performance, pagination et requêtes critiques.
-- [ ] Q11 Exécuter tests unitaires frontend/backend.
+- [x] Q11 Exécuter tests unitaires frontend/backend. Preuve (2026-11-29, `feature/quality-verification`) : `backend npm test` — 20/20 réussis; `frontend npm test -- --watch=false` — 7 fichiers, 16/16 réussis.
 - [ ] Q12 Exécuter tests intégration PostgreSQL.
 - [ ] Q13 Exécuter tests API et permissions.
 - [ ] Q14 Exécuter tests E2E des workflows métier complets.
 - [ ] Q15 Exécuter tests d'architecture et frontières.
-- [ ] Q16 Actualiser Graphify et analyser cycles/dépendances.
+- [x] Q16 Actualiser Graphify et analyser cycles/dépendances. Preuve (2026-11-29) : Graphify actualisé et interrogé, 880 nœuds/1694 arêtes/58 communautés; le quality gate backend passe sans cycle d'import. Les violations de frontières B14 restent ouvertes.
 - [ ] Q17 Vérifier absence de SQLite dans tout le dépôt.
 - [ ] Q18 Générer rapport de couverture fonctionnalités/routes/API/données.
 
