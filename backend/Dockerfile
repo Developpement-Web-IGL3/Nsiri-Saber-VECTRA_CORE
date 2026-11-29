@@ -20,4 +20,4 @@ COPY prisma ./prisma
 COPY --from=build --chown=node:node /app/dist ./dist
 USER node
 EXPOSE 5000
-CMD ["node", "dist/server.js"]
+CMD ["npm", "start"]
