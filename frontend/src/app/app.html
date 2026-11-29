@@ -1,161 +1,56 @@
-<main class="min-h-screen bg-slate-950 text-slate-100">
-  <header class="border-b border-slate-800 bg-slate-950/90">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-      <a class="flex items-center gap-3" routerLink="/overview" aria-label="Vectra Core home">
-        <span
-          class="grid size-10 place-items-center rounded-xl bg-cyan-400 font-bold text-slate-950"
-          >V</span
-        >
-        <span>
-          <span class="block text-sm font-semibold tracking-wide">VECTRA CORE</span>
-          <span class="block text-xs text-slate-400">Logistics workspace</span>
-        </span>
-      </a>
-      <div class="flex items-center gap-3">
-        @if (auth.session(); as session) {
-          <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
-            @if (session.user.role === 'ADMIN') {
-              <a
-                routerLink="/admin"
-                routerLinkActive="bg-slate-800 text-white"
-                ariaCurrentWhenActive="page"
-                class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
-                >Administration</a
-              >
-            } @else {
-              <a
-                routerLink="/pays"
-                routerLinkActive="bg-slate-800 text-white"
-                ariaCurrentWhenActive="page"
-                class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
-                >Pays</a
-              >
-              <a
-                routerLink="/entrepots"
-                routerLinkActive="bg-slate-800 text-white"
-                ariaCurrentWhenActive="page"
-                class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
-                >Entrepôts</a
-              >
-              <a
-                routerLink="/expeditions"
-                routerLinkActive="bg-slate-800 text-white"
-                ariaCurrentWhenActive="page"
-                class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
-                >Expéditions</a
-              >
-              <a
-                routerLink="/ressources"
-                routerLinkActive="bg-slate-800 text-white"
-                ariaCurrentWhenActive="page"
-                class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
-                >Ressources</a
-              >
-              <a
-                routerLink="/messagerie"
-                routerLinkActive="bg-slate-800 text-white"
-                ariaCurrentWhenActive="page"
-                class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
-                >Messagerie</a
-              >
-              @if (session.user.role === 'PDG') {
-                <a
-                  routerLink="/equipe/acces"
-                  routerLinkActive="bg-slate-800 text-white"
-                  ariaCurrentWhenActive="page"
-                  class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
-                  >Équipe</a
-                >
-              }
-            }
-          </nav>
-          <details class="relative lg:hidden">
-            <summary
-              class="flex min-h-11 cursor-pointer list-none items-center rounded-lg border border-slate-700 px-3 text-sm text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
-            >
-              Menu
-            </summary>
-            <nav
-              class="absolute right-0 top-12 z-10 grid min-w-48 gap-1 rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-xl"
-              aria-label="Navigation mobile"
-            >
-              @if (session.user.role === 'ADMIN') {
-                <a
-                  routerLink="/admin"
-                  routerLinkActive="bg-slate-800 text-white"
-                  ariaCurrentWhenActive="page"
-                  class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
-                  >Administration</a
-                >
-              } @else {
-                <a
-                  routerLink="/pays"
-                  routerLinkActive="bg-slate-800 text-white"
-                  ariaCurrentWhenActive="page"
-                  class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
-                  >Pays</a
-                >
-                <a
-                  routerLink="/entrepots"
-                  routerLinkActive="bg-slate-800 text-white"
-                  ariaCurrentWhenActive="page"
-                  class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
-                  >Entrepôts</a
-                >
-                <a
-                  routerLink="/expeditions"
-                  routerLinkActive="bg-slate-800 text-white"
-                  ariaCurrentWhenActive="page"
-                  class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
-                  >Expéditions</a
-                >
-                <a
-                  routerLink="/ressources"
-                  routerLinkActive="bg-slate-800 text-white"
-                  ariaCurrentWhenActive="page"
-                  class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
-                  >Ressources</a
-                >
-                <a
-                  routerLink="/messagerie"
-                  routerLinkActive="bg-slate-800 text-white"
-                  ariaCurrentWhenActive="page"
-                  class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
-                  >Messagerie</a
-                >
-                @if (session.user.role === 'PDG') {
-                  <a
-                    routerLink="/equipe/acces"
-                    routerLinkActive="bg-slate-800 text-white"
-                    ariaCurrentWhenActive="page"
-                    class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
-                    >Accès de l’équipe</a
-                  >
-                }
-              }
-            </nav>
-          </details>
-          <span class="hidden max-w-36 truncate text-xs text-slate-500 md:block">{{
-            session.user.nomComplet
-          }}</span>
-          <button
-            type="button"
-            class="rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-300 hover:border-slate-500 hover:text-white"
-            (click)="logout()"
-          >
-            Quitter
-          </button>
-        } @else {
-          <span
-            class="rounded-full border border-slate-700 px-3 py-1 text-xs font-medium text-slate-400"
-            >ESPACE SÉCURISÉ</span
-          >
-        }
+@if (auth.user(); as user) {
+  @if (user.companyId !== null) {
+    <div class="app-shell" [class.nav-open]="menuOpen()">
+      <aside class="sidebar" aria-label="Navigation principale">
+        <a class="brand" routerLink="/overview" (click)="menuOpen.set(false)">
+          <span class="brand-mark">V</span>
+          <span><strong>VECTRA</strong><small>CORE · LOGISTICS OS</small></span>
+        </a>
+        <div class="workspace-label">ESPACE ENTREPRISE</div>
+        <div class="company-chip">
+          <span class="company-avatar">{{ companyInitial() }}</span>
+          <span><strong>{{ companyLabel() }}</strong><small>{{ roleLabel() }}</small></span>
+          <span class="status-dot"></span>
+        </div>
+        <nav class="main-nav" aria-label="Navigation de l’espace">
+          <a routerLink="/overview" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">◈</span>Vue d’ensemble</a>
+          <a routerLink="/pays" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">◎</span>Marchés</a>
+          <a routerLink="/entrepots" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">▦</span>Entrepôts</a>
+          <a routerLink="/expeditions" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">⇢</span>Expéditions</a>
+          <div class="nav-section-label">COLLABORATION</div>
+          <a routerLink="/ressources" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">◇</span>Ressources</a>
+          <a routerLink="/messagerie" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">✉</span>Messagerie</a>
+          @if (user.role === 'PDG') {
+            <div class="nav-section-label">GOUVERNANCE</div>
+            <a routerLink="/equipe/acces" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">✓</span>Accès équipe</a>
+          }
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="network-status">
+          <span class="status-dot"></span>
+          <span><strong>Espace isolé</strong><small>Données privées à l’entreprise</small></span>
+        </div>
+        <div class="profile-card">
+          <span class="avatar">{{ initials() }}</span>
+          <span class="profile-copy"><strong>{{ user.nomComplet }}</strong><small>{{ user.username }}</small></span>
+          <button class="icon-button logout-button" type="button" (click)="logout()" aria-label="Se déconnecter" title="Se déconnecter">↗</button>
+        </div>
+      </aside>
+      @if (menuOpen()) {
+        <button class="mobile-scrim" aria-label="Fermer le menu" (click)="menuOpen.set(false)"></button>
+      }
+      <div class="workspace">
+        <header class="topbar">
+          <button class="menu-toggle" type="button" (click)="menuOpen.update(value => !value)" aria-label="Ouvrir le menu">☰</button>
+          <div class="breadcrumb"><span>{{ companyLabel() }}</span><b>/</b><strong>Opérations</strong></div>
+          <div class="topbar-right"><span class="live-badge"><span></span>EN DIRECT</span><span class="top-date">{{ today }}</span><span class="avatar avatar-small">{{ initials() }}</span></div>
+        </header>
+        <main id="main-content" class="main-content" tabindex="-1"><router-outlet /></main>
       </div>
     </div>
-  </header>
-
-  <section class="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+  } @else {
     <router-outlet />
-  </section>
-</main>
+  }
+} @else {
+  <router-outlet />
+}

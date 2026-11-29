@@ -153,3 +153,14 @@ Pour chaque feature, ajouter une entrée avec : ID, date, skills consultées, br
 - Graphify : graphe actualisé après la fondation; 293 nœuds et 352 arêtes. Le SQL n'est pas analysé car l'extracteur `tree_sitter_sql` est absent; le dépôt ignore les artefacts Graphify.
 - Commit/PR/merge/pull : commit bootstrap `bec967c` poussé sur `main`; commit de la feature, PR, merge et pull restent à faire.
 - Inconnues : le dépôt distant s'appelle `VECTRA_CORE` alors que le blueprint contient un placeholder de nom; permissions fines CHEF_EQUIPE/EMPLOYE et décisions métier restantes inchangées.
+
+## Journal de la parité frontend de référence
+
+- Date : 2026-11-29.
+- Branche : `feature/reference-frontend-parity` (empilée sur les correctifs Docker et migrations en attente de fusion).
+- Skills consultées : `token-efficient-workflow`, `angular-developer`, `frontend-design`, `graphify`; skill navigateur lue, CLI non installé.
+- Progression : styles globaux copiés à l’identique depuis `C:\DEV\VECTRA-CORE\frontend\src\styles.css`; shell/nav responsive alignés sur le projet de référence; routes existantes, pages API et écrans Admin/login préservés. Le nom d’entreprise utilise l’identifiant tenant car l’API locale ne fournit pas `companyName`.
+- Vérifications : styles SHA-256 identiques à la référence; `frontend npm run build` passe; images Docker reconstruites; API healthy, migrations à jour et frontend HTTP 200 sur `localhost:4200`. Pas de capture navigateur, agent-browser absent.
+- Graphify : actualisé en code-only, 884 nœuds, 1698 arêtes, 57 communautés; huit migrations SQL restent hors graphe faute de `tree_sitter_sql`.
+- Commit/PR/merge/pull : à consigner après push et merge observés.
+- Inconnues : parité visuelle contrôlée par égalité des styles et build, sans comparaison de captures d’écran.
