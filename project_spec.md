@@ -144,6 +144,7 @@ Modèles observés : Company, Country, Warehouse, Shipment, User, UserWarehouse,
 - PostgreSQL uniquement, y compris tests et environnement de développement.
 - Prisma provider PostgreSQL.
 - Intégrité tenant renforcée par clés étrangères appropriées, y compris cohérence tenant/site sur Shipment.
+- `Resource.createdById` et les participants de `Message` doivent appartenir au même `companyId` que leur ressource/message (clés étrangères composites). La suppression d'une entreprise, non exposée par l'API actuelle, cascade ses membres tenant et données liées; les comptes ADMIN sans entreprise restent hors périmètre tenant.
 - Contraintes départ ≠ arrivée et occupation ≤ capacité totale.
 - Montants/taux : décider explicitement `numeric(p,s)` selon règles métier; ne pas utiliser Float par défaut pour valeurs monétaires.
 - Indexes selon filtres tenant et usages démontrés.

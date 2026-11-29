@@ -1,8 +1,7 @@
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
 import { Prisma } from '../../../generated/prisma/client.js';
-import { env } from '../../../config/env.js';
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
+import { logSecurityEvent } from '../../../infrastructure/logging/security-audit.js';
+import { hashPassword, issueAuthToken, verifyPassword } from './auth-crypto.js';
 import type { LoginInput, RegisterInput } from '../domain/auth.schemas.js';
 
 export class IdentityError extends Error {
@@ -33,12 +32,6 @@ const publicUser = (user: {
   companyId: user.companyId,
 });
 
-const issueToken = (user: { id: number; role: string; companyId: number | null }) =>
-  jwt.sign({ sub: String(user.id), role: user.role, companyId: user.companyId }, env.JWT_SECRET, {
-    algorithm: 'HS256',
-    expiresIn: env.JWT_EXPIRES_IN as NonNullable<jwt.SignOptions['expiresIn']>,
-  });
-
 export async function listSignupCompanies() {
   return prisma.company.findMany({
     where: { active: true },
@@ -52,7 +45,7 @@ export async function register(input: RegisterInput) {
   if (!company)
     throw new IdentityError(400, 'COMPANY_UNAVAILABLE', "Cette entreprise n'est pas disponible.");
 
-  const passwordHash = await bcrypt.hash(input.password, 12);
+  const passwordHash = await hashPassword(input.password);
   try {
     const user = await prisma.$transaction(async (tx) => {
       const firstPresident =
@@ -69,9 +62,13 @@ export async function register(input: RegisterInput) {
         },
       });
     });
+    logSecurityEvent({
+      event: 'auth.registration.created',
+      role: user.role,
+    });
     return {
       user: publicUser(user),
-      token: user.status === 'ACTIF' ? issueToken(user) : null,
+      token: user.status === 'ACTIF' ? issueAuthToken(user) : null,
     };
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
@@ -89,15 +86,25 @@ export async function login(input: LoginInput) {
   const user = await prisma.user.findFirst({
     where: { OR: [{ email: input.identifier }, { username: input.identifier }] },
   });
-  const passwordMatches = user ? await bcrypt.compare(input.password, user.passwordHash) : false;
-  if (!user || !passwordMatches)
+  const passwordMatches = user ? await verifyPassword(input.password, user.passwordHash) : false;
+  if (!user || !passwordMatches) {
+    logSecurityEvent({ event: 'auth.login.failed', reason: 'invalid_credentials' });
     throw new IdentityError(401, 'INVALID_CREDENTIALS', 'Identifiants invalides.');
-  if (user.status !== 'ACTIF')
+  }
+  if (user.status !== 'ACTIF') {
+    logSecurityEvent({ event: 'auth.login.failed', reason: 'inactive_account' });
     throw new IdentityError(403, 'ACCOUNT_INACTIVE', "Ce compte n'est pas actif.");
+  }
   if (user.companyId !== null) {
     const company = await prisma.company.findFirst({ where: { id: user.companyId, active: true } });
-    if (!company)
+    if (!company) {
+      logSecurityEvent({ event: 'auth.login.failed', reason: 'inactive_company' });
       throw new IdentityError(403, 'COMPANY_INACTIVE', "Cette entreprise n'est pas active.");
+    }
   }
-  return { user: publicUser(user), token: issueToken(user) };
+  logSecurityEvent({
+    event: 'auth.login.succeeded',
+    role: user.role,
+  });
+  return { user: publicUser(user), token: issueAuthToken(user) };
 }

@@ -1,5 +1,6 @@
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
 import { IdentityError } from '../../identity/application/identity.service.js';
+import { logSecurityEvent } from '../../../infrastructure/logging/security-audit.js';
 
 const memberSelect = {
   id: true,
@@ -66,5 +67,9 @@ export async function updateCompanyMemberStatus(
       'Membre introuvable dans cette entreprise.',
     );
   }
+  logSecurityEvent({
+    event: 'team.member.status_updated',
+    status,
+  });
   return member;
 }

@@ -125,7 +125,7 @@ model Resource {
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
   company     Company        @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  createdBy   User           @relation("ResourceCreator", fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  createdBy   User           @relation("ResourceCreator", fields: [createdById, companyId], references: [id, companyId], onDelete: NoAction, onUpdate: Cascade)
 
   @@index([companyId, categorie])
   @@index([companyId, statut])
@@ -141,8 +141,8 @@ model Message {
   luAt        DateTime?
   createdAt   DateTime  @default(now())
   company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  sender      User      @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  recipient   User      @relation("MessageRecipient", fields: [recipientId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  sender      User      @relation("MessageSender", fields: [senderId, companyId], references: [id, companyId], onDelete: Cascade, onUpdate: Cascade)
+  recipient   User      @relation("MessageRecipient", fields: [recipientId, companyId], references: [id, companyId], onDelete: Cascade, onUpdate: Cascade)
 
   @@index([companyId, recipientId, createdAt])
   @@index([companyId, senderId, createdAt])
@@ -168,11 +168,12 @@ model User {
   status               UserStatus      @default(EN_ATTENTE)
   companyId            Int?
   createdAt            DateTime        @default(now())
-  company              Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  company              Company?        @relation(fields: [companyId], references: [id], onDelete: Cascade)
   warehouseAssignments UserWarehouse[]
   createdResources     Resource[]      @relation("ResourceCreator")
   sentMessages         Message[]       @relation("MessageSender")
   receivedMessages     Message[]       @relation("MessageRecipient")
 
+  @@unique([id, companyId])
   @@index([companyId, status])
 }

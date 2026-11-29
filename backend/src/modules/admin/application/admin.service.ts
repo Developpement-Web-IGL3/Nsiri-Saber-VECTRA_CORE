@@ -1,5 +1,6 @@
 import { Prisma } from '../../../generated/prisma/client.js';
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
+import { logSecurityEvent } from '../../../infrastructure/logging/security-audit.js';
 import { IdentityError } from '../../identity/application/identity.service.js';
 import type { CreateCompanyInput, UpdateUserInput } from '../domain/admin.schemas.js';
 
@@ -29,10 +30,12 @@ export function listCompanies() {
 export async function createCompany(input: CreateCompanyInput) {
   const slug = slugify(input.nom);
   try {
-    return await prisma.company.create({
+    const company = await prisma.company.create({
       data: { nom: input.nom, slug },
       select: { id: true, nom: true, slug: true, active: true, createdAt: true },
     });
+    logSecurityEvent({ event: 'admin.company.created' });
+    return company;
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
       throw new IdentityError(
@@ -66,7 +69,7 @@ export async function updateUser(id: number, input: UpdateUserInput) {
   if (input.status !== undefined) data.status = input.status;
   if (input.role !== undefined) data.role = input.role;
   try {
-    return await prisma.user.update({
+    const user = await prisma.user.update({
       where: { id },
       data,
       select: {
@@ -80,6 +83,14 @@ export async function updateUser(id: number, input: UpdateUserInput) {
         company: { select: { nom: true } },
       },
     });
+    logSecurityEvent({
+      event: 'admin.user.updated',
+      changedFields: [
+        ...(input.role !== undefined ? (['role'] as const) : []),
+        ...(input.status !== undefined ? (['status'] as const) : []),
+      ],
+    });
+    return user;
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
       throw new IdentityError(404, 'USER_NOT_FOUND', 'Utilisateur introuvable.');
