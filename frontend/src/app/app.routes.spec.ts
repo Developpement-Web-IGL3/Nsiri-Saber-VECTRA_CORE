@@ -24,7 +24,11 @@ const routeCatalog: RouteEntry[] = [
   { path: '/expeditions/:id', component: 'ShipmentDetailPage', protected: true },
   { path: '/pays/:paysId/entrepots', component: 'WarehousesPage', protected: true },
   { path: '/pays/:paysId/entrepots/nouveau', component: 'WarehouseFormPage', protected: true },
-  { path: '/pays/:paysId/entrepots/:warehouseId/modifier', component: 'WarehouseFormPage', protected: true },
+  {
+    path: '/pays/:paysId/entrepots/:warehouseId/modifier',
+    component: 'WarehouseFormPage',
+    protected: true,
+  },
   { path: '/pays/nouveau', component: 'CountryFormPage', protected: true },
   { path: '/pays/:paysId/modifier', component: 'CountryFormPage', protected: true },
   { path: '/overview', component: 'OverviewPage', protected: true },
@@ -33,8 +37,9 @@ const routeCatalog: RouteEntry[] = [
 describe('Angular route catalogue parity', () => {
   it('matches every configured URL and lazy page component to the project catalogue', async () => {
     const configured = routes.filter((route) => route.path !== '**');
-    expect(configured.map((route) => route.path === '' ? '/' : `/${route.path}`).sort())
-      .toEqual(routeCatalog.map((route) => route.path).sort());
+    expect(configured.map((route) => (route.path === '' ? '/' : `/${route.path}`)).sort()).toEqual(
+      routeCatalog.map((route) => route.path).sort(),
+    );
 
     for (const entry of routeCatalog) {
       const routePath = entry.path === '/' ? '' : entry.path.slice(1);
@@ -45,13 +50,19 @@ describe('Angular route catalogue parity', () => {
         continue;
       }
 
-      expect(route?.loadComponent, `${entry.path} should lazy load its page`).toBeTypeOf('function');
+      expect(route?.loadComponent, `${entry.path} should lazy load its page`).toBeTypeOf(
+        'function',
+      );
       const page = await route?.loadComponent?.();
-      const selector = (page as { ɵcmp?: { selectors?: string[][] } } | undefined)?.ɵcmp?.selectors?.[0]?.[0];
+      const selector = (page as { ɵcmp?: { selectors?: string[][] } } | undefined)?.ɵcmp
+        ?.selectors?.[0]?.[0];
       const expectedSelector = `app-${entry.component.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()}`;
       expect(selector, `Wrong page component for ${entry.path}`).toBe(expectedSelector);
       if (entry.protected) {
-        expect(route?.canActivate?.length, `${entry.path} should have an access guard`).toBeGreaterThan(0);
+        expect(
+          route?.canActivate?.length,
+          `${entry.path} should have an access guard`,
+        ).toBeGreaterThan(0);
       }
     }
   });

@@ -1,8 +1,8 @@
-import { app } from "./app.js";
-import { env } from "./config/env.js";
-import { prisma } from "./infrastructure/database/prisma-client.js";
+import { app } from './app.js';
+import { env } from './config/env.js';
+import { prisma } from './infrastructure/database/prisma-client.js';
 
-const server = app.listen(env.PORT, "0.0.0.0", () => {
+const server = app.listen(env.PORT, '0.0.0.0', () => {
   console.info(`Vectra Core API listening on port ${env.PORT}`);
 });
 
@@ -13,5 +13,5 @@ const shutdown = async () => {
   });
 };
 
-process.on("SIGINT", shutdown);
-process.on("SIGTERM", shutdown);
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);

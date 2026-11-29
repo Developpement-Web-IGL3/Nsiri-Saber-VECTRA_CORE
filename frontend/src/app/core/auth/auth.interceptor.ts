@@ -18,7 +18,9 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
     catchError((error: unknown) => {
       if (error instanceof HttpErrorResponse) {
         const body = error.error as { error?: { message?: string; code?: string } } | null;
-        const normalized = new Error(body?.error?.message ?? 'Le service est momentanément indisponible.') as ApiError;
+        const normalized = new Error(
+          body?.error?.message ?? 'Le service est momentanément indisponible.',
+        ) as ApiError;
         normalized.status = error.status;
         normalized.code = body?.error?.code;
         return throwError(() => normalized);

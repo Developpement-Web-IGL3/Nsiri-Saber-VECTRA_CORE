@@ -1,7 +1,7 @@
-import { Prisma } from "../../../generated/prisma/client.js";
-import { prisma } from "../../../infrastructure/database/prisma-client.js";
-import { IdentityError } from "../../identity/application/identity.service.js";
-import type { CreateResourceInput, UpdateResourceInput } from "../domain/resource.schemas.js";
+import { Prisma } from '../../../generated/prisma/client.js';
+import { prisma } from '../../../infrastructure/database/prisma-client.js';
+import { IdentityError } from '../../identity/application/identity.service.js';
+import type { CreateResourceInput, UpdateResourceInput } from '../domain/resource.schemas.js';
 
 const resourceFields = {
   id: true,
@@ -25,11 +25,15 @@ export function listResources(companyId: number) {
   return prisma.resource.findMany({
     where: resourceTenantWhere(companyId),
     select: resourceFields,
-    orderBy: [{ categorie: "asc" }, { nom: "asc" }],
+    orderBy: [{ categorie: 'asc' }, { nom: 'asc' }],
   });
 }
 
-export async function createResource(companyId: number, createdById: number, input: CreateResourceInput) {
+export async function createResource(
+  companyId: number,
+  createdById: number,
+  input: CreateResourceInput,
+) {
   return prisma.resource.create({
     data: {
       ...input,
@@ -43,8 +47,11 @@ export async function createResource(companyId: number, createdById: number, inp
 }
 
 export async function getResource(id: number, companyId: number) {
-  const resource = await prisma.resource.findFirst({ where: resourceIdWhere(id, companyId), select: resourceFields });
-  if (!resource) throw new IdentityError(404, "RESOURCE_NOT_FOUND", "Ressource introuvable.");
+  const resource = await prisma.resource.findFirst({
+    where: resourceIdWhere(id, companyId),
+    select: resourceFields,
+  });
+  if (!resource) throw new IdentityError(404, 'RESOURCE_NOT_FOUND', 'Ressource introuvable.');
   return resource;
 }
 
@@ -59,12 +66,14 @@ export async function updateResource(id: number, companyId: number, input: Updat
   if (input.statut !== undefined) data.statut = input.statut;
 
   const result = await prisma.resource.updateMany({ where: resourceIdWhere(id, companyId), data });
-  if (result.count === 0) throw new IdentityError(404, "RESOURCE_NOT_FOUND", "Ressource introuvable.");
+  if (result.count === 0)
+    throw new IdentityError(404, 'RESOURCE_NOT_FOUND', 'Ressource introuvable.');
   return getResource(id, companyId);
 }
 
 export async function deleteResource(id: number, companyId: number) {
   const result = await prisma.resource.deleteMany({ where: resourceIdWhere(id, companyId) });
-  if (result.count === 0) throw new IdentityError(404, "RESOURCE_NOT_FOUND", "Ressource introuvable.");
+  if (result.count === 0)
+    throw new IdentityError(404, 'RESOURCE_NOT_FOUND', 'Ressource introuvable.');
   return { id, deleted: true as const };
 }

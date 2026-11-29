@@ -22,6 +22,6 @@ export interface WarehouseInput {
 }
 
 export interface WarehouseAssignments {
-  candidates: Array<{ id: number; nomComplet: string; email: string }>;
+  candidates: { id: number; nomComplet: string; email: string }[];
   userIds: number[];
 }

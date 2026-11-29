@@ -22,7 +22,7 @@
 - [x] B05 Créer `frontend/` Angular et son Dockerfile. Preuve : Angular 22.2 scaffoldé et `npm run build` réussi.
 - [x] B06 Créer `backend/` API et son Dockerfile. Preuve : Prisma Client 7.10.1 généré et `npm run build` réussi.
 - [x] B07 Créer `docs/`, `rapport/`, `presentation/`. Preuve : documentation de démarrage, architecture et fichiers README de livraison.
-- [ ] B08 Ajouter lint, format, typecheck, tests et builds dans les scripts.
+- [x] B08 Ajouter lint, format, typecheck, tests et builds dans les scripts. Preuve : scripts frontend/backend ajoutés pour lint, format/format:check et typecheck (les scripts test/build existaient). Angular ESLint 22.8 avec règles TS/templates/accessibilité; ESLint 10/TypeScript ESLint backend; Prettier 3.8. Vérifié : lint et format:check passent dans les deux apps; frontend typecheck/build et tests (7) passent; backend typecheck/build et tests (15) passent.
 - [ ] B09 Configurer CI pour frontend, backend, tests, architecture et PostgreSQL.
 - [ ] B10 Mettre en place les tests de dépendances et cycles de modules.
 - [ ] B11 Mettre en place les contrôles statiques des règles Angular natives.

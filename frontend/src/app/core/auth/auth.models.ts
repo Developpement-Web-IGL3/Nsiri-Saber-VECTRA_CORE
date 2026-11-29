@@ -22,7 +22,7 @@ export interface SignupCompany {
   slug: string;
 }
 
-export interface AuthResponse extends AuthSession {}
+export type AuthResponse = AuthSession;
 export interface RegistrationResponse {
   token: string | null;
   user: AuthUser;
