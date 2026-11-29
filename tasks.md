@@ -16,7 +16,7 @@
 
 ## B. Initialisation du dépôt et architecture
 - [x] B01 Créer exactement la structure racine prescrite dans `agent.md`. Preuve : fichiers de contrôle et dossiers `frontend/`, `backend/`, `docs/`, `rapport/`, `presentation/` présents.
-- [ ] B02 Créer `README.md` avec démarrage local, Docker, scripts et architecture.
+- [x] B02 Créer `README.md` avec démarrage local, Docker, scripts et architecture. Preuve : `README.md` décrit prérequis, configuration locale/Docker, ports, scripts réels, seed admin et liens d'architecture/API; `docker compose --env-file .env.example config --quiet` validé.
 - [x] B03 Créer `docker-compose.yml` pour frontend, backend et PostgreSQL. Preuve : `docker compose --env-file .env.example config --quiet` termine avec succès.
 - [x] B04 Créer `.env.example` sans secrets. Preuve : `.env.example` contient uniquement des valeurs de démonstration locales.
 - [x] B05 Créer `frontend/` Angular et son Dockerfile. Preuve : Angular 22.2 scaffoldé et `npm run build` réussi.
