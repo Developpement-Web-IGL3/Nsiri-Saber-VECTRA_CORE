@@ -1,3 +1,6 @@
+-- Shipment foreign keys reference Warehouse(id, companyId).
+CREATE UNIQUE INDEX IF NOT EXISTS "Warehouse_id_companyId_key" ON "Warehouse"("id", "companyId");
+
 -- Clear the enum left behind if a previous attempt failed partway through.
 DROP TYPE IF EXISTS "ShipmentStatus";
 CREATE TYPE "ShipmentStatus" AS ENUM ('EN_PREPARATION', 'EN_TRANSIT', 'DEDOUANEMENT', 'LIVRE');
