@@ -19,21 +19,19 @@ import { UserStatus } from '../core/auth/auth.models';
   selector: 'app-admin-page',
   imports: [ReactiveFormsModule],
   template: `
-    <main class="min-h-screen bg-slate-950 px-5 py-8 text-slate-100 sm:px-8">
+    <main class="admin-page">
       <div class="mx-auto max-w-7xl">
-        <header
-          class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6"
-        >
+        <header class="admin-top">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[.22em] text-cyan-300">
+            <p class="eyebrow">
               VECTRA CORE · ADMINISTRATION
             </p>
-            <h1 class="mt-2 text-3xl font-semibold">Console système</h1>
-            <p class="mt-1 text-sm text-slate-400">Entreprises et accès de la plateforme</p>
+            <h1>Console système</h1>
+            <p>Entreprises et accès de la plateforme</p>
           </div>
           <button
             type="button"
-            class="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-300 hover:bg-slate-900"
+            class="button button-quiet"
             (click)="logout()"
           >
             Se déconnecter
@@ -57,8 +55,8 @@ import { UserStatus } from '../core/auth/auth.models';
           </div>
         }
 
-        <section class="mt-8 grid gap-6 xl:grid-cols-[.8fr_1.2fr]">
-          <article class="panel h-fit">
+        <section class="admin-grid">
+          <article class="panel admin-company-panel">
             <h2 class="text-lg font-semibold">Créer une entreprise</h2>
             <p class="mt-1 text-sm text-slate-400">
               Elle sera ouverte aux demandes d’accès dès sa création.
@@ -80,7 +78,7 @@ import { UserStatus } from '../core/auth/auth.models';
               </button>
             </form>
           </article>
-          <article class="panel">
+          <article class="panel admin-company-panel">
             <div class="flex items-end justify-between gap-4">
               <div>
                 <h2 class="text-lg font-semibold">Entreprises</h2>
@@ -119,7 +117,7 @@ import { UserStatus } from '../core/auth/auth.models';
           </article>
         </section>
 
-        <section class="panel mt-6">
+        <section class="panel admin-users-panel mt-6">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 class="text-lg font-semibold">Comptes utilisateurs</h2>
@@ -134,8 +132,8 @@ import { UserStatus } from '../core/auth/auth.models';
           } @else if (!users().length) {
             <p class="py-10 text-center text-sm text-slate-400">Aucun compte à afficher.</p>
           } @else {
-            <div class="mt-5 overflow-x-auto">
-              <table class="w-full min-w-[780px] text-left text-sm">
+          <div class="admin-table-wrap mt-5">
+              <table class="admin-table min-w-[780px]">
                 <thead class="text-xs uppercase tracking-wide text-slate-500">
                   <tr>
                     <th class="pb-3 pr-4">Personne</th>
@@ -157,7 +155,7 @@ import { UserStatus } from '../core/auth/auth.models';
                       </td>
                       <td class="py-4 pr-4">
                         @if (user.role === 'ADMIN') {
-                          <span class="rounded-md bg-violet-950 px-2 py-1 text-xs text-violet-200"
+                      <span class="account-status"
                             >ADMIN</span
                           >
                         } @else {
@@ -185,7 +183,7 @@ import { UserStatus } from '../core/auth/auth.models';
                       </td>
                       <td class="py-4">
                         <button
-                          class="rounded-lg bg-cyan-700 px-3 py-2 text-xs font-semibold text-white hover:bg-cyan-600 disabled:opacity-40"
+                          class="table-action"
                           type="button"
                           [disabled]="savingUserId() === user.id || !hasChanges(user)"
                           (click)="saveUser(user)"
@@ -208,39 +206,40 @@ import { UserStatus } from '../core/auth/auth.models';
       :host {
         display: block;
       }
-      .panel {
-        border: 1px solid #1e293b;
-        border-radius: 1rem;
-        background: rgb(15 23 42 / 0.75);
-        padding: 1.25rem;
-      }
+      .admin-page { padding-top: 0; background: #f4f6fb; }
+      .admin-heading { display: block; padding: 24px 0 18px; }
+      .admin-grid { margin-top: 8px; }
+      .admin-company-panel, .admin-users-panel { padding: 1.25rem; }
+      .admin-top h1 { margin: 8px 0 3px; font-size: 1.8rem; }
+      .admin-top p:not(.eyebrow) { margin: 0; color: #6f7d90; font-size: 12px; }
+      .admin-page .panel { border-color: #e2e6ec; background: #fff; box-shadow: 0 8px 24px #25365a0a; }
       .field,
       .select {
         display: block;
         width: 100%;
         margin-top: 0.5rem;
-        border: 1px solid #334155;
+        border: 1px solid #dfe4ea;
         border-radius: 0.7rem;
-        background: #020617;
+        background: white;
         padding: 0.7rem 0.8rem;
-        color: #f1f5f9;
+        color: #26354b;
         outline: none;
       }
       .field:focus,
       .select:focus {
-        border-color: #22d3ee;
-        box-shadow: 0 0 0 3px rgb(34 211 238 / 0.12);
+        border-color: #7483dc;
+        box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
       }
       .primary {
         width: 100%;
         border-radius: 0.7rem;
-        background: #0e7490;
+        background: #dfe4ff;
         padding: 0.75rem 1rem;
-        color: white;
+        color: #414a83;
         font-weight: 600;
       }
       .primary:hover:not(:disabled) {
-        background: #0891b2;
+        background: #d2dbff;
       }
       .primary:disabled {
         cursor: not-allowed;

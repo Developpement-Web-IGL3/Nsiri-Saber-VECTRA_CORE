@@ -305,3 +305,34 @@ svg { display: block; }
 .caption-rule { background: #9eadd233; }
 .team-error { padding: 20px; }
 @media (max-width: 760px) { .team-member-row { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; }.team-member-role { grid-column: 2; }.team-member-row > .account-status { grid-column: 3; grid-row: 1; }.team-member-actions { grid-column: 2 / -1; justify-content: flex-start; } }
+
+/* Normalize the legacy dark utility classes used throughout role workspaces. */
+[class~="bg-slate-950"], [class~="bg-slate-950/50"], [class~="bg-slate-950/70"] { background-color: #fff !important; }
+[class~="bg-slate-900"], [class~="bg-slate-900/30"], [class~="bg-slate-900/40"], [class~="bg-slate-900/50"], [class~="bg-slate-900/60"], [class~="bg-slate-900/70"], [class~="bg-slate-900/80"] { background-color: #f7f8ff !important; }
+[class~="bg-slate-800"], [class~="bg-slate-800/50"], [class~="bg-slate-800/60"] { background-color: #edf0ff !important; }
+[class~="bg-slate-700"], [class~="bg-slate-700/50"] { background-color: #e8efff !important; }
+[class~="bg-cyan-950"], [class~="bg-cyan-950/40"], [class~="bg-cyan-950/50"], [class~="bg-cyan-950/60"] { background-color: #edf5ff !important; }
+[class~="bg-cyan-900"], [class~="bg-cyan-900/40"] { background-color: #e8f2ff !important; }
+[class~="bg-cyan-700"], [class~="bg-cyan-600"] { background-color: #dfe4ff !important; }
+[class~="bg-violet-950"], [class~="bg-violet-900"] { background-color: #f0efff !important; }
+[class~="bg-emerald-950"], [class~="bg-emerald-950/40"], [class~="bg-emerald-950/50"], [class~="bg-emerald-950/60"] { background-color: #edf8f2 !important; }
+[class~="bg-rose-950"], [class~="bg-rose-950/40"], [class~="bg-rose-950/50"], [class~="bg-rose-950/60"] { background-color: #fff1f1 !important; }
+[class~="bg-amber-950"], [class~="bg-amber-950/40"], [class~="bg-amber-950/50"], [class~="bg-amber-950/60"] { background-color: #fff7e8 !important; }
+[class~="text-white"], [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"] { color: #34415e !important; }
+[class~="text-slate-400"], [class~="text-slate-500"], [class~="text-slate-600"] { color: #68758d !important; }
+[class~="text-cyan-200"], [class~="text-cyan-300"], [class~="text-cyan-400"] { color: #5262a5 !important; }
+[class~="text-violet-200"], [class~="text-violet-300"] { color: #62549a !important; }
+[class~="text-emerald-200"], [class~="text-emerald-300"] { color: #36745a !important; }
+[class~="text-rose-200"], [class~="text-rose-300"] { color: #a14e54 !important; }
+[class~="text-amber-200"], [class~="text-amber-300"] { color: #8d641d !important; }
+[class~="border-slate-800"], [class~="border-slate-700"], [class~="border-slate-600"] { border-color: #e0e4f0 !important; }
+[class~="border-cyan-900"], [class~="border-cyan-800"] { border-color: #d6e4f8 !important; }
+[class~="border-emerald-900"], [class~="border-rose-900"], [class~="border-amber-900"] { border-color: #e4e7ef !important; }
+[class~="hover:bg-slate-900"]:hover, [class~="hover:bg-slate-800"]:hover, [class~="hover:bg-slate-700"]:hover { background-color: #e8ebff !important; }
+[class~="hover:bg-cyan-600"]:hover, [class~="hover:bg-cyan-700"]:hover { background-color: #d2dbff !important; }
+[class~="hover:text-cyan-200"]:hover, [class~="hover:text-cyan-300"]:hover { color: #414a83 !important; }
+.login-page { display: block; background: #fff; }
+.login-page-inner { display: grid; min-height: 100vh; max-width: none; grid-template-columns: minmax(400px, .82fr) 1.18fr; gap: 0; }
+.login-page .login-visual { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding: clamp(30px, 6vw, 90px); }
+.login-page .login-panel { width: 100%; max-width: none; min-height: 100vh; justify-content: center; border: 0; border-radius: 0; background: #fff; padding: clamp(28px, 6vw, 90px); box-shadow: none; }
+@media (max-width: 1023px) { .login-page-inner { display: block; }.login-page .login-visual { display: none; }.login-page .login-panel { min-height: 100vh; } }

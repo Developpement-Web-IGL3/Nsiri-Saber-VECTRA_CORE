@@ -10,11 +10,11 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
   selector: 'app-login-page',
   imports: [ReactiveFormsModule],
   template: `
-    <main class="min-h-screen bg-slate-950 px-5 py-10 text-slate-100 sm:px-8">
+    <main class="login-page">
       <div
-        class="mx-auto grid min-h-[calc(100vh-5rem)] max-w-6xl items-center gap-12 lg:grid-cols-[1fr_0.9fr]"
+        class="login-page-inner mx-auto grid min-h-screen max-w-6xl items-center gap-12 lg:grid-cols-[1fr_0.9fr]"
       >
-        <section class="hidden lg:block">
+        <section class="login-visual hidden lg:block">
           <p class="text-sm font-semibold uppercase tracking-[0.24em] text-cyan-300">VECTRA CORE</p>
           <h1 class="mt-6 max-w-xl text-5xl font-semibold leading-tight tracking-tight">
             Le pilotage de vos opérations, au même endroit.
@@ -28,7 +28,7 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
         </section>
 
         <section
-          class="mx-auto w-full max-w-xl rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl shadow-black/30 sm:p-9"
+          class="login-panel mx-auto w-full max-w-xl rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl shadow-black/30 sm:p-9"
         >
           <div class="mb-8">
             <p class="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300 lg:hidden">
@@ -213,32 +213,32 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
         display: block;
         width: 100%;
         margin-top: 0.5rem;
-        border: 1px solid #334155;
+        border: 1px solid #dce2e9;
         border-radius: 0.75rem;
-        background: #020617;
+        background: #fff;
         padding: 0.75rem 0.875rem;
-        color: #f1f5f9;
+        color: #26354b;
         outline: none;
       }
       .field:focus {
-        border-color: #22d3ee;
-        box-shadow: 0 0 0 3px rgb(34 211 238 / 0.12);
+        border-color: #7483dc;
+        box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
       }
       .field::placeholder {
-        color: #64748b;
+        color: #8490a2;
       }
       .primary {
         width: 100%;
         margin-top: 0.5rem;
         border-radius: 0.75rem;
-        background: #0891b2;
+        background: #dfe4ff;
         padding: 0.8rem 1rem;
-        color: white;
+        color: #414a83;
         font-weight: 600;
         transition: background 0.15s;
       }
       .primary:hover:not(:disabled) {
-        background: #06b6d4;
+        background: #d2dbff;
       }
       .primary:disabled {
         cursor: not-allowed;
