@@ -17,38 +17,52 @@
             @if (session.user.role === 'ADMIN') {
               <a
                 routerLink="/admin"
+                routerLinkActive="bg-slate-800 text-white"
+                ariaCurrentWhenActive="page"
                 class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
                 >Administration</a
               >
             } @else {
               <a
                 routerLink="/pays"
+                routerLinkActive="bg-slate-800 text-white"
+                ariaCurrentWhenActive="page"
                 class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
                 >Pays</a
               >
               <a
                 routerLink="/entrepots"
+                routerLinkActive="bg-slate-800 text-white"
+                ariaCurrentWhenActive="page"
                 class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
                 >Entrepôts</a
               >
               <a
                 routerLink="/expeditions"
+                routerLinkActive="bg-slate-800 text-white"
+                ariaCurrentWhenActive="page"
                 class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
                 >Expéditions</a
               >
               <a
                 routerLink="/ressources"
+                routerLinkActive="bg-slate-800 text-white"
+                ariaCurrentWhenActive="page"
                 class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
                 >Ressources</a
               >
               <a
                 routerLink="/messagerie"
+                routerLinkActive="bg-slate-800 text-white"
+                ariaCurrentWhenActive="page"
                 class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
                 >Messagerie</a
               >
               @if (session.user.role === 'PDG') {
                 <a
                   routerLink="/equipe/acces"
+                  routerLinkActive="bg-slate-800 text-white"
+                  ariaCurrentWhenActive="page"
                   class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-900 hover:text-white"
                   >Équipe</a
                 >
@@ -68,38 +82,52 @@
               @if (session.user.role === 'ADMIN') {
                 <a
                   routerLink="/admin"
+                  routerLinkActive="bg-slate-800 text-white"
+                  ariaCurrentWhenActive="page"
                   class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
                   >Administration</a
                 >
               } @else {
                 <a
                   routerLink="/pays"
+                  routerLinkActive="bg-slate-800 text-white"
+                  ariaCurrentWhenActive="page"
                   class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
                   >Pays</a
                 >
                 <a
                   routerLink="/entrepots"
+                  routerLinkActive="bg-slate-800 text-white"
+                  ariaCurrentWhenActive="page"
                   class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
                   >Entrepôts</a
                 >
                 <a
                   routerLink="/expeditions"
+                  routerLinkActive="bg-slate-800 text-white"
+                  ariaCurrentWhenActive="page"
                   class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
                   >Expéditions</a
                 >
                 <a
                   routerLink="/ressources"
+                  routerLinkActive="bg-slate-800 text-white"
+                  ariaCurrentWhenActive="page"
                   class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
                   >Ressources</a
                 >
                 <a
                   routerLink="/messagerie"
+                  routerLinkActive="bg-slate-800 text-white"
+                  ariaCurrentWhenActive="page"
                   class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
                   >Messagerie</a
                 >
                 @if (session.user.role === 'PDG') {
                   <a
                     routerLink="/equipe/acces"
+                    routerLinkActive="bg-slate-800 text-white"
+                    ariaCurrentWhenActive="page"
                     class="min-h-11 rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-slate-800"
                     >Accès de l’équipe</a
                   >

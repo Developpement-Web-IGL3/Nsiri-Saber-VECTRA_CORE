@@ -1,5 +1,7 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DecimalPipe } from '@angular/common';
 import {
+  DestroyRef,
   ChangeDetectionStrategy,
   Component,
   OnInit,
@@ -317,6 +319,7 @@ import { ResourceService } from '../core/resources/resource.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResourcesPage implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly service = inject(ResourceService);
   readonly resources = signal<Resource[]>([]);
@@ -369,6 +372,7 @@ export class ResourcesPage implements OnInit {
     this.service
       .list()
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (resources) => this.resources.set(resources),
         error: (error: Error) => this.error.set(error.message),
@@ -442,19 +446,22 @@ export class ResourcesPage implements OnInit {
     this.saving.set(true);
     const request =
       resourceId === null ? this.service.create(input) : this.service.update(resourceId, input);
-    request.pipe(finalize(() => this.saving.set(false))).subscribe({
-      next: (resource) => {
-        this.form.markAsPristine();
-        this.cancelEdit();
-        this.notice.set(
-          resourceId === null
-            ? `${resource.nom} a été ajouté à l’inventaire.`
-            : `${resource.nom} a été mis à jour.`,
-        );
-        this.load();
-      },
-      error: (error: Error) => this.error.set(error.message),
-    });
+    request
+      .pipe(finalize(() => this.saving.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (resource) => {
+          this.form.markAsPristine();
+          this.cancelEdit();
+          this.notice.set(
+            resourceId === null
+              ? `${resource.nom} a été ajouté à l’inventaire.`
+              : `${resource.nom} a été mis à jour.`,
+          );
+          this.load();
+        },
+        error: (error: Error) => this.error.set(error.message),
+      });
   }
 
   remove(resource: Resource): void {
@@ -465,6 +472,7 @@ export class ResourcesPage implements OnInit {
     this.service
       .delete(resource.id)
       .pipe(finalize(() => this.deletingId.set(null)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
           this.notice.set(`${resource.nom} a été retiré de l’inventaire.`);

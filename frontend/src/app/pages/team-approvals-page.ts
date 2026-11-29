@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  DestroyRef,
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { finalize } from 'rxjs';
 import { TeamMember } from '../core/team/team.models';
 import { TeamService } from '../core/team/team.service';
@@ -139,6 +147,7 @@ import { TeamService } from '../core/team/team.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TeamApprovalsPage implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly service = inject(TeamService);
   readonly members = signal<TeamMember[]>([]);
   readonly loading = signal(true);
@@ -156,6 +165,7 @@ export class TeamApprovalsPage implements OnInit {
     this.service
       .members()
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (members) => this.members.set(members),
         error: (error: Error) => this.error.set(error.message),
@@ -169,6 +179,7 @@ export class TeamApprovalsPage implements OnInit {
     this.service
       .updateStatus(member.id, status)
       .pipe(finalize(() => this.updatingId.set(null)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (updated) => {
           this.members.update((members) =>

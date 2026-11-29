@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  DestroyRef,
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin, of } from 'rxjs';
@@ -153,6 +161,7 @@ import { ShipmentService } from '../core/shipments/shipment.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShipmentFormPage implements OnInit, DirtyFormPage {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly warehousesService = inject(WarehouseService);
   private readonly service = inject(ShipmentService);
@@ -185,6 +194,7 @@ export class ShipmentFormPage implements OnInit, DirtyFormPage {
       shipment: this.shipmentId ? this.service.get(this.shipmentId) : of(null),
     })
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: ({ warehouses, shipment }) => {
           this.warehouses.set(warehouses);
@@ -229,12 +239,15 @@ export class ShipmentFormPage implements OnInit, DirtyFormPage {
     const request = this.shipmentId
       ? this.service.update(this.shipmentId, input)
       : this.service.create(input);
-    request.pipe(finalize(() => this.saving.set(false))).subscribe({
-      next: (shipment) => {
-        this.form.markAsPristine();
-        void this.router.navigate(['/expeditions', shipment.id]);
-      },
-      error: (error: Error) => this.error.set(error.message),
-    });
+    request
+      .pipe(finalize(() => this.saving.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (shipment) => {
+          this.form.markAsPristine();
+          void this.router.navigate(['/expeditions', shipment.id]);
+        },
+        error: (error: Error) => this.error.set(error.message),
+      });
   }
 }

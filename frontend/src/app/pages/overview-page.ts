@@ -1,5 +1,7 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import {
+  DestroyRef,
   ChangeDetectionStrategy,
   Component,
   OnInit,
@@ -337,6 +339,7 @@ import { ShipmentStatus } from '../core/shipments/shipment.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverviewPage implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly service = inject(DashboardService);
   readonly overview = signal<DashboardOverview | null>(null);
   readonly loading = signal(true);
@@ -358,6 +361,7 @@ export class OverviewPage implements OnInit {
     this.service
       .overview()
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (data) => this.overview.set(data),
         error: (error: Error) => this.error.set(error.message),

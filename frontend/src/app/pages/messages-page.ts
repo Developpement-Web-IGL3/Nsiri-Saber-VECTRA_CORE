@@ -1,5 +1,7 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import {
+  DestroyRef,
   ChangeDetectionStrategy,
   Component,
   OnInit,
@@ -330,6 +332,7 @@ type MessageFolder = 'inbox' | 'sent';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MessagesPage implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly service = inject(MessageService);
   readonly folder = signal<MessageFolder>('inbox');
@@ -367,11 +370,14 @@ export class MessagesPage implements OnInit {
     this.error.set('');
     this.loading.set(true);
     const request = folder === 'inbox' ? this.service.inbox() : this.service.sent();
-    request.pipe(finalize(() => this.loading.set(false))).subscribe({
-      next: (messages) =>
-        folder === 'inbox' ? this.inboxMessages.set(messages) : this.sentMessages.set(messages),
-      error: (error: Error) => this.error.set(error.message),
-    });
+    request
+      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (messages) =>
+          folder === 'inbox' ? this.inboxMessages.set(messages) : this.sentMessages.set(messages),
+        error: (error: Error) => this.error.set(error.message),
+      });
   }
 
   setFolder(folder: MessageFolder): void {
@@ -385,6 +391,7 @@ export class MessagesPage implements OnInit {
     this.service
       .people()
       .pipe(finalize(() => this.peopleLoading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (people) => this.people.set(people),
         error: (error: Error) => this.error.set(error.message),
@@ -395,15 +402,18 @@ export class MessagesPage implements OnInit {
     this.selected.set(message);
     this.error.set('');
     if (this.folder() !== 'inbox' || message.luAt !== null) return;
-    this.service.markRead(message.id).subscribe({
-      next: (updated) => {
-        this.inboxMessages.update((items) =>
-          items.map((item) => (item.id === updated.id ? updated : item)),
-        );
-        if (this.selected()?.id === updated.id) this.selected.set(updated);
-      },
-      error: (error: Error) => this.error.set(error.message),
-    });
+    this.service
+      .markRead(message.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (updated) => {
+          this.inboxMessages.update((items) =>
+            items.map((item) => (item.id === updated.id ? updated : item)),
+          );
+          if (this.selected()?.id === updated.id) this.selected.set(updated);
+        },
+        error: (error: Error) => this.error.set(error.message),
+      });
   }
 
   openComposer(): void {
@@ -437,6 +447,7 @@ export class MessagesPage implements OnInit {
     this.service
       .send(payload)
       .pipe(finalize(() => this.sending.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (message) => {
           this.closeComposer();

@@ -37,20 +37,20 @@
 - [x] B20 Configurer Nginx/proxy et communication frontend-backend. Preuve : `frontend/nginx.conf` proxy `/api/`, health et Swagger vers l'API; Compose attend healthchecks DB/API; `docker compose --env-file .env.example config --quiet` passe.
 
 ## C. Règles Angular natives — gates de fondation
-- [ ] C01 Configurer Angular standalone et bootstrap moderne.
-- [ ] C02 Configurer `provideRouter` et la configuration centrale `Routes`.
-- [ ] C03 Définir le layout racine avec `RouterOutlet`.
-- [ ] C04 Définir navigation avec `RouterLink`, `RouterLinkActive` et Router API.
-- [ ] C05 Définir lazy loading (`loadComponent`/`loadChildren`) pour les domaines.
-- [ ] C06 Définir guards Angular fonctionnels et stratégie de retour après login.
-- [ ] C07 Définir conventions de Signals (`signal`, `computed`, `effect` limité aux effets).
-- [ ] C08 Configurer DI Angular et conventions de services.
-- [ ] C09 Configurer `HttpClient` et functional interceptors.
-- [ ] C10 Définir Reactive Forms et stratégie de validation.
-- [ ] C11 Définir cycle de vie/nettoyage (`DestroyRef`, `takeUntilDestroyed`).
-- [ ] C12 Définir stratégie `OnPush`, accessibilité et responsive.
-- [ ] C13 Ajouter tests des routes, guards, services, Signals et composants.
-- [ ] C14 Vérifier qu'aucun routeur maison ou accès HTTP direct aux composants n'existe.
+- [x] C01 Configurer Angular standalone et bootstrap moderne. Preuve : `frontend/src/main.ts` utilise `bootstrapApplication`; composants standalone.
+- [x] C02 Configurer `provideRouter` et la configuration centrale `Routes`. Preuve : `app.config.ts`, `app.routes.ts`; parité des 20 routes couverte par `app.routes.spec.ts`.
+- [x] C03 Définir le layout racine avec `RouterOutlet`. Preuve : `app.ts` et `app.html`.
+- [x] C04 Définir navigation avec `RouterLink`, `RouterLinkActive` et Router API. Preuve : liens racine desktop/mobile avec état actif et `aria-current`; `app.spec.ts` valide l’état sur les deux menus.
+- [x] C05 Définir lazy loading (`loadComponent`/`loadChildren`) pour les domaines. Preuve : routes pages configurées en `loadComponent`; vérifié par le test de parité et les bundles lazy du build.
+- [x] C06 Définir guards Angular fonctionnels et stratégie de retour après login. Preuve : guards fonctionnels en routes; `auth.guard.spec.ts` vérifie `returnUrl`; `login-page.spec.ts` vérifie le filtrage de chemin local et le fallback.
+- [x] C07 Définir conventions de Signals (`signal`, `computed`, `effect` limité aux effets). Preuve : signaux et calculs dérivés utilisés; aucun `effect()` actuel; règles consignées dans `docs/CONVENTIONS.md`.
+- [x] C08 Configurer DI Angular et conventions de services. Preuve : services `providedIn: 'root'`, injection `inject()` et conventions documentées; test du service d'authentification.
+- [x] C09 Configurer `HttpClient` et functional interceptors. Preuve : `app.config.ts` configure `provideHttpClient(withInterceptors(...))`; appels HTTP regroupés en services; test HTTP auth.
+- [x] C10 Définir Reactive Forms et stratégie de validation. Preuve : formulaires existants avec validateurs; stratégie et validation testées dans `login-page.spec.ts`.
+- [x] C11 Définir cycle de vie/nettoyage (`DestroyRef`, `takeUntilDestroyed`). Preuve : abonnements de pages liés à `DestroyRef`; timer debounce d'expéditions annulé à destruction.
+- [x] C12 Définir stratégie `OnPush`, accessibilité et responsive. Preuve : composants OnPush, règles ESLint a11y, navigation labellisée avec état courant et focus/taille tactile; stratégies consignées dans `docs/CONVENTIONS.md`. Contrôle runtime visuel/clavier/lecteur d'écran reste ouvert en Q08.
+- [x] C13 Ajouter tests des routes, guards, services, Signals et composants. Preuve : `frontend npm test -- --watch=false` passe, 7 fichiers et 16 tests; couverture du routeur, guards auth/rôles/tenant, Signals auth, formulaire et navigation.
+- [x] C14 Vérifier qu'aucun routeur maison ou accès HTTP direct aux composants n'existe. Preuve : `backend npm run architecture:check` passe les gates Angular et PostgreSQL; navigation passe par Router Angular, HTTP par les services.
 
 ## D. Fondations fonctionnelles et sécurité
 - [ ] D01 Modéliser Company/tenant et stratégie d'isolation.
@@ -124,6 +124,8 @@
 ## Journal de livraison des features
 
 Pour chaque feature, ajouter une entrée avec : ID, date, skills consultées, branche `feature/...`, résumé du cœur livré, tests exécutés, Graphify, commit SHA, PR, merge SHA et pull de `main` confirmé. Ne remplir que les résultats observés.
+
+- **C01–C14 — 2026-11-29 (lot combiné, push en attente)** : skills consultées — `token-efficient-workflow`, `angular-developer`, `graphify`; branche `feature/angular-native-rules`, créée depuis `main` après merge B et pull `origin/main` confirmé (`fc91d3b`). Navigation Angular active accessible, retour sécurisé vers l'URL demandée après login, nettoyage par `DestroyRef`, conventions Angular documentées et tests de guards/services/formulaires/navigation ajoutés. Vérifications : frontend lint, format:check, typecheck, tests (16), build; `backend npm run architecture:check` — tout passe. Graphify code-only actualisé : 860 nœuds, 1637 arêtes, 56 communautés; documentation omise faute de clé LLM, six migrations SQL non analysées faute de `tree_sitter_sql`. Commit, push et PR à consigner après réalisation; validation runtime Q08 reste ouverte.
 
 - **F07 — 2026-11-29 (livrée, intégration DB à vérifier)** : skills consultées — `token-efficient-workflow`, `angular-developer`, `express`, `ui-ux`; branche `feature/team-approvals`. UI/API et tests unitaires livrés; `frontend npm run build`, `backend npm run typecheck`, `backend npm test` (4 tests réussis). Commits `373d04b`, `135769a`, `2e00734`; PR #8 fusionnée, merge `0701cfe`, pull de `main` confirmé. Graphify code mis à jour après merge. Tests HTTP/PostgreSQL non exécutés (pas de configuration DB locale); F07 reste décochée pour cette preuve manquante.
 - **F08 — 2026-11-29 (fusionnée, intégration DB à vérifier)** : skills consultées — `token-efficient-workflow`, `angular-developer` (Reactive Forms, HttpClient, tests), `express`, `ui-ux`; branche `feature/company-resources`. UI/API, migration et tests unitaires livrés. Vérifications précédentes : `frontend npm run build`, `frontend npm test -- --watch=false` (3 tests), `backend npm test` (9 tests), `backend npm run typecheck`, `backend npm run build`; validation du modèle Prisma et génération SQL. PR #9 fusionnée; commit de merge `5140569`, pull de `main` confirmé. Graphify code actualisé après la fusion. Tests d'intégration HTTP/PostgreSQL non exécutés faute de configuration DB locale; F08 reste décochée pour cette preuve manquante.

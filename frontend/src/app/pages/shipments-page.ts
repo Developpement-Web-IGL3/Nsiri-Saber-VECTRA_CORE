@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  DestroyRef,
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { finalize } from 'rxjs';
@@ -159,6 +167,7 @@ import { Shipment, ShipmentStatus } from '../core/shipments/shipment.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShipmentsPage implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly service = inject(ShipmentService);
   private readonly route = inject(ActivatedRoute);
   readonly statuses: ShipmentStatus[] = ['EN_PREPARATION', 'EN_TRANSIT', 'DEDOUANEMENT', 'LIVRE'];
@@ -170,6 +179,9 @@ export class ShipmentsPage implements OnInit {
   readonly loading = signal(true);
   readonly error = signal('');
   private timer?: ReturnType<typeof setTimeout>;
+  constructor() {
+    this.destroyRef.onDestroy(() => clearTimeout(this.timer));
+  }
   ngOnInit() {
     const raw = this.route.snapshot.paramMap.get('warehouseId');
     this.warehouseId.set(raw ? Number(raw) : null);
@@ -189,6 +201,7 @@ export class ShipmentsPage implements OnInit {
             search: this.search().trim() || undefined,
           })
           .pipe(finalize(() => this.loading.set(false)))
+          .pipe(takeUntilDestroyed(this.destroyRef))
           .subscribe({
             next: (items) => this.shipments.set(items),
             error: (error: Error) => this.error.set(error.message),

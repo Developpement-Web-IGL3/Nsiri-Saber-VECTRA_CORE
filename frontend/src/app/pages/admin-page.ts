@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  DestroyRef,
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
@@ -243,6 +251,7 @@ import { UserStatus } from '../core/auth/auth.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminPage implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly admin = inject(AdminService);
   private readonly auth = inject(AuthService);
@@ -268,6 +277,7 @@ export class AdminPage implements OnInit {
     this.loading.set(true);
     forkJoin({ companies: this.admin.companies(), users: this.admin.users() })
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (result) => {
           this.companies.set(result.companies);
@@ -312,6 +322,7 @@ export class AdminPage implements OnInit {
     this.admin
       .createCompany(this.companyForm.controls.nom.value.trim())
       .pipe(finalize(() => this.savingCompany.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (company) => {
           this.companyForm.reset();
@@ -332,6 +343,7 @@ export class AdminPage implements OnInit {
     this.admin
       .updateUser(user.id, changes)
       .pipe(finalize(() => this.savingUserId.set(null)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (updated) => {
           this.users.update((users) =>

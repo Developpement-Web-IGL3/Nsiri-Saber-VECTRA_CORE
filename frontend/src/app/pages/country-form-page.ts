@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  DestroyRef,
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -199,6 +207,7 @@ import { DirtyFormPage } from '../core/auth/unsaved-changes.guard';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CountryFormPage implements OnInit, DirtyFormPage {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly countries = inject(CountryService);
   private readonly route = inject(ActivatedRoute);
@@ -225,6 +234,7 @@ export class CountryFormPage implements OnInit, DirtyFormPage {
     this.countries
       .get(this.countryId)
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (country) => {
           this.form.patchValue({
@@ -270,12 +280,15 @@ export class CountryFormPage implements OnInit, DirtyFormPage {
       this.countryId === null
         ? this.countries.create(payload)
         : this.countries.update(this.countryId, payload);
-    request.pipe(finalize(() => this.saving.set(false))).subscribe({
-      next: () => {
-        this.form.markAsPristine();
-        void this.router.navigateByUrl('/pays');
-      },
-      error: (error: Error) => this.error.set(error.message),
-    });
+    request
+      .pipe(finalize(() => this.saving.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.form.markAsPristine();
+          void this.router.navigateByUrl('/pays');
+        },
+        error: (error: Error) => this.error.set(error.message),
+      });
   }
 }

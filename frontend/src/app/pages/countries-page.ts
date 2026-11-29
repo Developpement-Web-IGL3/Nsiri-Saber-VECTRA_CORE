@@ -1,4 +1,6 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
+  DestroyRef,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -210,6 +212,7 @@ import { Country } from '../core/countries/country.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CountriesPage implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly countryService = inject(CountryService);
   private readonly auth = inject(AuthService);
   readonly countries = signal<Country[]>([]);
@@ -238,6 +241,7 @@ export class CountriesPage implements OnInit {
     this.countryService
       .list()
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (countries) => this.countries.set(countries),
         error: (error: Error) => this.error.set(error.message),
@@ -252,12 +256,15 @@ export class CountriesPage implements OnInit {
     if (!window.confirm(`Supprimer le pays « ${country.nomPays} » ?`)) return;
     this.error.set('');
     this.success.set('');
-    this.countryService.delete(country.id).subscribe({
-      next: () => {
-        this.success.set(`${country.nomPays} a été supprimé.`);
-        this.load();
-      },
-      error: (error: Error) => this.error.set(error.message),
-    });
+    this.countryService
+      .delete(country.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.success.set(`${country.nomPays} a été supprimé.`);
+          this.load();
+        },
+        error: (error: Error) => this.error.set(error.message),
+      });
   }
 }

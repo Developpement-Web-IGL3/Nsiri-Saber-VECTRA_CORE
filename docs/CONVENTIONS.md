@@ -27,6 +27,17 @@ These conventions describe the current Angular/Express/TypeScript codebase and t
 
 Run scripts from `frontend/` or `backend/` as appropriate. Both applications expose `lint`, `format`, `format:check`, `typecheck`, `test`, and `build`. Backend architecture and PostgreSQL-only checks are `npm run architecture:test` and `npm run architecture:check` (implemented under `backend/scripts/`). The GitHub Actions workflow runs these checks on pull requests and pushes to `main`.
 
+## Angular application conventions
+
+- Bootstrap the standalone root component with `bootstrapApplication`; register router and HTTP providers in `app.config.ts`.
+- Keep application paths in `app.routes.ts`, load page components lazily, and use functional guards. Use `RouterLink`/`RouterLinkActive` for links and the injected `Router` for programmatic navigation.
+- Use `signal` for writable view state and `computed` for derived state. Add `effect` only to synchronize with an external side effect; derive values in `computed` or directly from signals otherwise.
+- Inject services with `inject()`. Services own API access through `HttpClient`; configure cross-cutting request behavior with functional interceptors. Components must not call `fetch`, XHR, or third-party HTTP clients.
+- Use standalone Reactive Forms with explicit validators. Keep validation feedback associated with the relevant field and expose submit errors with an accessible live/alert role.
+- Set `ChangeDetectionStrategy.OnPush` on components. End long-lived subscriptions with `takeUntilDestroyed(inject(DestroyRef))`; clear timers and other imperative resources with `DestroyRef.onDestroy`.
+- Use semantic elements, visible keyboard focus, accessible names, and sufficient contrast. Keep navigation landmarks labelled. Use Tailwind responsive breakpoints (`sm`, `md`, `lg`, `xl`) to adapt layouts and preserve usable touch targets on narrow screens.
+- Verify keyboard and screen-reader behavior and responsive layouts in a running browser before claiming runtime accessibility or visual parity; static lint alone does not establish those results.
+
 ## Known architecture follow-up
 
 The current backend has no import cycles and keeps domain modules independent from HTTP and persistence. However, some application services import the Prisma client directly, and a few HTTP route files import other modules' application services. These are known Clean Architecture/modular-boundary violations; see `tasks.md` B14. Do not treat the current dependency graph checks as proof that these remaining boundaries are fully resolved.
