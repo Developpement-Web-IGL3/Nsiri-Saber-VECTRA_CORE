@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DestroyRef, ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../core/auth/auth.service';
 import { SignupCompany, UserRole } from '../core/auth/auth.models';
@@ -248,8 +249,10 @@ import { SignupCompany, UserRole } from '../core/auth/auth.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   readonly registering = signal(false);
   readonly loading = signal(false);
@@ -288,6 +291,7 @@ export class LoginPage {
       this.auth
         .companies()
         .pipe(finalize(() => this.loadingCompanies.set(false)))
+        .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe({
           next: (companies) => this.companies.set(companies),
           error: (error: Error) => this.error.set(error.message),
@@ -307,9 +311,14 @@ export class LoginPage {
     this.auth
       .login(this.loginForm.controls.identifier.value, this.loginForm.controls.password.value)
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (session) =>
-          void this.router.navigateByUrl(session.user.role === 'ADMIN' ? '/admin' : '/overview'),
+        next: (session) => {
+          const fallback = session.user.role === 'ADMIN' ? '/admin' : '/overview';
+          void this.router.navigateByUrl(
+            safeReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl'), fallback),
+          );
+        },
         error: (error: Error) => this.error.set(error.message),
       });
   }
@@ -327,6 +336,7 @@ export class LoginPage {
     this.auth
       .register({ ...value, companyId: Number(value.companyId) })
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (result) => {
           if (result.token)
@@ -339,4 +349,16 @@ export class LoginPage {
         error: (error: Error) => this.error.set(error.message),
       });
   }
+}
+
+export function safeReturnUrl(returnUrl: string | null, fallback: string): string {
+  if (
+    !returnUrl ||
+    !returnUrl.startsWith('/') ||
+    returnUrl.startsWith('//') ||
+    returnUrl.includes('\\')
+  ) {
+    return fallback;
+  }
+  return returnUrl;
 }

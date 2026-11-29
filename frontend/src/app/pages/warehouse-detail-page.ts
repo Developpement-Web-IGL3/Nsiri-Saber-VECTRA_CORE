@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  DestroyRef,
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../core/auth/auth.service';
@@ -209,6 +217,7 @@ import { WarehouseService } from '../core/warehouses/warehouse.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WarehouseDetailPage implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly service = inject(WarehouseService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -229,6 +238,7 @@ export class WarehouseDetailPage implements OnInit {
     this.service
       .get(id)
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (warehouse) => {
           this.warehouse.set(warehouse);
@@ -243,6 +253,7 @@ export class WarehouseDetailPage implements OnInit {
     this.service
       .assignments(id)
       .pipe(finalize(() => this.assignmentLoading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (result) => {
           this.assignments.set(result);
@@ -274,6 +285,7 @@ export class WarehouseDetailPage implements OnInit {
     this.service
       .setAssignments(warehouse.id, this.selectedIds())
       .pipe(finalize(() => this.savingAssignments.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (result) => {
           this.savedIds = [...result.userIds];
@@ -290,9 +302,12 @@ export class WarehouseDetailPage implements OnInit {
 
   archive(warehouse: Warehouse): void {
     if (!window.confirm(`Archiver « ${warehouse.nomEntrepot} » ?`)) return;
-    this.service.archive(warehouse.id).subscribe({
-      next: () => void this.router.navigate(['/pays', warehouse.paysId, 'entrepots']),
-      error: (error: Error) => this.error.set(error.message),
-    });
+    this.service
+      .archive(warehouse.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => void this.router.navigate(['/pays', warehouse.paysId, 'entrepots']),
+        error: (error: Error) => this.error.set(error.message),
+      });
   }
 }

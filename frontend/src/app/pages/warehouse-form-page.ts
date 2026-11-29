@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  DestroyRef,
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin, of } from 'rxjs';
@@ -186,6 +194,7 @@ import { WarehouseService } from '../core/warehouses/warehouse.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WarehouseFormPage implements OnInit, DirtyFormPage {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly countries = inject(CountryService);
   private readonly warehouses = inject(WarehouseService);
@@ -228,6 +237,7 @@ export class WarehouseFormPage implements OnInit, DirtyFormPage {
       warehouse: warehouseRequest,
     })
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (result) => {
           this.country.set(result.country);
@@ -285,12 +295,15 @@ export class WarehouseFormPage implements OnInit, DirtyFormPage {
     const request = this.warehouseId
       ? this.warehouses.update(this.warehouseId, payload)
       : this.warehouses.create(payload);
-    request.pipe(finalize(() => this.saving.set(false))).subscribe({
-      next: (warehouse) => {
-        this.form.markAsPristine();
-        void this.router.navigate(['/entrepots', warehouse.id]);
-      },
-      error: (error: Error) => this.error.set(error.message),
-    });
+    request
+      .pipe(finalize(() => this.saving.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (warehouse) => {
+          this.form.markAsPristine();
+          void this.router.navigate(['/entrepots', warehouse.id]);
+        },
+        error: (error: Error) => this.error.set(error.message),
+      });
   }
 }

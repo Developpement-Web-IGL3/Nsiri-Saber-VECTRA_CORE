@@ -1,4 +1,6 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
+  DestroyRef,
   ChangeDetectionStrategy,
   Component,
   OnInit,
@@ -213,6 +215,7 @@ import { Warehouse } from '../core/warehouses/warehouse.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WarehousesPage implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly service = inject(WarehouseService);
   private readonly countries = inject(CountryService);
   private readonly route = inject(ActivatedRoute);
@@ -247,6 +250,7 @@ export class WarehousesPage implements OnInit {
     this.error.set('');
     forkJoin({ country: countryRequest, warehouses: this.service.list(id ?? undefined) })
       .pipe(finalize(() => this.loading.set(false)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (result) => {
           this.country.set(result.country);
@@ -267,10 +271,13 @@ export class WarehousesPage implements OnInit {
       )
     )
       return;
-    this.service.archive(warehouse.id).subscribe({
-      next: () =>
-        this.warehouses.update((list) => list.filter((entry) => entry.id !== warehouse.id)),
-      error: (error: Error) => this.error.set(error.message),
-    });
+    this.service
+      .archive(warehouse.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () =>
+          this.warehouses.update((list) => list.filter((entry) => entry.id !== warehouse.id)),
+        error: (error: Error) => this.error.set(error.message),
+      });
   }
 }
