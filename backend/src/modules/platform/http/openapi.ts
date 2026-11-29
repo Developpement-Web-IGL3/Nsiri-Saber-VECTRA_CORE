@@ -100,6 +100,72 @@ export const openApiDocument = {
         },
       },
     },
+    "/api/messages/people": {
+      get: {
+        summary: "List active colleagues in the authenticated member's company",
+        operationId: "listMessagePeople",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Active colleagues available as message recipients" },
+          "401": { description: "Authentication required" },
+          "403": { description: "Active company member account required" },
+        },
+      },
+    },
+    "/api/messages/inbox": {
+      get: {
+        summary: "List messages received by the authenticated member",
+        operationId: "listMessageInbox",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Received messages in reverse chronological order" },
+          "401": { description: "Authentication required" },
+          "403": { description: "Active company member account required" },
+        },
+      },
+    },
+    "/api/messages/sent": {
+      get: {
+        summary: "List messages sent by the authenticated member",
+        operationId: "listSentMessages",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Sent messages in reverse chronological order" },
+          "401": { description: "Authentication required" },
+          "403": { description: "Active company member account required" },
+        },
+      },
+    },
+    "/api/messages": {
+      post: {
+        summary: "Send a message to an active colleague in the same company",
+        operationId: "sendMessage",
+        security: [{ bearerAuth: [] }],
+        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/MessageInput" } } } },
+        responses: {
+          "201": { description: "Message sent" },
+          "400": { description: "Invalid message data" },
+          "401": { description: "Authentication required" },
+          "403": { description: "Active company member account required" },
+          "404": { description: "Recipient is not an active colleague in this company" },
+        },
+      },
+    },
+    "/api/messages/{id}/read": {
+      parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer", minimum: 1 } }],
+      patch: {
+        summary: "Mark a received message as read",
+        operationId: "markReceivedMessageRead",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          "200": { description: "Received message with its read timestamp; repeated calls are idempotent" },
+          "400": { description: "Invalid message identifier" },
+          "401": { description: "Authentication required" },
+          "403": { description: "Active company member account required" },
+          "404": { description: "Message not found in this member's inbox" },
+        },
+      },
+    },
     "/api/dashboard/overview": {
       get: {
         summary: "Get tenant and site-scoped executive dashboard aggregates",
@@ -328,6 +394,16 @@ export const openApiDocument = {
           unite: { type: "string", minLength: 1, maxLength: 24 },
           emplacement: { type: ["string", "null"], maxLength: 120 },
           statut: { $ref: "#/components/schemas/ResourceStatus" },
+        },
+      },
+      MessageInput: {
+        type: "object",
+        additionalProperties: false,
+        required: ["recipientId", "sujet", "contenu"],
+        properties: {
+          recipientId: { type: "integer", minimum: 1 },
+          sujet: { type: "string", minLength: 1, maxLength: 160 },
+          contenu: { type: "string", minLength: 1, maxLength: 10000 },
         },
       },
       CountryInput: {

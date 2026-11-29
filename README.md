@@ -4,7 +4,7 @@ Multi-tenant logistics management rebuild based on the project blueprint in `pro
 
 ## Current stage
 
-The platform uses Angular 22 standalone with Tailwind CSS 4, Express 5 with strict TypeScript, Prisma 7 and PostgreSQL. F01–F07 are merged into `main`; F08 company resources are being delivered on `feature/company-resources`. See [`tasks.md`](tasks.md) for verified progress and delivery status.
+The platform uses Angular 22 standalone with Tailwind CSS 4, Express 5 with strict TypeScript, Prisma 7 and PostgreSQL. F01–F08 are merged into `main`; F09 internal messaging is being delivered on `feature/internal-messaging`. See [`tasks.md`](tasks.md) for verified progress and delivery status.
 
 ## Local setup
 

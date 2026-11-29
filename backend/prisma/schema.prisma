@@ -45,6 +45,7 @@ model Company {
   warehouses Warehouse[]
   shipments  Shipment[]
   resources  Resource[]
+  messages   Message[]
 }
 
 model Country {
@@ -130,6 +131,23 @@ model Resource {
   @@index([companyId, statut])
 }
 
+model Message {
+  id          Int       @id @default(autoincrement())
+  companyId   Int
+  senderId    Int
+  recipientId Int
+  sujet       String    @db.VarChar(160)
+  contenu     String    @db.VarChar(10000)
+  luAt        DateTime?
+  createdAt   DateTime  @default(now())
+  company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  sender      User      @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  recipient   User      @relation("MessageRecipient", fields: [recipientId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([companyId, recipientId, createdAt])
+  @@index([companyId, senderId, createdAt])
+}
+
 model UserWarehouse {
   userId      Int
   warehouseId Int
@@ -153,6 +171,8 @@ model User {
   company              Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
   warehouseAssignments UserWarehouse[]
   createdResources     Resource[]      @relation("ResourceCreator")
+  sentMessages         Message[]       @relation("MessageSender")
+  receivedMessages     Message[]       @relation("MessageRecipient")
 
   @@index([companyId, status])
 }
