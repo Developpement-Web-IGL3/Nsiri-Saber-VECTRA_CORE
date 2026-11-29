@@ -1,3 +1,5 @@
+-- Clear the enum left behind if a previous attempt failed partway through.
+DROP TYPE IF EXISTS "ShipmentStatus";
 CREATE TYPE "ShipmentStatus" AS ENUM ('EN_PREPARATION', 'EN_TRANSIT', 'DEDOUANEMENT', 'LIVRE');
 
 CREATE TABLE "Shipment" (
