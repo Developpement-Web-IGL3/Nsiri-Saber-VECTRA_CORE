@@ -115,19 +115,19 @@ svg {
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
   width: max-content;
   color: white;
 }
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 37px;
-  height: 37px;
+  width: 30px;
+  height: 30px;
   border: 1px solid #6a7caa;
-  border-radius: 11px;
+  border-radius: 9px;
   color: white;
-  font: 800 19px var(--font-display);
+  font: 800 16px var(--font-display);
   background: #344a78;
 }
 .brand > span:last-child {
@@ -136,8 +136,8 @@ svg {
   gap: 3px;
 }
 .brand strong {
-  font: 800 15px var(--font-display);
-  letter-spacing: 0.15em;
+  font: 800 13px var(--font-display);
+  letter-spacing: 0.13em;
 }
 .brand small {
   color: #aebbd3;
