@@ -1,0 +1,245 @@
+<section class="page-wrap tasks-page">
+  <header class="page-heading">
+    <div>
+      <h1>{{ isTeamLead() ? 'Tâches de l’équipe' : 'Mes tâches' }}</h1>
+      <p class="page-subtitle">
+        {{
+          isTeamLead()
+            ? 'Assignez le travail et suivez son avancement et ses échéances.'
+            : 'Consultez vos tâches, leurs priorités et leurs échéances, puis mettez à jour leur état.'
+        }}
+      </p>
+    </div>
+    <button type="button" class="button button-secondary" (click)="load()" [disabled]="loading()">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" />
+      </svg>
+      {{ loading() ? 'Actualisation…' : 'Actualiser' }}
+    </button>
+  </header>
+
+  @if (error()) {
+    <p class="callout callout-error task-feedback" role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="callout callout-success task-feedback" role="status">{{ notice() }}</p>
+  }
+
+  @if (isTeamLead()) {
+    <section class="panel task-panel" aria-labelledby="create-task-heading">
+      <header class="panel-heading task-panel-heading">
+        <div>
+          <h2 id="create-task-heading">Assigner une tâche</h2>
+          <p>Définissez la personne, le travail attendu et son échéance.</p>
+        </div>
+      </header>
+      @if (!assigneesLoading() && !assignees().length) {
+        <p class="callout task-availability-note" role="status">
+          Aucun employé actif n’est disponible dans votre entreprise.
+        </p>
+      }
+      <form class="task-form" [formGroup]="form" (ngSubmit)="create()" novalidate>
+        <label class="task-field">
+          <span>Employé<span class="task-required" aria-hidden="true"> *</span></span>
+          <select formControlName="assignedToId" class="form-control" required>
+            <option [ngValue]="0" disabled>
+              {{ assigneesLoading() ? 'Chargement des employés…' : 'Choisir un employé actif' }}
+            </option>
+            @for (assignee of assignees(); track assignee.id) {
+              <option [ngValue]="assignee.id">
+                {{ assignee.nomComplet }} · {{ assignee.email }}
+              </option>
+            }
+          </select>
+        </label>
+        <label class="task-field">
+          <span>Titre de la tâche<span class="task-required" aria-hidden="true"> *</span></span>
+          <input
+            formControlName="title"
+            class="form-control"
+            maxlength="160"
+            autocomplete="off"
+            placeholder="Ex. Préparer la commande client"
+            required
+          />
+          @if (form.controls.title.touched && form.controls.title.invalid) {
+            <span class="task-field-error">
+              Le titre est requis et doit contenir 2 à 160 caractères.
+            </span>
+          }
+        </label>
+        <label class="task-field">
+          <span>Échéance<span class="task-required" aria-hidden="true"> *</span></span>
+          <input
+            id="task-due-at"
+            formControlName="dueAt"
+            class="form-control"
+            type="datetime-local"
+            required
+            aria-describedby="task-due-hint"
+          />
+          <span id="task-due-hint" class="task-field-hint">
+            Choisissez le jour et l’heure attendus.
+          </span>
+          @if (form.controls.dueAt.touched && form.controls.dueAt.invalid) {
+            <span class="task-field-error">Choisissez une échéance valide.</span>
+          }
+        </label>
+        <label class="task-field">
+          <span>Priorité</span>
+          <select formControlName="priority" class="form-control">
+            <option value="LOW">Basse</option>
+            <option value="NORMAL">Normale</option>
+            <option value="HIGH">Haute</option>
+            <option value="URGENT">Urgente</option>
+          </select>
+        </label>
+        <label class="task-field task-field-wide">
+          <span>Consignes et détails</span>
+          <textarea
+            formControlName="description"
+            class="form-control task-description"
+            maxlength="2000"
+            placeholder="Précisez le résultat attendu ou les informations utiles."
+          ></textarea>
+          @if (form.controls.description.touched && form.controls.description.invalid) {
+            <span class="task-field-error">
+              Les consignes ne peuvent pas dépasser 2 000 caractères.
+            </span>
+          }
+        </label>
+        <footer class="task-form-actions">
+          <span>Les champs marqués d’un astérisque sont obligatoires.</span>
+          <button
+            type="submit"
+            class="button button-primary"
+            [disabled]="saving() || assigneesLoading() || !assignees().length"
+          >
+            {{ saving() ? 'Affectation…' : 'Assigner la tâche' }}
+          </button>
+        </footer>
+      </form>
+    </section>
+  }
+
+  <section class="panel task-panel task-list-panel" aria-labelledby="task-list-heading">
+    <header class="panel-heading task-list-heading">
+      <div>
+        <h2 id="task-list-heading">
+          {{ isTeamLead() ? 'Tâches assignées' : 'Tâches qui me sont assignées' }}
+        </h2>
+        <p>
+          {{
+            isTeamLead()
+              ? 'Consultez les échéances et l’avancement communiqués par votre équipe.'
+              : 'Retrouvez ici les consignes, échéances et états de votre travail.'
+          }}
+        </p>
+      </div>
+      <span class="task-count" [attr.aria-label]="tasks().length + ' tâche(s)'">
+        {{ tasks().length }}
+      </span>
+    </header>
+
+    @if (loading()) {
+      <p class="empty-state task-empty-state" role="status">Chargement des tâches…</p>
+    } @else if (!tasks().length) {
+      <div class="empty-state task-empty-state">
+        <strong>
+          {{
+            isTeamLead()
+              ? 'Aucune tâche assignée pour le moment'
+              : 'Vous n’avez pas encore de tâche'
+          }}
+        </strong>
+        <p>
+          {{
+            isTeamLead()
+              ? 'Les tâches créées apparaîtront ici avec l’état communiqué par chaque employé.'
+              : 'Les nouvelles affectations de votre chef d’équipe apparaîtront ici.'
+          }}
+        </p>
+      </div>
+    } @else {
+      <div class="task-list">
+        @for (task of tasks(); track task.id) {
+          <article class="task-item">
+            <header class="task-item-header">
+              <h3>{{ task.title }}</h3>
+              <div class="task-badges">
+                <span class="task-badge task-priority" [attr.data-priority]="task.priority">
+                  {{ priorityLabel(task.priority) }}
+                </span>
+                <span class="task-badge task-status" [attr.data-status]="task.status">
+                  {{ statusLabel(task.status) }}
+                </span>
+                @if (isOverdue(task)) {
+                  <span class="task-badge task-overdue">En retard</span>
+                }
+              </div>
+            </header>
+            @if (task.description) {
+              <p class="task-description-copy">{{ task.description }}</p>
+            }
+            <div class="task-metadata">
+              <div>
+                <span>{{ isTeamLead() ? 'Assignée à' : 'Assignée par' }}</span>
+                <strong>
+                  {{ isTeamLead() ? task.assignedTo.nomComplet : task.createdBy.nomComplet }}
+                </strong>
+              </div>
+              <div>
+                <span>Échéance</span>
+                <strong [class.task-date-overdue]="isOverdue(task)">
+                  <time [attr.datetime]="task.dueAt">{{
+                    task.dueAt | date: 'd MMM yyyy, HH:mm'
+                  }}</time>
+                </strong>
+              </div>
+              <div>
+                <span>Créée le</span>
+                <strong>
+                  <time [attr.datetime]="task.createdAt">{{
+                    task.createdAt | date: 'd MMM yyyy'
+                  }}</time>
+                </strong>
+              </div>
+            </div>
+            @if (!isTeamLead()) {
+              <div class="task-update">
+                <label class="task-field task-status-field">
+                  <span>Mettre à jour l’état</span>
+                  <select
+                    class="form-control"
+                    [attr.aria-label]="'Nouvel état pour ' + task.title"
+                    (change)="setStatusDraft(task.id, $event)"
+                  >
+                    @for (status of taskStatuses; track status) {
+                      <option
+                        [value]="status"
+                        [selected]="(statusDrafts()[task.id] ?? task.status) === status"
+                      >
+                        {{ statusLabel(status) }}
+                      </option>
+                    }
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  class="button button-secondary"
+                  [disabled]="
+                    statusSavingId() === task.id ||
+                    (statusDrafts()[task.id] ?? task.status) === task.status
+                  "
+                  (click)="updateStatus(task)"
+                >
+                  {{ statusSavingId() === task.id ? 'Mise à jour…' : 'Enregistrer l’état' }}
+                </button>
+              </div>
+            }
+          </article>
+        }
+      </div>
+    }
+  </section>
+</section>

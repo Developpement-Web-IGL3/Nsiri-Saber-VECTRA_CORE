@@ -1,0 +1,234 @@
+<section class="page-wrap">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">EXPLOITATION · INVENTAIRE</p>
+      <h1>Ressources de l’entreprise</h1>
+      <p class="page-subtitle">Consultez et gérez l’inventaire partagé de votre entreprise.</p>
+    </div>
+    <button type="button" class="button button-primary" (click)="openCreate()">
+      Ajouter une ressource
+    </button>
+  </header>
+
+  @if (error()) {
+    <div
+      class="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
+      role="alert"
+    >
+      {{ error() }}
+    </div>
+  }
+  @if (notice()) {
+    <div
+      class="mt-5 rounded-xl border border-emerald-900 bg-emerald-950/50 px-4 py-3 text-sm text-emerald-200"
+      role="status"
+    >
+      {{ notice() }}
+    </div>
+  }
+
+  @if (editorOpen()) {
+    <section class="panel resource-editor" aria-labelledby="resource-form-heading">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p class="eyebrow">FICHE RESSOURCE</p>
+          <h2 id="resource-form-heading">
+            {{ editingId() === null ? 'Ajouter à l’inventaire' : 'Modifier la ressource' }}
+          </h2>
+        </div>
+        <button
+          type="button"
+          class="min-h-10 rounded-lg px-3 text-sm text-slate-400 hover:bg-slate-800 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+          (click)="cancelEdit()"
+        >
+          Fermer
+        </button>
+      </div>
+
+      <form class="resource-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <label class="block text-sm font-medium text-slate-300"
+          >Nom<span class="text-rose-300" aria-hidden="true"> *</span>
+          <input formControlName="nom" class="field" maxlength="120" autocomplete="off" />
+          @if (form.controls.nom.touched && form.controls.nom.invalid) {
+            <span class="mt-1 block text-xs text-rose-300"
+              >Saisissez un nom de 2 à 120 caractères.</span
+            >
+          }
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >Catégorie<span class="text-rose-300" aria-hidden="true"> *</span>
+          <input formControlName="categorie" class="field" maxlength="60" autocomplete="off" />
+          @if (form.controls.categorie.touched && form.controls.categorie.invalid) {
+            <span class="mt-1 block text-xs text-rose-300"
+              >Saisissez une catégorie de 2 à 60 caractères.</span
+            >
+          }
+        </label>
+        <label class="block text-sm font-medium text-slate-300 sm:col-span-2"
+          >Description
+          <textarea
+            formControlName="description"
+            class="field min-h-24 resize-y"
+            maxlength="1000"
+          ></textarea>
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >Quantité
+          <input
+            formControlName="quantite"
+            class="field"
+            type="number"
+            min="0"
+            max="1000000"
+            step="1"
+          />
+          @if (form.controls.quantite.touched && form.controls.quantite.invalid) {
+            <span class="mt-1 block text-xs text-rose-300"
+              >Entrez un entier entre 0 et 1 000 000.</span
+            >
+          }
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >Unité
+          <input formControlName="unite" class="field" maxlength="24" />
+          @if (form.controls.unite.touched && form.controls.unite.invalid) {
+            <span class="mt-1 block text-xs text-rose-300"
+              >L’unité doit contenir entre 1 et 24 caractères.</span
+            >
+          }
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >Emplacement
+          <input formControlName="emplacement" class="field" maxlength="120" />
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >Statut
+          <select formControlName="statut" class="field">
+            <option value="DISPONIBLE">Disponible</option>
+            <option value="UTILISEE">Utilisée</option>
+            <option value="MAINTENANCE">Maintenance</option>
+          </select>
+        </label>
+        <footer class="resource-form-actions">
+          <button
+            type="button"
+            class="min-h-11 rounded-xl border border-slate-700 px-4 py-2.5 text-sm text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-300"
+            (click)="cancelEdit()"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            class="min-h-11 rounded-xl bg-cyan-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+            [disabled]="saving()"
+          >
+            {{
+              saving()
+                ? 'Enregistrement…'
+                : editingId() === null
+                  ? 'Ajouter la ressource'
+                  : 'Enregistrer les changements'
+            }}
+          </button>
+        </footer>
+      </form>
+    </section>
+  }
+
+  <section class="resource-heading" aria-label="Filtres d’inventaire">
+    <label class="block text-sm font-medium text-slate-300"
+      >Rechercher dans l’inventaire
+      <input
+        class="field"
+        type="search"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+        placeholder="Nom, catégorie, lieu ou description"
+      />
+    </label>
+    <p class="pb-2 text-sm text-slate-500">
+      <span class="font-semibold text-slate-200">{{ filteredResources().length }}</span> /
+      {{ resources().length }} ressource(s)
+    </p>
+  </section>
+
+  @if (loading()) {
+    <div class="loading-panel" role="status">Chargement de l’inventaire…</div>
+  } @else if (!resources().length) {
+    <section class="empty-panel">
+      <div class="empty-symbol" aria-hidden="true">R</div>
+      <h2>Aucune ressource enregistrée</h2>
+      <p>Ajoutez le premier équipement ou consommable de l’inventaire partagé.</p>
+      <button
+        type="button"
+        class="mt-5 min-h-11 rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium hover:border-cyan-700 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+        (click)="openCreate()"
+      >
+        Ajouter une ressource
+      </button>
+    </section>
+  } @else if (!filteredResources().length) {
+    <p
+      class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/30 px-6 py-12 text-center text-sm text-slate-400"
+    >
+      Aucune ressource ne correspond à « {{ query() }} ».
+    </p>
+  } @else {
+    <div class="resource-grid">
+      @for (resource of filteredResources(); track resource.id) {
+        <article class="resource-card">
+          <div class="resource-card-top">
+            <div class="min-w-0">
+              <p class="resource-category">
+                {{ resource.categorie }}
+              </p>
+              <h2>{{ resource.nom }}</h2>
+            </div>
+            <span class="resource-status" [class]="statusClass(resource.statut)">{{
+              statusLabel(resource.statut)
+            }}</span>
+          </div>
+          @if (resource.description) {
+            <p class="resource-description">
+              {{ resource.description }}
+            </p>
+          }
+          <dl class="resource-meta">
+            <div>
+              <dt class="text-xs text-slate-500">Quantité</dt>
+              <dd class="mt-1 font-medium tabular-nums">
+                {{ resource.quantite | number }}
+                <span class="font-normal text-slate-400">{{ resource.unite }}</span>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-slate-500">Emplacement</dt>
+              <dd class="mt-1 break-words font-medium">
+                {{ resource.emplacement || 'Non renseigné' }}
+              </dd>
+            </div>
+          </dl>
+          <footer class="resource-card-actions">
+            <button
+              type="button"
+              class="min-h-10 rounded-lg border border-slate-700 px-3 text-xs font-medium text-slate-300 hover:border-cyan-700 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+              (click)="edit(resource)"
+              [attr.aria-label]="'Modifier ' + resource.nom"
+            >
+              Modifier
+            </button>
+            <button
+              type="button"
+              class="min-h-10 rounded-lg border border-slate-800 px-3 text-xs font-medium text-rose-300 hover:border-rose-900 hover:bg-rose-950/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-300 disabled:opacity-50"
+              [disabled]="deletingId() === resource.id"
+              (click)="remove(resource)"
+              [attr.aria-label]="'Retirer ' + resource.nom"
+            >
+              {{ deletingId() === resource.id ? 'Suppression…' : 'Retirer' }}
+            </button>
+          </footer>
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,173 @@
+<main class="admin-page">
+  <header class="admin-top">
+    <a class="brand login-brand" href="/admin"
+      ><span class="brand-mark">V</span
+      ><span><strong>VECTRA</strong><small>ADMINISTRATION</small></span></a
+    >
+    <div class="admin-top-right">
+      <span class="admin-signal"></span>ADMINISTRATION SYSTÈME<span class="admin-user">{{
+        auth.user()?.username
+      }}</span
+      ><button class="button button-quiet" type="button" (click)="logout()">Déconnexion</button>
+    </div>
+  </header>
+  @if (error()) {
+    <p class="auth-error" role="alert">{{ error() }}</p>
+  }
+  @if (success()) {
+    <p class="auth-success" role="status">{{ success() }}</p>
+  }
+  <section class="admin-heading">
+    <div>
+      <p class="eyebrow">CONTRÔLE DE LA PLATEFORME</p>
+      <h1>Console d’administration</h1>
+      <p>
+        Entreprises, demandes d’accès et rôles utilisateurs, réunis dans un seul tableau de bord.
+      </p>
+    </div>
+    <div class="admin-stat">
+      <span>ORGANISATIONS</span><strong>{{ companies().length | number: '2.0' }}</strong>
+    </div>
+    <div class="admin-stat">
+      <span>COMPTES À VALIDER</span><strong>{{ pendingCount() | number: '2.0' }}</strong>
+    </div>
+  </section>
+  <div class="admin-grid">
+    <section class="panel admin-company-panel">
+      <header class="panel-heading">
+        <div>
+          <span class="eyebrow">TENANTS</span>
+          <h2>Entreprises</h2>
+        </div>
+        <span class="panel-count">{{ companies().length }}</span>
+      </header>
+      <form class="company-create" [formGroup]="companyForm" (ngSubmit)="submitCompany()">
+        <label for="company-name">Ajouter une entreprise</label>
+        <div>
+          <input
+            id="company-name"
+            formControlName="nom"
+            placeholder="Nom de l’entreprise"
+            required
+          /><button
+            class="button button-primary"
+            type="submit"
+            [disabled]="companyForm.invalid || savingCompany()"
+          >
+            {{ savingCompany() ? '…' : 'Créer' }}
+          </button>
+        </div>
+      </form>
+      @if (loading()) {
+        <p class="empty-state">Chargement des entreprises…</p>
+      } @else {
+        <div class="company-list">
+          @for (company of companies(); track company.id) {
+            <article class="company-row">
+              <span class="company-avatar">{{ company.nom.slice(0, 1).toUpperCase() }}</span><span
+                class="company-row-main"
+                ><strong>{{ company.nom }}</strong
+                ><small>{{ company.slug }}</small></span
+              ><span class="company-metrics"
+                ><b>{{ company._count?.users ?? 0 }}</b
+                ><small>comptes</small></span
+              ><span class="company-active"
+                ><i></i>{{ company.active ? 'Active' : 'Inactive' }}</span
+              >
+            </article>
+          } @empty {
+            <p class="empty-state">Aucune entreprise créée.</p>
+          }
+        </div>
+      }
+    </section>
+    <section class="panel admin-users-panel">
+      <header class="panel-heading">
+        <div>
+          <span class="eyebrow">IDENTITÉS</span>
+          <h2>Comptes utilisateurs</h2>
+        </div>
+        <span class="panel-count">{{ users().length }}</span><button
+          type="button"
+          class="text-link"
+          (click)="load()"
+        >
+          Actualiser
+        </button>
+      </header>
+      @if (loading()) {
+        <p class="empty-state">Chargement des comptes…</p>
+      } @else {
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Collaborateur</th>
+                <th>Entreprise</th>
+                <th>Fonction</th>
+                <th>Accès</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of users(); track user.id) {
+                <tr>
+                  <td>
+                    <strong>{{ user.nomComplet }}</strong><small
+                      >{{ user.username }} · {{ user.email }}</small
+                    >
+                  </td>
+                  <td>{{ user.company?.nom ?? 'Administration système' }}</td>
+                  <td>
+                    @if (user.role === 'ADMIN') {
+                      <span class="account-status">ADMIN</span>
+                    } @else {
+                      <select
+                        aria-label="Rôle du compte"
+                        [value]="draftFor(user).role"
+                        (change)="setRole(user.id, $any($event.target).value)"
+                      >
+                        <option value="EMPLOYE">Employé</option>
+                        <option value="CHEF_EQUIPE">Chef d’équipe</option>
+                        <option value="PDG">PDG</option>
+                      </select>
+                    }
+                  </td>
+                  <td>
+                    <select
+                      aria-label="Statut du compte"
+                      [value]="draftFor(user).status"
+                      (change)="setStatus(user.id, $any($event.target).value)"
+                    >
+                      <option value="EN_ATTENTE">En attente</option>
+                      <option value="ACTIF">Actif</option>
+                      <option value="SUSPENDU">Suspendu</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button
+                      class="table-action"
+                      type="button"
+                      [disabled]="savingUserId() === user.id || !hasChanges(user)"
+                      (click)="saveUser(user)"
+                    >
+                      {{ savingUserId() === user.id ? '…' : 'Enregistrer' }}
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="empty-state">Aucun compte utilisateur.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </div>
+  <footer class="admin-footer">
+    <span>VECTRA CORE / SYSTEM CONTROL</span
+    ><span>Les PDG gèrent les accès de leur entreprise.</span>
+  </footer>
+</main>

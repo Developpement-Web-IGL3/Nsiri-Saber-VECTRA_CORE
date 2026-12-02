@@ -1,28 +1,117 @@
 @if (auth.user(); as user) {
   @if (user.companyId !== null) {
     <div class="app-shell" [class.nav-open]="menuOpen()">
-      <aside class="sidebar" aria-label="Navigation principale">
+      <aside #sidebar id="primary-navigation" class="sidebar" aria-label="Navigation principale" [attr.inert]="drawerIsInert() ? '' : null" [attr.aria-hidden]="drawerIsInert() ? 'true' : null">
         <a class="brand" routerLink="/overview" (click)="menuOpen.set(false)">
           <span class="brand-mark">V</span>
-          <span><strong>VECTRA</strong><small>CORE · LOGISTICS OS</small></span>
+          <span><strong>VECTRA</strong><small>CORE · GESTION LOGISTIQUE</small></span>
         </a>
         <div class="workspace-label">ESPACE ENTREPRISE</div>
         <div class="company-chip">
           <span class="company-avatar">{{ companyInitial() }}</span>
-          <span><strong>{{ companyLabel() }}</strong><small>{{ roleLabel() }}</small></span>
+          <span
+            ><strong>{{ companyLabel() }}</strong
+            ><small>{{ roleLabel() }}</small></span
+          >
           <span class="status-dot"></span>
         </div>
         <nav class="main-nav" aria-label="Navigation de l’espace">
-          <a routerLink="/overview" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">◈</span>Vue d’ensemble</a>
-          <a routerLink="/pays" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">◎</span>Marchés</a>
-          <a routerLink="/entrepots" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">▦</span>Entrepôts</a>
-          <a routerLink="/expeditions" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">⇢</span>Expéditions</a>
+          <a
+            routerLink="/overview"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenuToMain()"
+            ><span class="nav-glyph" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M3 13h8V3H3v10Zm10 8h8V11h-8v10ZM3 21h8v-6H3v6Zm10-12h8V3h-8v6Z"
+                /></svg></span
+            >Vue d’ensemble</a
+          >
+          <a
+            routerLink="/pays"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenuToMain()"
+            ><span class="nav-glyph" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span
+            >Marchés</a
+          >
+          <a
+            routerLink="/entrepots"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenuToMain()"
+            ><span class="nav-glyph" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <path d="m3 9 9-6 9 6v12H3V9Z" />
+                <path d="M9 21v-8h6v8M3 9h18" /></svg></span
+            >Entrepôts</a
+          >
+          <a
+            routerLink="/expeditions"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenuToMain()"
+            ><span class="nav-glyph" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z" />
+                <circle cx="7.5" cy="20" r="1.5" />
+                <circle cx="18" cy="20" r="1.5" /></svg></span
+            >Expéditions</a
+          >
           <div class="nav-section-label">COLLABORATION</div>
-          <a routerLink="/ressources" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">◇</span>Ressources</a>
-          <a routerLink="/messagerie" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">✉</span>Messagerie</a>
+          <a
+            routerLink="/ressources"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenuToMain()"
+            ><span class="nav-glyph" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z" />
+                <path d="m3 8 9 5 9-5M12 13v8" /></svg></span
+            >Ressources</a
+          >
+          <a
+            routerLink="/messagerie"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenuToMain()"
+            ><span class="nav-glyph" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m4 7 8 6 8-6" /></svg></span
+            >Messagerie</a
+          >
+          @if (user.role === 'CHEF_EQUIPE' || user.role === 'EMPLOYE') {
+            <a
+              routerLink="/taches"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              (click)="closeMenuToMain()"
+              ><span class="nav-glyph" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                </svg></span
+              >{{ user.role === 'CHEF_EQUIPE' ? 'Tâches équipe' : 'Mes tâches' }}</a
+            >
+          }
           @if (user.role === 'PDG') {
             <div class="nav-section-label">GOUVERNANCE</div>
-            <a routerLink="/equipe/acces" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)"><span class="nav-glyph">✓</span>Accès équipe</a>
+            <a
+              routerLink="/equipe/acces"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+            (click)="closeMenuToMain()"
+              ><span class="nav-glyph" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16 11l2 2 4-4"
+                  /></svg></span
+              >Accès équipe</a
+            >
           }
         </nav>
         <div class="sidebar-spacer"></div>
@@ -32,20 +121,79 @@
         </div>
         <div class="profile-card">
           <span class="avatar">{{ initials() }}</span>
-          <span class="profile-copy"><strong>{{ user.nomComplet }}</strong><small>{{ user.username }}</small></span>
-          <button class="icon-button logout-button" type="button" (click)="logout()" aria-label="Se déconnecter" title="Se déconnecter">↗</button>
+          <span class="profile-copy"
+            ><strong>{{ user.nomComplet }}</strong
+            ><small>{{ user.username }}</small></span
+          >
+          <button
+            class="icon-button logout-button"
+            type="button"
+            (click)="logout()"
+            aria-label="Se déconnecter"
+            title="Se déconnecter"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
+          </button>
         </div>
       </aside>
       @if (menuOpen()) {
-        <button class="mobile-scrim" aria-label="Fermer le menu" (click)="menuOpen.set(false)"></button>
+        <button
+          class="mobile-scrim"
+          type="button"
+          aria-label="Fermer le menu"
+          (click)="closeMenu(true)"
+        ></button>
       }
       <div class="workspace">
         <header class="topbar">
-          <button class="menu-toggle" type="button" (click)="menuOpen.update(value => !value)" aria-label="Ouvrir le menu">☰</button>
-          <div class="breadcrumb"><span>{{ companyLabel() }}</span><b>/</b><strong>Opérations</strong></div>
-          <div class="topbar-right"><span class="live-badge"><span></span>EN DIRECT</span><span class="top-date">{{ today }}</span><span class="avatar avatar-small">{{ initials() }}</span></div>
+          <button
+            #menuToggle
+            class="menu-toggle"
+            type="button"
+            (click)="toggleMenu()"
+            [attr.aria-expanded]="menuOpen()"
+            aria-controls="primary-navigation"
+            [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <div class="breadcrumb">
+            <span>{{ companyLabel() }}</span
+            ><b aria-hidden="true">/</b><strong>{{ currentPage() }}</strong>
+          </div>
+          <details class="help-menu">
+            <summary><span aria-hidden="true">?</span>Aide</summary>
+            <div class="help-popover">
+              <strong>Repères de l’espace</strong>
+              <p>Retrouvez les opérations courantes par domaine.</p>
+              <a routerLink="/expeditions" (click)="closeMenuToMain()"
+                >Expéditions <small>Suivre les flux et leurs statuts</small></a
+              >
+              <a routerLink="/entrepots" (click)="closeMenuToMain()"
+                >Entrepôts <small>Consulter les sites et leur capacité</small></a
+              >
+              <a routerLink="/ressources" (click)="closeMenuToMain()"
+                >Ressources <small>Voir les moyens partagés</small></a
+              >
+              <a routerLink="/messagerie" (click)="closeMenuToMain()"
+                >Messagerie <small>Échanger avec les membres actifs</small></a
+              >
+              <p class="help-note">
+                Les droits de douane affichés sont des estimations indicatives.
+              </p>
+            </div>
+          </details>
+          <div class="topbar-right">
+            <span class="live-badge"><span></span>EN DIRECT</span
+            ><span class="top-date">{{ today }}</span
+            ><span class="avatar avatar-small">{{ initials() }}</span>
+          </div>
         </header>
-        <main id="main-content" class="main-content" tabindex="-1"><router-outlet /></main>
+        <main #mainContent id="main-content" class="main-content" tabindex="-1">
+          <router-outlet />
+        </main>
       </div>
     </div>
   } @else {

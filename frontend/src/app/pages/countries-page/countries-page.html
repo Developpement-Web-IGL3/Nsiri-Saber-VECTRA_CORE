@@ -1,0 +1,116 @@
+<section class="page-wrap">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">RÉSEAU INTERNATIONAL</p>
+      <h1>Marchés & pays</h1>
+      <p class="page-subtitle">
+        Pilotez l’empreinte logistique et les paramètres économiques de chaque zone.
+      </p>
+    </div>
+    @if (canManage()) {
+      <a class="button button-primary" routerLink="/pays/nouveau"
+        ><span class="plus">+</span> Ajouter un pays</a
+      >
+    }
+  </header>
+  <div class="summary-strip">
+    <div>
+      <strong>{{ countries().length }}</strong><span>Marchés connectés</span>
+    </div>
+    <div>
+      <strong>{{ warehousesCount() }}</strong><span>Entrepôts actifs</span>
+    </div>
+    <div>
+      <strong>{{ averageDuty() | number: '1.1-1' }}%</strong><span>Taux douanier moyen</span>
+    </div>
+    <div class="summary-note">
+      <span class="summary-note-icon">◎</span
+      ><span
+        ><strong>Couverture multi-zone</strong
+        ><small>Indicateurs calculés depuis les données de l’API</small></span
+      >
+    </div>
+  </div>
+  @if (error()) {
+    <div class="callout callout-error" role="alert">
+      {{ error() }}
+      <button class="button button-secondary" type="button" (click)="load()">Réessayer</button>
+    </div>
+  }
+  @if (success()) {
+    <div class="callout callout-success" role="status">{{ success() }}</div>
+  }
+  <div class="filter-bar">
+    <label class="search-field"
+      ><span aria-hidden="true">⌕</span
+      ><input
+        type="search"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+        placeholder="Nom, ISO ou responsable"
+        aria-label="Rechercher un pays" /></label
+    ><span class="record-count">{{ filteredCountries().length }} marchés</span>
+  </div>
+  @if (loading()) {
+    <div class="loading-panel"><span class="spinner"></span>Chargement des marchés…</div>
+  }
+  <div class="country-grid">
+    @for (country of filteredCountries(); track country.id) {
+      <article class="country-card">
+        <header class="country-card-head">
+          <span class="country-monogram">{{ country.codeIso }}</span><a
+            class="text-link"
+            [routerLink]="['/pays', country.id, 'entrepots']"
+            >Explorer <span>→</span></a
+          >
+        </header>
+        <h2>{{ country.nomPays }}</h2>
+        <p class="country-director">
+          Zone dirigée par <strong>{{ country.directeurZone }}</strong>
+        </p>
+        <div class="country-economy">
+          <div>
+            <span>Budget infrastructure</span
+            ><strong>{{ country.budgetInfrastructure | number: '1.0-0' }}</strong>
+          </div>
+          <div>
+            <span>Taxe douanière</span
+            ><strong>{{ country.taxeDouanierePourcentage | number: '1.0-2' }}%</strong>
+          </div>
+        </div>
+        <footer class="country-card-foot">
+          <span>Marché actif</span
+          ><span class="country-actions"
+            ><a [routerLink]="['/pays', country.id, 'entrepots']">Entrepôts <span>↗</span></a>
+            @if (canManage()) {
+              <a class="table-action" [routerLink]="['/pays', country.id, 'modifier']">Modifier</a
+              ><button class="table-action danger-text" type="button" (click)="remove(country)">
+                Supprimer
+              </button>
+            }
+          </span>
+        </footer>
+      </article>
+    } @empty {
+      @if (!loading()) {
+        <div class="empty-panel">
+          <span class="empty-symbol">◎</span>
+          <h2>{{ query() ? 'Aucun résultat' : 'Aucun marché enregistré' }}</h2>
+          <p>
+            {{
+              query()
+                ? 'Essayez avec un autre nom, code ISO ou responsable.'
+                : 'Ajoutez un pays pour commencer à structurer votre réseau logistique.'
+            }}
+          </p>
+          @if (canManage() && !query()) {
+            <a class="button button-primary" routerLink="/pays/nouveau">Ajouter le premier pays</a>
+          }
+        </div>
+      }
+    }
+  </div>
+  <p class="page-subtitle">
+    Les budgets sont affichés dans l’unité monétaire saisie par votre entreprise.
+  </p>
+</section>
