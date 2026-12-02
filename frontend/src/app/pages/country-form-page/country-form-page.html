@@ -1,0 +1,141 @@
+<main class="mx-auto max-w-3xl text-slate-100">
+  <a
+    routerLink="/pays"
+    class="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-cyan-200"
+    ><span aria-hidden="true">←</span> Retour aux pays</a
+  >
+  <header class="mt-6 border-b border-slate-800 pb-6">
+    <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">
+      CONFIGURATION · TERRITOIRE
+    </p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight">
+      {{ editing() ? 'Modifier le pays' : 'Ajouter un pays' }}
+    </h1>
+    <p class="mt-2 text-sm leading-6 text-slate-400">
+      {{
+        editing()
+          ? 'Mettez à jour les paramètres et le responsable régional.'
+          : 'Renseignez les paramètres douaniers et le responsable de zone.'
+      }}
+    </p>
+  </header>
+  @if (loading()) {
+    <div
+      class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/40 p-10 text-center text-sm text-slate-400"
+    >
+      Chargement du pays…
+    </div>
+  } @else {
+    @if (error()) {
+      <div
+        class="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
+        role="alert"
+      >
+        {{ error() }}
+      </div>
+    }
+    <form [formGroup]="form" (ngSubmit)="save()" class="mt-6 space-y-6" novalidate>
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/45 p-5 sm:p-7">
+        <div class="mb-5 flex items-center gap-3">
+          <span
+            class="grid size-9 place-items-center rounded-xl border border-cyan-900 bg-cyan-950/50 font-mono text-xs text-cyan-200"
+            >01</span
+          >
+          <div>
+            <h2 class="font-semibold">Identification</h2>
+            <p class="text-xs text-slate-500">Nom du territoire et code international</p>
+          </div>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-[1fr_10rem]">
+          <label class="block text-sm font-medium text-slate-300"
+            >Nom du pays<input
+              formControlName="nomPays"
+              class="field"
+              placeholder="Ex. Tunisie"
+              maxlength="100"
+          /></label>
+          <label class="block text-sm font-medium text-slate-300"
+            >Code ISO<input
+              formControlName="codeIso"
+              class="field font-mono uppercase"
+              placeholder="TN"
+              maxlength="2"
+              autocapitalize="characters"
+            /><span class="mt-1.5 block text-xs text-slate-500">2 lettres · ex. TN</span></label
+          >
+        </div>
+      </section>
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/45 p-5 sm:p-7">
+        <div class="mb-5 flex items-center gap-3">
+          <span
+            class="grid size-9 place-items-center rounded-xl border border-amber-900/60 bg-amber-950/30 font-mono text-xs text-amber-200"
+            >02</span
+          >
+          <div>
+            <h2 class="font-semibold">Cadre douanier</h2>
+            <p class="text-xs text-slate-500">Fiscalité et budget d’infrastructure</p>
+          </div>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block text-sm font-medium text-slate-300"
+            >Taxe douanière<input
+              formControlName="taxeDouanierePourcentage"
+              class="field"
+              type="number"
+              min="0"
+              max="100"
+              step="any"
+              placeholder="0"
+            /><span class="mt-1.5 block text-xs text-slate-500"
+              >Pourcentage, de 0 à 100</span
+            ></label
+          >
+          <label class="block text-sm font-medium text-slate-300"
+            >Budget infrastructure<input
+              formControlName="budgetInfrastructure"
+              class="field"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="0"
+            /><span class="mt-1.5 block text-xs text-slate-500"
+              >Montant positif, sans unité imposée</span
+            ></label
+          >
+        </div>
+      </section>
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/45 p-5 sm:p-7">
+        <div class="mb-5 flex items-center gap-3">
+          <span
+            class="grid size-9 place-items-center rounded-xl border border-slate-700 bg-slate-950 font-mono text-xs text-slate-300"
+            >03</span
+          >
+          <div>
+            <h2 class="font-semibold">Direction de zone</h2>
+            <p class="text-xs text-slate-500">Contact responsable de ce territoire</p>
+          </div>
+        </div>
+        <label class="block text-sm font-medium text-slate-300"
+          >Directeur / directrice de zone<input
+            formControlName="directeurZone"
+            class="field"
+            placeholder="Nom complet"
+            maxlength="120"
+        /></label>
+      </section>
+      <footer class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-800 pt-5">
+        <a routerLink="/pays" class="rounded-xl px-4 py-2.5 text-sm text-slate-400 hover:text-white"
+          >Annuler</a
+        ><button type="submit" class="primary" [disabled]="saving()">
+          {{
+            saving()
+              ? 'Enregistrement…'
+              : editing()
+                ? 'Enregistrer les changements'
+                : 'Créer le pays'
+          }}
+        </button>
+      </footer>
+    </form>
+  }
+</main>

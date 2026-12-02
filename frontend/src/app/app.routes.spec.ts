@@ -11,6 +11,7 @@ const routeCatalog: RouteEntry[] = [
   { path: '/', component: null, protected: false },
   { path: '/login', component: 'LoginPage', protected: false },
   { path: '/admin', component: 'AdminPage', protected: true },
+  { path: '/taches', component: 'TasksPage', protected: true },
   { path: '/equipe/acces', component: 'TeamApprovalsPage', protected: true },
   { path: '/ressources', component: 'ResourcesPage', protected: true },
   { path: '/messagerie', component: 'MessagesPage', protected: true },

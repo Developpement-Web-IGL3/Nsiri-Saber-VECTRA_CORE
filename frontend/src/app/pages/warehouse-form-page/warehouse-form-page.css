@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+.panel {
+  border: 1px solid #e0e4f0;
+  border-radius: 1rem;
+  background: #ffffff;
+  padding: 1.25rem;
+}
+.field {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  border: 1px solid #dfe4ea;
+  border-radius: 0.7rem;
+  background: #ffffff;
+  padding: 0.75rem 0.85rem;
+  color: #26354b;
+  outline: none;
+}
+.field:focus {
+  border-color: #7483dc;
+  box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
+}
+.field::placeholder {
+  color: #8490a2;
+}
+.primary {
+  border-radius: 0.75rem;
+  background: #dfe4ff;
+  padding: 0.78rem 1.1rem;
+  color: #414a83;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.primary:hover:not(:disabled) {
+  background: #d2dbff;
+}
+.primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

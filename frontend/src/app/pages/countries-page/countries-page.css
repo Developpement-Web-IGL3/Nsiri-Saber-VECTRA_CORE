@@ -1,0 +1,170 @@
+:host {
+  display: block;
+}
+.search {
+  display: block;
+  width: 100%;
+  border: 1px solid #dfe4ea;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  padding: 0.75rem 0.875rem 0.75rem 2.35rem;
+  color: #26354b;
+  outline: none;
+}
+.search:focus {
+  border-color: #7483dc;
+  box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
+}
+.search::placeholder {
+  color: #8490a2;
+}
+
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.country-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  box-shadow: var(--shadow-soft);
+}
+.country-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.country-monogram {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 34px;
+  border: 1px solid #e2e7f0;
+  border-radius: 7px;
+  color: #4156b2;
+  background: #f4f5fb;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.country-card h2 {
+  margin: 16px 0 4px;
+  font: 650 18px var(--font-display);
+  letter-spacing: -0.03em;
+}
+.country-director {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.country-director strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.market-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid #edf0f4;
+  border-radius: 7px;
+  background: #fafbfd;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.16s,
+    background 0.16s;
+}
+.market-card:hover {
+  border-color: #cbd3ec;
+  background: #f5f6fc;
+}
+.market-info {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+}
+.market-info strong {
+  font-size: 10px;
+}
+.market-info small {
+  color: var(--muted);
+  font-size: 9px;
+}
+.market-tax small {
+  color: var(--muted);
+  font-size: 9px;
+}
+.market-tax {
+  display: grid;
+  gap: 2px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 650;
+  text-align: right;
+}
+.country-economy {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 15px 2px 13px;
+}
+.country-economy > div {
+  display: grid;
+  gap: 5px;
+}
+.country-economy span {
+  color: var(--muted);
+  font-size: 9px;
+}
+.country-economy strong {
+  font: 650 12px var(--font-display);
+}
+.country-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #eff1f4;
+  color: var(--muted);
+  font-size: 9px;
+}
+.country-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.country-actions a {
+  color: var(--indigo);
+  font-weight: 600;
+}
+@media (max-width: 1180px) {
+  .country-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .country-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 680px) {
+  .country-card {
+    padding: 14px;
+  }
+}
+@media (max-width: 390px) {
+  .country-actions {
+    gap: 3px;
+  }
+}
+@media (max-width: 390px) {
+  .country-card-foot {
+    font-size: 8px;
+  }
+}

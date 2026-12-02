@@ -1,0 +1,98 @@
+<section class="page-wrap team-access-page">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">GESTION · ÉQUIPE</p>
+      <h1>Accès de l’équipe</h1>
+      <p class="page-subtitle">
+        Approuvez les demandes d’accès et suspendez les comptes de votre entreprise.
+      </p>
+    </div>
+    <button class="button button-secondary" type="button" (click)="load()" [disabled]="loading()">
+      Actualiser
+    </button>
+  </header>
+  @if (error()) {
+    <div class="callout callout-error" role="alert">{{ error() }}</div>
+  }
+  @if (notice()) {
+    <div class="callout callout-success" role="status">{{ notice() }}</div>
+  }
+  <section class="panel team-access-panel" aria-labelledby="members-heading">
+    <header class="panel-heading">
+      <div>
+        <span class="eyebrow">COLLABORATEURS</span>
+        <h2 id="members-heading">Membres et demandes</h2>
+      </div>
+      <span class="panel-count">{{ members().length }}</span>
+    </header>
+    @if (loading()) {
+      <p class="team-empty" role="status">Chargement des membres…</p>
+    } @else if (!members().length) {
+      <div class="team-empty">
+        <strong>Aucune demande ni membre à afficher</strong>
+        <p>Les nouvelles inscriptions de votre entreprise apparaîtront ici.</p>
+      </div>
+    } @else {
+      <label class="team-search"
+        >Rechercher un membre<input
+          type="search"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+          placeholder="Nom, e-mail ou identifiant"
+      /></label>
+      <div class="team-member-list">
+        @for (member of filteredMembers(); track member.id) {
+          <article class="team-member-row">
+            <span class="company-avatar">{{
+              member.nomComplet.slice(0, 1).toUpperCase()
+            }}</span><span class="team-member-copy"
+              ><strong>{{ member.nomComplet }}</strong
+              ><small>{{ member.email }} · {{ member.username }}</small></span
+            ><span class="team-member-role">{{ roleLabel(member.role) }}</span
+            ><span
+              class="account-status"
+              [class.status-pending]="member.status === 'EN_ATTENTE'"
+              [class.status-suspended]="member.status === 'SUSPENDU'"
+              >{{ statusLabel(member.status) }}</span
+            ><span class="team-member-actions">
+              @if (member.status !== 'ACTIF') {
+                <button
+                  class="button button-primary"
+                  type="button"
+                  [disabled]="updatingId() === member.id"
+                  (click)="setStatus(member, 'ACTIF')"
+                >
+                  {{
+                    updatingId() === member.id
+                      ? 'Mise à jour…'
+                      : member.status === 'EN_ATTENTE'
+                        ? 'Approuver'
+                        : 'Réactiver'
+                  }}
+                </button>
+              } @else {
+                <button
+                  class="button button-secondary danger-text"
+                  type="button"
+                  [disabled]="updatingId() === member.id"
+                  (click)="setStatus(member, 'SUSPENDU')"
+                >
+                  {{ updatingId() === member.id ? 'Mise à jour…' : 'Suspendre' }}
+                </button>
+              }
+            </span>
+          </article>
+        } @empty {
+          <p class="team-filter-empty">Aucun membre ne correspond à cette recherche.</p>
+        }
+      </div>
+      <footer class="team-access-note">
+        <strong>À propos des suspensions</strong
+        ><span
+          >Le compte concerné perd l’accès à la prochaine requête. Vous pourrez le réactiver depuis
+          cette liste.</span
+        >
+      </footer>
+    }
+  </section>
+</section>
