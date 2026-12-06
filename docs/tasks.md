@@ -10,7 +10,7 @@
 - [x] A05 Générer le graphe initial et son rapport Graphify. Preuve : `graphify-out/graph.json` et `graphify-out/GRAPH_REPORT.md`.
 - [x] A06 Découvrir toutes les skills disponibles. Preuve : skills listées depuis `.agents/skills/` et le catalogue de session.
 - [x] A07 Lire les skills pertinentes avant chaque étape et consigner les skills consultées. Preuve bootstrap : token-efficient-workflow, Graphify, Angular Developer, Express, Docker Compose Patterns et Docker Build Strategies.
-- [ ] A08 Vérifier les inconnues du blueprint et obtenir les décisions humaines nécessaires. Audit comparé à `VECTRA_CORE_SPEC/01-inventaire-et-completude.md`, `project_spec.md` §14 et aux résultats Graphify (744 nœuds). Les inconnues restent ouvertes : données/DDL du volume SQLite historique; permissions CHEF_EQUIPE/EMPLOYE; formules KPI/droits; pagination, fuseau et audit; besoin d'exports/fichiers/notifications/intégrations; backup/restore, rotation JWT et bootstrap production; validation responsive pixel-perfect. Aucune décision métier n'a été fournie; ne pas inférer ni cocher avant validation humaine.
+- [ ] A08 Vérifier les inconnues du blueprint et obtenir les décisions humaines nécessaires. Audit comparé à `VECTRA_CORE_SPEC/01-inventaire-et-completude.md`, `project_spec.md` §14 et aux résultats Graphify (744 nœuds). Les inconnues restent ouvertes : données/DDL du volume SQLite historique; permissions CHEF_EQUIPE/EMPLOYE hors tâches; formules KPI/droits; pagination, fuseau et audit; besoin d'exports/fichiers/notifications/intégrations; backup/restore, rotation JWT et bootstrap production; validation responsive pixel-perfect. Décision F11 recueillie le 2026-12-02; les autres règles restent à confirmer.
 - [ ] A09 Créer le nouveau dépôt avec le nom `nom-prenom-projet-angular` confirmé.
 - [ ] A10 Protéger `main` et exiger CI/review avant merge.
 
@@ -28,7 +28,11 @@
 - [x] B11 Mettre en place les contrôles statiques des règles Angular natives. Preuve : Angular ESLint analyse TS, templates et accessibilité; `backend/scripts/quality-gates.mjs` interdit router tiers, HTTP direct en composant, NgModule, composants explicitement non standalone et navigation `window/document.location`; `npm run lint`, gate et tests passent.
 - [x] B12 Mettre en place les contrôles interdisant SQLite dans dépendances, configuration et tests. Preuve : `backend/scripts/quality-gates.mjs` inspecte package.json/lockfiles et code/tests/config DB; 5 tests de gates passent; scan actuel ne trouve aucune dépendance ni configuration SQLite dans son périmètre.
 - [x] B13 Définir les conventions de nommage, erreurs, logs et configuration. Preuve : `docs/CONVENTIONS.md` décrit conventions TypeScript/Angular, enveloppe d'erreur, journalisation sans données sensibles et validation Zod des variables.
+<<<<<<< HEAD:docs/tasks.md
+- [ ] B14 Valider les frontières Clean Architecture et modular monolith. Frontières du monolithe modulaire maintenant explicites : API publiques `modules/*/index.ts`, contrats communs dans `src/shared/`, composition root par API publique et gate contre imports internes inter-modules. Vérifié par `npm run architecture:test` (7 tests) et `npm run architecture:check` (65 fichiers, aucun cycle). Reste ouvert pour les ports/adaptateurs de persistance : les services d'application utilisent encore Prisma directement.
+=======
 - [ ] B14 Valider les frontières Clean Architecture et modular monolith. Frontières du monolithe modulaire explicites : API publiques `modules/*/index.ts`, contrats communs dans `src/shared/`, composition root par API publique et gate contre imports internes inter-modules. Reste ouvert pour les ports/adaptateurs de persistance : les services d'application utilisent encore Prisma directement.
+>>>>>>> origin/main:tasks.md
 - [x] B15 Créer le socle PostgreSQL, healthcheck, Prisma et migrations initiales. Preuve : schéma Company/User et migration SQL ajoutés; Prisma Client 7.10.1 généré pendant le build.
 - [ ] B16 Vérifier migrations depuis une base PostgreSQL vide. Le job `postgres-migrations` exécute les migrations deux fois sur une instance PostgreSQL vierge; ce workflow n'a pas encore tourné. Vérification locale bloquée par l'absence de Docker daemon; garder ouvert jusqu'au résultat CI observé.
 - [ ] B17 Configurer les seeds sûrs et reproductibles. Le seed admin valide une adresse et un mot de passe de 12+ caractères, hash bcrypt, refuse l'élévation d'un compte non-admin et utilise upsert. La CI prévoit deux exécutions sur PostgreSQL, mais aucune exécution runtime n'est encore observée; validation en attente.
@@ -54,7 +58,7 @@
 
 ## D. Fondations fonctionnelles et sécurité
 - [x] D01 Modéliser Company/tenant et stratégie d'isolation. Preuve : schéma Prisma validé/généré; prédicats de lecture/écriture dérivent le tenant de l'utilisateur authentifié; migration ajoute les clés composées sur créateur Resource et participants Message. L'application PostgreSQL de la migration est suivie avec B16; le test d'isolation D08 attend une exécution DB réelle.
-- [ ] D02 Modéliser User, UserRole, UserStatus et politiques d'accès. Modèles/énums et middleware de rôles présents et testés; règles détaillées CHEF_EQUIPE/EMPLOYE restent UNKNOWN dans `project_spec.md` §7, donc politique complète non cochée.
+- [ ] D02 Modéliser User, UserRole, UserStatus et politiques d'accès. Modèles/énums et middleware de rôles présents et testés; droits F11 des tâches confirmés, mais les autres règles CHEF_EQUIPE/EMPLOYE restent UNKNOWN dans `project_spec.md` §7, donc politique complète non cochée.
 - [x] D03 Implémenter hash mot de passe, JWT, expiration et configuration secrète. Preuve : helpers BCrypt 12 rounds et JWT HS256 avec durée env; tests locaux vérifient salt/hash, signature/claims et expiration; `env.ts` impose un secret d'au moins 32 caractères.
 - [ ] D04 Implémenter middleware d'authentification et compte actif. `requireAuth` vérifie Bearer/JWT puis relit utilisateur et société active à chaque requête; tests unitaires couvrent statut/scope. Révocation après suspension doit encore être observée dans le test PostgreSQL D08.
 - [ ] D05 Implémenter autorisation par rôle et tenant côté backend. Guards de rôle et filtres tenant présents; tests unitaires couvrent les principaux prédicats. La vérification API A/B et l'absence d'IDOR attendent le test PostgreSQL D08.
@@ -73,6 +77,7 @@
 - [x] F08 — Ressources entreprise : liste, création, édition, suppression/statuts. Preuve : UI/API/service/schema/migration et tests frontend/backend; PR #9 fusionnée (`5140569`). Intégration PostgreSQL détaillée suivie par Q12/Q13.
 - [x] F09 — Messagerie interne : personnes, inbox, sent, composer, marquer lu. Preuve : UI/API/services/schemas, tests frontend/backend et clé étrangère tenant; PR #10 fusionnée (`36ec6a5`). Intégration PostgreSQL détaillée suivie par Q12/Q13.
 - [x] F10 — Santé API, Swagger/OpenAPI et observabilité de base. Preuve : endpoint health, OpenAPI, gestion d'erreurs/logs sûrs et tests HTTP 200/503 + contrat; PR #11 fusionnée (`1572baf`). Vérification de disponibilité avec PostgreSQL réel suivie par Q12.
+- [ ] F11 — Tâches d’équipe : affectation chef d’équipe → employé, priorité/consignes/échéance, lecture des tâches affectées et mise à jour d’état par l’employé. Décision confirmée le 2026-12-02 : périmètre actif de la même entreprise; états `TODO`, `IN_PROGRESS`, `BLOCKED`, `DONE`. Implémentation locale et tests unitaires passent; migration/intégration PostgreSQL bloquées par l’absence de serveur local, livraison dédiée en attente.
 
 > F01–F10 : implémentations verticales présentes sur `main`, builds et suites unitaires vérifiés le 2026-11-29. Les tests PostgreSQL/API et E2E qui restent à exécuter demeurent suivis dans Q12–Q14; l'inconnue de règles KPI reste Q03.
 
@@ -93,7 +98,9 @@
 - [ ] Q12 Exécuter tests intégration PostgreSQL.
 - [ ] Q13 Exécuter tests API et permissions.
 - [ ] Q14 Exécuter tests E2E des workflows métier complets.
-- [x] Q15 Exécuter tests d'architecture et frontières. Preuve : `backend npm run architecture:test` passe (7 tests, incluant API publiques inter-modules et interdiction application → HTTP); `backend npm run architecture:check` passe sur le graphe backend sans cycle.
+<<<<<<< HEAD:docs/tasks.md
+- [x] Q15 Exécuter tests d'architecture et frontières. Preuve : `backend npm run architecture:test` passe (7 tests, incluant appels inter-modules par API publique et interdiction application → HTTP); `backend npm run architecture:check` passe sur 65 fichiers sans cycle.
+>>>>>>> origin/main:tasks.md
 - [ ] Q16 Actualiser Graphify et analyser cycles/dépendances.
 - [ ] Q17 Vérifier absence de SQLite dans tout le dépôt.
 - [ ] Q18 Générer rapport de couverture fonctionnalités/routes/API/données.
@@ -135,6 +142,7 @@ Pour chaque feature, ajouter une entrée avec : ID, date, skills consultées, br
 - **F08 — 2026-11-29 (fusionnée)** : skills consultées — `token-efficient-workflow`, `angular-developer`, `express`, `ui-ux`; branche `feature/company-resources`. UI/API, migration et tests unitaires livrés; PR #9 fusionnée (`5140569`), pull confirmé. Tests HTTP/PostgreSQL complémentaires suivis par Q12/Q13.
 - **F09 — 2026-11-29 (fusionnée)** : skills consultées — `token-efficient-workflow`, `angular-developer`, `express`, `ui-ux`; branche `feature/internal-messaging`. Modèle/migration, API tenant, OpenAPI, service/UI et tests livrés; PR #10 fusionnée (`36ec6a5`), pull confirmé. Tests HTTP/PostgreSQL complémentaires suivis par Q12/Q13.
 - **F10 — 2026-11-29 (fusionnée)** : skills consultées — `token-efficient-workflow`, `graphify`, `express`; branche `feature/platform-health-docs`. OpenAPI, health endpoint, erreurs/logs sûrs, tests HTTP 200/503 avec probe et contrat ajoutés; PR #11 fusionnée (`1572baf`), pull confirmé. Health avec PostgreSQL réel suivie par Q12.
+- **F11 — 2026-12-02 (implémentation locale, non livrée)** : skills consultées — `token-efficient-workflow`, `angular-developer`, `express`, `ui-ux`, `graphify`; affectation aux employés actifs du même tenant et mise à jour d’état confirmées. UI, API, modèle/migration PostgreSQL, OpenAPI et tests ajoutés. Frontend : 20 tests, build et lint réussis; backend : 23 tests, build, typecheck, lint et contrôles d’architecture réussis. `prisma migrate deploy` bloquée (`P1001`, PostgreSQL inaccessible); le test d’intégration n’a donc pas démarré. Graphify non actualisé; branche existante `feature/design-system` et worktree déjà modifié, aucun commit/PR/push effectué.
 - **F01 — 2026-11-29 (présente sur main)** : LoginPage/AuthService, API identity, schémas et modèles Company/User. Commit d'implémentation observé `0e65024`; suites backend/frontend et builds repassés. Inscription avec PostgreSQL réel suivie par Q12/Q14; historique PR non consigné.
 - **F02 — 2026-11-29 (présente sur main)** : AdminPage, routes/schemas/services et gestion des entreprises/utilisateurs. Commit `a4182ee`; suites et builds repassés. Parité complète des permissions API suivie par Q13; historique PR non consigné.
 - **F03 — 2026-11-29 (présente sur main)** : CRUD pays Angular/Express/Zod. Commit `80d5b5a`; builds/suites repassés, routes incluses à Q01. Scénarios PostgreSQL suivis par Q12; historique PR non consigné.
@@ -169,3 +177,46 @@ Pour chaque feature, ajouter une entrée avec : ID, date, skills consultées, br
 - **Précision du gabarit auth — 2026-11-29** : après comparaison directe avec `VECTRA-CORE/frontend/src/app/features/auth/login.page.ts` et ses styles, suppression des overrides de mise en page qui empêchaient d’utiliser les points de rupture de la référence; restitution des états de succès d’inscription PDG actif/demande en attente et conservation du retour d’URL sécurisé et des appels auth actuels. Inspection Playwright en direct des deux applications avec captures desktop (1440×960) et mobile (390×844) : positions/dimensions du panneau, contenu, titre, visuel, bouton et marque identiques; formulaire inscription et trois cartes de rôle également présents; aucune erreur runtime côté projet courant. Réponse `companies` simulée pour la comparaison visuelle; authentification réelle non testée, backend absent. `frontend npm run build` et `git diff --check` réussis. Graphify code-only : 884 nœuds, 1700 arêtes, 57 communautés; huit migrations SQL hors graphe faute de `tree_sitter_sql`. Commit/push du contrôle visuel à confirmer.
 - **Parité des écrans de travail — 2026-11-29** : gabarits du cockpit, pays, entrepôts, équipe, ressources, messagerie et expéditions alignés sur les composants/styles de `C:\DEV\VECTRA-CORE`; thème clair propagé aux formulaires et détails restants. Inspection Playwright du projet courant avec réponses API simulées, sans erreur runtime observée : captures desktop 1440×960 pour les écrans de rôle et mobile 390×844 pour le cockpit; comparaison des composants et tokens avec la source de référence. Les appels API existants restent utilisés. Build frontend et `git diff --check` réussis. Graphify code-only : 890 nœuds, 1704 arêtes, 52 communautés; huit fichiers SQL restent hors graphe faute de `tree_sitter_sql`. Q08 reste ouvert pour clavier/lecteur d’écran et revue pixel-par-pixel de toutes les routes; captures dans `%TEMP%` seulement. Commit 377f9bb poussé sur origin/feature/reference-frontend-parity.
 - **Swagger UI autonome — 2026-11-29** : branche `feature/swagger-ui-container` créée depuis `main`. Ajout du conteneur Swagger UI officiel et versionné (`v5.36.0`) sur `http://localhost:8081/`; l’API Express conserve le document JSON sur `http://localhost:5000/swagger.json`, CORS autorise uniquement les origines frontend et Swagger configurées, l’interface Swagger embarquée et sa dépendance Express sont supprimées. README, docs API/architecture, Nginx et contrat OpenAPI ajustés. Vérifié : build backend réussi, `docker compose --env-file .env.example config --quiet` réussi, `git diff --check` réussi. Graphify actualisé : 894 nœuds, 1710 arêtes, 57 communautés; huit migrations SQL hors graphe faute de `tree_sitter_sql`. Conteneurs non démarrés; vérifier l’exécution après disponibilité du daemon Docker. Commit 924e0a4 poussé sur origin/feature/swagger-ui-container.
+
+
+## I. Premium enterprise frontend
+- [x] I01 Audit existing pages, routes, UI architecture, styles, states, and responsive behavior before interface edits. Evidence: docs/FRONTEND_AUDIT.md; Chromium inspection at 1440x900 and 390x844; 18 protected routes rendered with contract-shaped API fixtures and no runtime errors. Branch: feature/frontend-audit.
+- [x] I02 Complete the Impeccable critique with two isolated assessments after the required authorization. Evidence: `docs/FRONTEND_CRITIQUE.md`; independent design review and detector/browser assessment, including successful overlay injection.
+- [ ] I03 Define and document the shared visual system before page changes.
+- [ ] I04 Fix mobile/keyboard navigation, document language, and readable typography.
+- [ ] I05 Improve the dashboard using only DashboardService data and harmonize operations and collaboration modules.
+- [ ] I06 Correct the stale AuthService stub in app.spec.ts and pass frontend gates after each increment.
+- [ ] I07 Verify every route at desktop, tablet, and mobile sizes; validate real API, keyboard, and screen reader behavior when backend services are available.
+
+## J. Vérification de la consigne du module Angular — 2026-12-05
+
+> [x] signifie que l’élément est présent et qu’une preuve locale a été vérifiée. Les éléments externes, incomplets ou non exécutés restent décochés; ce bilan n’affirme pas que le projet satisfait toute la consigne.
+
+### Application Angular et API
+- [ ] J01 Confirmer que le projet est individuel et que son sujet est unique dans la classe. Non vérifiable dans le dépôt seul.
+- [x] J02 Composant réutilisable avec communication `@Input` / `@Output`. `EmptyState` est utilisé par les pages tâches et expéditions; son test vérifie les entrées et l’événement d’action.
+- [x] J03 Directives structurelles et pipe personnalisé. Les templates utilisent `@if`/`@for`; `TranslatePipe` (`frontend/src/app/core/i18n/translate.pipe.ts`) est personnalisé.
+- [x] J04 Services, injection de dépendances, `HttpClient` et état Signals. Services `providedIn: 'root'` injectent `HttpClient`; `AuthService` conserve la session dans un Signal.
+- [x] J05 Routage avec navigation et paramètres. `frontend/src/app/app.routes.ts` utilise Router, guards, routes dynamiques (`:id`, `:warehouseId`) et chargement paresseux.
+- [x] J06 Formulaire réactif avec validateur personnalisé. L’inscription confirme le mot de passe via `fieldsMatchValidator`; le test vérifie mismatch puis match.
+- [x] J07 CRUD complet pour au moins deux entités via l’API REST. Vérifié dans `CountryService` et `ResourceService` (lecture, création, modification et suppression), avec routes API correspondantes.
+- [x] J08 Tests unitaires d’au moins un service et un composant. Vérification locale : build Angular réussi; `npm test -- --watch=false` — 11 fichiers, 26 tests réussis, comprenant `App`, `EmptyState` et des services. `backend npm test` — 24 tests réussis.
+- [x] J09 Bonus Guards et Interceptors. Guards de routes présents; `authInterceptor` ajoute le bearer token et normalise les erreurs HTTP.
+- [x] J10 Documentation complète de tous les endpoints OpenAPI. Les 44 opérations, 17 schémas de requête, 218 réponses et 25 paramètres path/query sont documentés; `openapi.contract.test.ts` vérifie ces exigences.
+- [x] J11 Swagger UI accessible sous `/swagger`. Nginx redirige `/swagger` vers `/swagger/` et relaie l’UI; vérifié en HTTP 200 sur `http://localhost:4200/swagger/`.
+- [x] J12 Capture Swagger UI intégrée au `README.md` : `docs/swagger-ui.png`.
+
+### Docker, dépôt et livrables
+- [x] J13 Dockerfiles frontend/API, Compose et fichiers `.dockerignore`. Frontend : build multi-étapes Node puis Nginx; Dockerfile backend présent; Compose orchestre PostgreSQL, API, frontend et Swagger UI; `.dockerignore` présent à la racine et dans chaque contexte de build.
+- [x] J14 Lancement avec une commande après configuration initiale des secrets locaux. `docker compose up --build -d` a construit et démarré les quatre services; DB, API et Swagger UI sont healthy, frontend et Swagger répondent en HTTP 200. Le README indique `docker compose up --build`; `.env` doit être préparé une seule fois.
+- [x] J15 `.env.example` fourni sans secret réel détecté; ses valeurs sensibles sont des exemples à remplacer.
+- [x] J16 README avec prérequis, instructions de lancement et URL des services. `README.md` documente l’application sur `localhost:4200`, Swagger sous `/swagger/`, l’API sur `localhost:5000` et l’UI directe sur `localhost:8081`.
+- [ ] J17 Dépôt GitHub au nom `nom-prenom-projet-angular`, dans l’organisation du cours, avec l’enseignant ajouté. Le dépôt courant est `SaberOps/VECTRA_CORE`, hors convention demandée; l’identité, l’invitation et le collaborateur ne sont pas vérifiables ici.
+- [ ] J18 Projet GitHub Projects avec colonnes requises et Issues comprenant responsable, description, échéance et état. L’utilisateur confirme que le tableau n’existe pas encore; il reste à le créer dans le dépôt GitHub et à ajouter les Issues.
+- [ ] J19 Organisation GitHub par branches, commits réguliers et Pull Requests. Des PR antérieures sont consignées dans ce fichier, mais l’état Git actuel contient de nombreuses modifications locales non commitées; la régularité complète et l’intégration des changements courants ne sont pas validées.
+- [x] J20 Dossiers `frontend/`, `backend/`, `docs/`, `rapport/` et `presentation/` présents.
+- [x] J21 Rapport final en PDF. Export du document Word vers `rapport/Rapport_Technique_VECTRA_Core.pdf`; les deux formats sont référencés dans `rapport/README.md`.
+- [x] J22 Support de présentation présent : `presentation/VECTRA_Core_Architecture_Market_Study_Requirements.pptx`.
+- [ ] J23 Démonstration individuelle, maîtrise du code et soutenance validées. À évaluer lors de la soutenance.
+- [ ] J24 Sources externes citées dans `README.md` lorsque nécessaire. Les références officielles Angular, Express, Prisma, PostgreSQL, Docker Compose et OpenAPI figurent maintenant dans le README; l’auteur doit encore confirmer et citer tout autre code, contenu ou asset externe utilisé.
+- [x] J25 Configuration et démarrage Compose vérifiés : `docker compose config --quiet` a réussi; `docker compose up --build -d` a démarré les quatre services; DB, API et Swagger UI healthy et routes HTTP vérifiées. Les conteneurs de validation ont ensuite été arrêtés sans supprimer le volume de données.

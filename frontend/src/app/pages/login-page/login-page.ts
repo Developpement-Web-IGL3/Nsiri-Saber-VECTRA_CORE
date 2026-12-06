@@ -5,10 +5,20 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { SignupCompany, UserRole } from '../../core/auth/auth.models';
+<<<<<<< HEAD
+import { fieldsMatchValidator } from '../../core/auth/form-validators';
+import { LanguageService } from '../../core/i18n/language.service';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
+
+@Component({
+  selector: 'app-login-page',
+  imports: [ReactiveFormsModule, TranslatePipe],
+=======
 
 @Component({
   selector: 'app-login-page',
   imports: [ReactiveFormsModule],
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './login-page.html',
   styleUrl: './login-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +29,10 @@ export class LoginPage {
   private readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+<<<<<<< HEAD
+  readonly i18n = inject(LanguageService);
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly registering = signal(false);
   readonly showPassword = signal(false);
   readonly loading = signal(false);
@@ -43,6 +57,28 @@ export class LoginPage {
     identifier: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(254)]],
     password: ['', [Validators.required, Validators.maxLength(200)]],
   });
+<<<<<<< HEAD
+  readonly registerForm = this.fb.nonNullable.group(
+    {
+      nomComplet: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
+      username: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(3),
+          Validators.maxLength(40),
+          Validators.pattern(/^[A-Za-z0-9._-]+$/),
+        ],
+      ],
+      email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
+      role: ['EMPLOYE' as Exclude<UserRole, 'ADMIN'>, Validators.required],
+      companyId: ['', Validators.required],
+      password: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(200)]],
+      confirmPassword: ['', Validators.required],
+    },
+    { validators: [fieldsMatchValidator('password', 'confirmPassword')] },
+  );
+=======
   readonly registerForm = this.fb.nonNullable.group({
     nomComplet: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
     username: [
@@ -59,6 +95,7 @@ export class LoginPage {
     companyId: ['', Validators.required],
     password: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(200)]],
   });
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 
   setMode(register: boolean): void {
     this.registering.set(register);
@@ -111,7 +148,18 @@ export class LoginPage {
     const value = this.registerForm.getRawValue();
     this.loading.set(true);
     this.auth
+<<<<<<< HEAD
+      .register({
+        nomComplet: value.nomComplet,
+        username: value.username,
+        email: value.email,
+        password: value.password,
+        role: value.role,
+        companyId: Number(value.companyId),
+      })
+=======
       .register({ ...value, companyId: Number(value.companyId) })
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       .pipe(finalize(() => this.loading.set(false)))
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({

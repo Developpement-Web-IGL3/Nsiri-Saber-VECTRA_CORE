@@ -1,13 +1,27 @@
 <main class="mx-auto max-w-4xl text-slate-100">
+<<<<<<< HEAD
+  <a routerLink="/expeditions" class="text-sm text-slate-400 hover:text-cyan-200"
+    >← {{ 'Expéditions' | t }}</a
+  >
+  @if (loading()) {
+    <p class="mt-6 py-12 text-center text-sm text-slate-400">
+      {{ 'Chargement de l’expédition…' | t }}
+    </p>
+=======
   <a routerLink="/expeditions" class="text-sm text-slate-400 hover:text-cyan-200">← Expéditions</a>
   @if (loading()) {
     <p class="mt-6 py-12 text-center text-sm text-slate-400">Chargement de l’expédition…</p>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   } @else if (error() && !shipment()) {
     <p
       class="mt-6 rounded-xl border border-rose-900 bg-rose-950/50 p-4 text-sm text-rose-200"
       role="alert"
     >
+<<<<<<< HEAD
+      {{ error() | t }}
+=======
       {{ error() }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </p>
   } @else if (shipment(); as item) {
     <header
@@ -15,7 +29,11 @@
     >
       <div>
         <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">
+<<<<<<< HEAD
+          {{ 'DÉTAIL DE L’EXPÉDITION' | t }}
+=======
           DÉTAIL DE L’EXPÉDITION
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </p>
         <h1 class="mt-2 font-mono text-3xl font-semibold">{{ item.referenceCargaison }}</h1>
         <p
@@ -28,13 +46,21 @@
         <a
           [routerLink]="['/expeditions', item.id, 'modifier']"
           class="rounded-xl border border-slate-700 px-4 py-2.5 text-sm text-slate-200 hover:border-cyan-700"
+<<<<<<< HEAD
+          >{{ 'Modifier' | t }}</a><button
+=======
           >Modifier</a
         ><button
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           type="button"
           class="rounded-xl border border-rose-900/70 px-4 py-2.5 text-sm text-rose-300 hover:bg-rose-950/40"
           (click)="remove(item)"
         >
+<<<<<<< HEAD
+          {{ 'Supprimer' | t }}
+=======
           Supprimer
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </button>
       </div>
     </header>
@@ -43,12 +69,20 @@
         class="mt-4 rounded-xl border border-rose-900 bg-rose-950/50 p-4 text-sm text-rose-200"
         role="alert"
       >
+<<<<<<< HEAD
+        {{ error() | t }}
+=======
         {{ error() }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       </p>
     }
     <section class="mt-6 grid gap-4 md:grid-cols-2">
       <article class="panel">
+<<<<<<< HEAD
+        <p class="eyebrow">{{ 'DÉPART' | t }}</p>
+=======
         <p class="eyebrow">DÉPART</p>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         <h2 class="mt-3 text-xl font-semibold">{{ item.entrepotDepart.nomEntrepot }}</h2>
         <p class="mt-1 text-sm text-slate-400">
           {{ item.entrepotDepart.ville }} · {{ item.entrepotDepart.pays.nomPays }}
@@ -56,11 +90,19 @@
         <a
           [routerLink]="['/entrepots', item.entrepotDepart.id]"
           class="mt-4 inline-block text-sm text-cyan-300 hover:text-cyan-200"
+<<<<<<< HEAD
+          >{{ 'Voir le site' | t }} →</a
+        >
+      </article>
+      <article class="panel">
+        <p class="eyebrow">{{ 'ARRIVÉE · CAPACITÉ RÉSERVÉE' | t }}</p>
+=======
           >Voir le site →</a
         >
       </article>
       <article class="panel">
         <p class="eyebrow">ARRIVÉE · CAPACITÉ RÉSERVÉE</p>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         <h2 class="mt-3 text-xl font-semibold">{{ item.entrepotArrivee.nomEntrepot }}</h2>
         <p class="mt-1 text-sm text-slate-400">
           {{ item.entrepotArrivee.ville }} · {{ item.entrepotArrivee.pays.nomPays }}
@@ -68,6 +110,30 @@
         <a
           [routerLink]="['/entrepots', item.entrepotArrivee.id]"
           class="mt-4 inline-block text-sm text-cyan-300 hover:text-cyan-200"
+<<<<<<< HEAD
+          >{{ 'Voir le site' | t }} →</a
+        >
+      </article>
+      <article class="panel">
+        <p class="eyebrow">{{ 'MARCHANDISE' | t }}</p>
+        <p class="mt-3 text-2xl font-semibold tabular-nums">
+          {{ item.valeurMarchandise | number: '1.2-2' : i18n.locale() }}
+        </p>
+        <p class="mt-1 text-sm text-slate-400">{{ 'Valeur déclarée' | t }}</p>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">{{ 'VOLUME · DATE' | t }}</p>
+        <p class="mt-3 text-2xl font-semibold tabular-nums">
+          {{ item.volumeUnites }}
+          <span class="text-base font-normal text-slate-400">{{ 'unités' | t }}</span>
+        </p>
+        <p class="mt-1 text-sm text-slate-400">
+          {{
+            item.dateExpedition
+              ? (item.dateExpedition | date: 'medium' : '' : i18n.locale())
+              : ('Date non définie' | t)
+          }}
+=======
           >Voir le site →</a
         >
       </article>
@@ -86,6 +152,7 @@
         </p>
         <p class="mt-1 text-sm text-slate-400">
           {{ item.dateExpedition ? (item.dateExpedition | date: 'medium') : 'Date non définie' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </p>
       </article>
     </section>

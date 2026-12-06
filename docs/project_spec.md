@@ -35,18 +35,18 @@ nom-prenom-projet-angular/
 ├── docker-compose.yml
 ├── .env.example
 ├── agent.md
-├── tasks.md
-├── project_spec.md
 ├── frontend/                 # Application Angular + Dockerfile
 │   └── Dockerfile
 ├── backend/                  # API + Dockerfile
 │   └── Dockerfile
 ├── docs/                     # Architecture, API, diagrammes, décisions
+│   ├── project_spec.md
+│   └── tasks.md
 ├── rapport/                  # Rapport technique/académique
 └── presentation/             # Présentation et supports
 ```
 
-Les trois fichiers racine `agent.md`, `tasks.md`, `project_spec.md` sont obligatoires en plus des éléments demandés. Ne pas remplacer cette structure par `apps/`, `packages/` ou une structure alternative.
+Dans ce dépôt, `agent.md` reste à la racine et `project_spec.md` ainsi que `tasks.md` sont rangés sous `docs/`. Conserver cette structure cohérente avec les liens du README; ne pas la remplacer par `apps/`, `packages/` ou une structure alternative.
 
 ## 4. Modules et fonctionnalités métier observés
 
@@ -60,6 +60,7 @@ Les trois fichiers racine `agent.md`, `tasks.md`, `project_spec.md` sont obligat
 8. **F08 — Ressources entreprise** : inventaire partagé, création, modification, retrait et statuts.
 9. **F09 — Messagerie interne** : collègues, inbox, sent, envoi, lecture.
 10. **F10 — Santé et documentation API** : health, Swagger/OpenAPI, contrôles de disponibilité.
+11. **F11 — Tâches d’équipe** : affectation par le chef d’équipe, échéance/priorité/consignes, suivi d’état par l’employé.
 
 Les fiches `features/F01...F10` sont les fiches détaillées. Les nombres ne doivent pas masquer les sous-capacités UI. Si l'analyse du code source complet révèle d'autres fonctions, les ajouter avant de déclarer la parité.
 
@@ -72,6 +73,7 @@ Les fiches `features/F01...F10` sont les fiches détaillées. Les nombres ne doi
 | `/` | — | redirige vers `/overview` |
 | `/overview` | OverviewPage | session + entreprise |
 | `/equipe/acces` | TeamApprovalsPage | PDG via `companyRoleGuard` |
+| `/taches` | TasksPage | CHEF_EQUIPE et EMPLOYE via `taskRoleGuard` |
 | `/ressources` | ResourcesPage | ressources tenant |
 | `/messagerie` | MessagesPage | messagerie |
 | `/pays` | CountriesPage | consultation tenant |
@@ -88,7 +90,7 @@ Les fiches `features/F01...F10` sont les fiches détaillées. Les nombres ne doi
 | `/expeditions/:id/modifier` | ShipmentFormPage | édition tenant, garde de formulaire non enregistré |
 | `/expeditions/:id` | ShipmentDetailPage | détail tenant |
 
-Le catalogue décrit les 20 chemins déclarés, dont un redirect racine, et les 14 types de composants de page lazy-loaded. Le routeur comporte aussi un fallback `**` qui redirige les chemins inconnus vers `/overview`. Les guards Angular contrôlent la navigation, tandis que les permissions métier restent appliquées par l'API.
+Le catalogue décrit les 21 chemins déclarés, dont un redirect racine, et les 15 types de composants de page lazy-loaded. Le routeur comporte aussi un fallback `**` qui redirige les chemins inconnus vers `/overview`. Les guards Angular contrôlent la navigation, tandis que les permissions métier restent appliquées par l'API.
 
 ## 6. API backend observée
 
@@ -104,6 +106,7 @@ Les routes détaillées et schémas d'entrée sont dans `02-api.md` et `06-contr
 - Entrepôts : `GET/POST /api/warehouses`, `GET/PATCH/DELETE /api/warehouses/:id`, `GET /api/warehouses/:warehouseId/shipments`.
 - Expéditions : `GET/POST /api/shipments`, `GET/PATCH/DELETE /api/shipments/:id`.
 - Cockpit : `GET /api/dashboard/overview`.
+- Tâches : `GET /api/tasks/assignees`, `GET/POST /api/tasks`, `PATCH /api/tasks/:id/status`.
 
 Le blueprint compte 36 opérations métier + health, et Swagger UI/spec séparés. Réconcilier ce compte avec les routeurs exacts avant livraison. Les DTO complets de réponses sont à vérifier dans controllers/OpenAPI; ne pas inventer.
 
@@ -113,10 +116,11 @@ Rôles : `ADMIN`, `PDG`, `CHEF_EQUIPE`, `EMPLOYE`. Statuts utilisateur : `EN_ATT
 
 - ADMIN gère sociétés/comptes/statuts/rôles, sans tenant métier.
 - PDG gère les opérations de son entreprise et l'approbation des membres.
-- CHEF_EQUIPE dispose d'un périmètre associé à `UserWarehouse`; les mutations exactes restent à confirmer.
-- EMPLOYE est présent dans le modèle; permissions fines à confirmer.
+- CHEF_EQUIPE dispose d'un périmètre associé à `UserWarehouse`; pour les tâches, il peut affecter un employé actif de la même entreprise et voir ses affectations.
+- EMPLOYE voit uniquement les tâches qui lui sont affectées et peut mettre à jour leur état (`TODO`, `IN_PROGRESS`, `BLOCKED`, `DONE`).
 - Les routes de ressources sont réservées aux membres actifs de l'entreprise; les restrictions d'écriture plus fines par rôle restent UNKNOWN.
 - Chaque requête privée revalide compte actif, rôle, tenant et affectation côté backend.
+- Les tâches enregistrent titre, consignes optionnelles, priorité, échéance, créateur, employé affecté et état; le `companyId` vient du compte authentifié et les liens utilisateurs sont protégés par des clés étrangères composites tenant.
 - Ne jamais faire confiance à un `companyId` fourni par le client; le dériver de l'acteur authentifié.
 - Angular guards contrôlent l'expérience utilisateur mais ne remplacent jamais l'autorisation serveur.
 - Préserver hash bcrypt, JWT, rate limiting, Helmet, CORS allowlist, limite JSON et gestion d'erreurs, avec secrets forts en environnement.
@@ -195,7 +199,7 @@ Graphify doit être installé et initialisé dès le début, avant le développe
 ## 14. Inconnues qui nécessitent validation
 
 1. DB SQLite réelle du volume Docker et ses données : non inspectées.
-2. Permissions fines CHEF_EQUIPE et EMPLOYE.
+2. Permissions CHEF_EQUIPE et EMPLOYE hors règles F11 des tâches, confirmées le 2026-12-02.
 3. Formule/taux/arrondi/devise/périodes des droits douaniers et KPI.
 4. Pagination, fuseau horaire, audit/conservation.
 5. Besoin d'exports, pièces jointes, stockage documentaire, notifications et intégrations externes.

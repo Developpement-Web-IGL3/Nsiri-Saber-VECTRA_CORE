@@ -56,7 +56,14 @@ describe('App navigation', () => {
     expect(menuToggle.getAttribute('aria-expanded')).toBe('true');
     expect(menuToggle.getAttribute('aria-label')).toBe('Fermer le menu');
 
+<<<<<<< HEAD
+    const logoutButton = fixture.nativeElement.querySelector('.logout-button') as HTMLButtonElement;
+    expect(logoutButton.textContent.trim()).toBe('Déconnexion');
+    expect(logoutButton.previousElementSibling?.classList.contains('profile-card')).toBe(true);
+    logoutButton.click();
+=======
     fixture.nativeElement.querySelector('.logout-button').click();
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     await fixture.whenStable();
     expect(logout).toHaveBeenCalledOnce();
     expect(TestBed.inject(Router).url).toBe('/login');

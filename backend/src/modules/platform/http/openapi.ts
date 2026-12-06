@@ -91,7 +91,13 @@ export const openApiDocument = {
     },
     '/api/admin/users/{id}': {
       parameters: [
-        { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the user to update.',
+          schema: { type: 'integer', minimum: 1 },
+        },
       ],
       patch: {
         summary: "Change a user's role or account status",
@@ -126,7 +132,13 @@ export const openApiDocument = {
     },
     '/api/company/members/{id}': {
       parameters: [
-        { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the company member to update.',
+          schema: { type: 'integer', minimum: 1 },
+        },
       ],
       patch: {
         summary: "Approve or suspend a member of the authenticated president's company",
@@ -185,7 +197,13 @@ export const openApiDocument = {
     },
     '/api/resources/{id}': {
       parameters: [
-        { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the company resource.',
+          schema: { type: 'integer', minimum: 1 },
+        },
       ],
       put: {
         summary: "Update a resource in the authenticated member's company",
@@ -276,7 +294,13 @@ export const openApiDocument = {
     },
     '/api/messages/{id}/read': {
       parameters: [
-        { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the received message.',
+          schema: { type: 'integer', minimum: 1 },
+        },
       ],
       patch: {
         summary: 'Mark a received message as read',
@@ -390,7 +414,13 @@ export const openApiDocument = {
     },
     '/api/countries/{id}': {
       parameters: [
-        { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the country.',
+          schema: { type: 'integer', minimum: 1 },
+        },
       ],
       get: {
         summary: 'Get a country in the signed-in company',
@@ -436,7 +466,13 @@ export const openApiDocument = {
     },
     '/api/countries/{countryId}/warehouses': {
       parameters: [
-        { name: 'countryId', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
+        {
+          name: 'countryId',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the country whose warehouses are requested.',
+          schema: { type: 'integer', minimum: 1 },
+        },
       ],
       get: {
         summary: 'List warehouses for a country',
@@ -455,7 +491,13 @@ export const openApiDocument = {
         operationId: 'listWarehouses',
         security: [{ bearerAuth: [] }],
         parameters: [
-          { name: 'paysId', in: 'query', required: false, schema: { type: 'integer', minimum: 1 } },
+          {
+            name: 'paysId',
+            in: 'query',
+            required: false,
+            description: 'Optionally filter warehouses by country ID.',
+            schema: { type: 'integer', minimum: 1 },
+          },
         ],
         responses: {
           '200': { description: 'Tenant warehouses filtered by team-lead assignments' },
@@ -485,7 +527,13 @@ export const openApiDocument = {
     },
     '/api/warehouses/{id}': {
       parameters: [
-        { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the warehouse.',
+          schema: { type: 'integer', minimum: 1 },
+        },
       ],
       get: {
         summary: 'Get a visible warehouse',
@@ -531,7 +579,13 @@ export const openApiDocument = {
     },
     '/api/warehouses/{id}/assignments': {
       parameters: [
-        { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the warehouse.',
+          schema: { type: 'integer', minimum: 1 },
+        },
       ],
       get: {
         summary: 'List active team leads and current site assignments (PDG only)',
@@ -565,7 +619,13 @@ export const openApiDocument = {
     },
     '/api/warehouses/{id}/shipments': {
       parameters: [
-        { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the warehouse whose shipments are requested.',
+          schema: { type: 'integer', minimum: 1 },
+        },
       ],
       get: {
         summary: 'List shipments at a visible warehouse',
@@ -575,10 +635,21 @@ export const openApiDocument = {
           {
             name: 'direction',
             in: 'query',
+            description: 'Filter shipments by movement direction relative to this warehouse.',
             schema: { type: 'string', enum: ['incoming', 'outgoing', 'all'], default: 'all' },
           },
-          { name: 'statut', in: 'query', schema: { $ref: '#/components/schemas/ShipmentStatus' } },
-          { name: 'search', in: 'query', schema: { type: 'string', maxLength: 100 } },
+          {
+            name: 'statut',
+            in: 'query',
+            description: 'Optionally filter by shipment status.',
+            schema: { $ref: '#/components/schemas/ShipmentStatus' },
+          },
+          {
+            name: 'search',
+            in: 'query',
+            description: 'Optionally search shipment references and warehouse names.',
+            schema: { type: 'string', maxLength: 100 },
+          },
         ],
         responses: {
           '200': { description: 'Visible warehouse shipments' },
@@ -594,8 +665,18 @@ export const openApiDocument = {
         operationId: 'listShipments',
         security: [{ bearerAuth: [] }],
         parameters: [
-          { name: 'statut', in: 'query', schema: { $ref: '#/components/schemas/ShipmentStatus' } },
-          { name: 'search', in: 'query', schema: { type: 'string', maxLength: 100 } },
+          {
+            name: 'statut',
+            in: 'query',
+            description: 'Optionally filter by shipment status.',
+            schema: { $ref: '#/components/schemas/ShipmentStatus' },
+          },
+          {
+            name: 'search',
+            in: 'query',
+            description: 'Optionally search shipment references and warehouse names.',
+            schema: { type: 'string', maxLength: 100 },
+          },
         ],
         responses: {
           '200': { description: "Tenant shipments in the user's site scope" },
@@ -626,7 +707,13 @@ export const openApiDocument = {
     },
     '/api/shipments/{id}': {
       parameters: [
-        { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } },
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the shipment.',
+          schema: { type: 'integer', minimum: 1 },
+        },
       ],
       get: {
         summary: 'Get a shipment in the signed-in company and site scope',
@@ -665,6 +752,77 @@ export const openApiDocument = {
           '401': { description: 'Authentication required' },
           '404': { description: 'Shipment not found in this company or scope' },
           '409': { description: 'Concurrent capacity update conflict' },
+        },
+      },
+    },
+    '/api/tasks/assignees': {
+      get: {
+        summary: 'List active employees available for task assignment',
+        operationId: 'listTaskAssignees',
+        security: [{ bearerAuth: [] }],
+        responses: {
+          '200': { description: 'Active employees in the team lead’s company' },
+          '401': { description: 'Authentication required' },
+          '403': { description: 'CHEF_EQUIPE role and company account required' },
+        },
+      },
+    },
+    '/api/tasks': {
+      get: {
+        summary: 'List tasks assigned by the team lead or assigned to the employee',
+        operationId: 'listTasks',
+        security: [{ bearerAuth: [] }],
+        responses: {
+          '200': { description: 'Tasks visible to the authenticated team role' },
+          '401': { description: 'Authentication required' },
+          '403': { description: 'CHEF_EQUIPE or EMPLOYE role required' },
+        },
+      },
+      post: {
+        summary: 'Create a task for an active employee in the same company',
+        operationId: 'createTask',
+        security: [{ bearerAuth: [] }],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': { schema: { $ref: '#/components/schemas/TaskInput' } },
+          },
+        },
+        responses: {
+          '201': { description: 'Task assigned' },
+          '400': { description: 'Invalid task details' },
+          '401': { description: 'Authentication required' },
+          '403': { description: 'CHEF_EQUIPE role and company account required' },
+          '404': { description: 'Active employee not found in this company' },
+        },
+      },
+    },
+    '/api/tasks/{id}/status': {
+      parameters: [
+        {
+          name: 'id',
+          in: 'path',
+          required: true,
+          description: 'Positive identifier of the assigned task.',
+          schema: { type: 'integer', minimum: 1 },
+        },
+      ],
+      patch: {
+        summary: 'Update the status of a task assigned to the authenticated employee',
+        operationId: 'updateAssignedTaskStatus',
+        security: [{ bearerAuth: [] }],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': { schema: { $ref: '#/components/schemas/TaskStatusUpdate' } },
+          },
+        },
+        responses: {
+          '200': { description: 'Task status updated' },
+          '400': { description: 'Invalid task ID or status' },
+          '401': { description: 'Authentication required' },
+          '403': { description: 'EMPLOYE role required' },
+          '404': { description: 'Task not found in the employee’s assignments' },
         },
       },
     },
@@ -857,6 +1015,34 @@ export const openApiDocument = {
           volumeUnites: { type: 'integer', minimum: 1 },
           statut: { $ref: '#/components/schemas/ShipmentStatus' },
           dateExpedition: { type: 'string', format: 'date-time' },
+        },
+      },
+      TaskStatus: {
+        type: 'string',
+        enum: ['TODO', 'IN_PROGRESS', 'BLOCKED', 'DONE'],
+      },
+      TaskPriority: {
+        type: 'string',
+        enum: ['LOW', 'NORMAL', 'HIGH', 'URGENT'],
+      },
+      TaskInput: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['title', 'dueAt', 'assignedToId'],
+        properties: {
+          title: { type: 'string', minLength: 2, maxLength: 160 },
+          description: { type: 'string', maxLength: 2000 },
+          dueAt: { type: 'string', format: 'date-time' },
+          assignedToId: { type: 'integer', minimum: 1 },
+          priority: { $ref: '#/components/schemas/TaskPriority', default: 'NORMAL' },
+        },
+      },
+      TaskStatusUpdate: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['status'],
+        properties: {
+          status: { $ref: '#/components/schemas/TaskStatus' },
         },
       },
     },

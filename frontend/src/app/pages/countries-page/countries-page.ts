@@ -15,10 +15,19 @@ import { AuthService } from '../../core/auth/auth.service';
 import { CountryService } from '../../core/countries/country.service';
 import { Country } from '../../core/countries/country.models';
 import { WarehouseService } from '../../core/warehouses/warehouse.service';
+<<<<<<< HEAD
+import { LanguageService } from '../../core/i18n/language.service';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
+
+@Component({
+  selector: 'app-countries-page',
+  imports: [RouterLink, DecimalPipe, TranslatePipe],
+=======
 
 @Component({
   selector: 'app-countries-page',
   imports: [RouterLink, DecimalPipe],
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './countries-page.html',
   styleUrl: './countries-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,6 +37,10 @@ export class CountriesPage implements OnInit {
   private readonly countryService = inject(CountryService);
   private readonly warehouseService = inject(WarehouseService);
   private readonly auth = inject(AuthService);
+<<<<<<< HEAD
+  readonly i18n = inject(LanguageService);
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly countries = signal<Country[]>([]);
   readonly warehousesCount = signal(0);
   readonly query = signal('');
@@ -76,11 +89,24 @@ export class CountriesPage implements OnInit {
   }
 
   formatNumber(value: number): string {
+<<<<<<< HEAD
+    return new Intl.NumberFormat(this.i18n.locale(), { maximumFractionDigits: 2 }).format(value);
+  }
+
+  remove(country: Country): void {
+    if (
+      !window.confirm(
+        this.i18n.translate('Supprimer le pays « {name} » ?', { name: country.nomPays }),
+      )
+    )
+      return;
+=======
     return new Intl.NumberFormat('fr-TN', { maximumFractionDigits: 2 }).format(value);
   }
 
   remove(country: Country): void {
     if (!window.confirm(`Supprimer le pays « ${country.nomPays} » ?`)) return;
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     this.error.set('');
     this.success.set('');
     this.countryService
@@ -88,7 +114,13 @@ export class CountriesPage implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
+<<<<<<< HEAD
+          this.success.set(
+            this.i18n.translate('{name} a été supprimé.', { name: country.nomPays }),
+          );
+=======
           this.success.set(`${country.nomPays} a été supprimé.`);
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           this.load();
         },
         error: (error: Error) => this.error.set(error.message),

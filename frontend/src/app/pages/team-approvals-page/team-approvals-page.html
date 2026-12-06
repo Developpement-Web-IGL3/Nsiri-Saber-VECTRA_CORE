@@ -1,6 +1,23 @@
 <section class="page-wrap team-access-page">
   <header class="page-heading">
     <div>
+<<<<<<< HEAD
+      <p class="eyebrow">{{ 'GESTION · ÉQUIPE' | t }}</p>
+      <h1>{{ 'Accès de l’équipe' | t }}</h1>
+      <p class="page-subtitle">
+        {{ 'Approuvez les demandes d’accès et suspendez les comptes de votre entreprise.' | t }}
+      </p>
+    </div>
+    <button class="button button-secondary" type="button" (click)="load()" [disabled]="loading()">
+      {{ 'Actualiser' | t }}
+    </button>
+  </header>
+  @if (error()) {
+    <div class="callout callout-error" role="alert">{{ error() | t }}</div>
+  }
+  @if (notice()) {
+    <div class="callout callout-success" role="status">{{ notice() | t }}</div>
+=======
       <p class="eyebrow">GESTION · ÉQUIPE</p>
       <h1>Accès de l’équipe</h1>
       <p class="page-subtitle">
@@ -16,16 +33,38 @@
   }
   @if (notice()) {
     <div class="callout callout-success" role="status">{{ notice() }}</div>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   }
   <section class="panel team-access-panel" aria-labelledby="members-heading">
     <header class="panel-heading">
       <div>
+<<<<<<< HEAD
+        <span class="eyebrow">{{ 'COLLABORATEURS' | t }}</span>
+        <h2 id="members-heading">{{ 'Membres et demandes' | t }}</h2>
+=======
         <span class="eyebrow">COLLABORATEURS</span>
         <h2 id="members-heading">Membres et demandes</h2>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       </div>
       <span class="panel-count">{{ members().length }}</span>
     </header>
     @if (loading()) {
+<<<<<<< HEAD
+      <p class="team-empty" role="status">{{ 'Chargement des membres…' | t }}</p>
+    } @else if (!members().length) {
+      <div class="team-empty">
+        <strong>{{ 'Aucune demande ni membre à afficher' | t }}</strong>
+        <p>{{ 'Les nouvelles inscriptions de votre entreprise apparaîtront ici.' | t }}</p>
+      </div>
+    } @else {
+      <label class="team-search"
+        >{{ 'Rechercher un membre' | t
+        }}<input
+          type="search"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+          [placeholder]="'Nom, e-mail ou identifiant' | t"
+=======
       <p class="team-empty" role="status">Chargement des membres…</p>
     } @else if (!members().length) {
       <div class="team-empty">
@@ -39,6 +78,7 @@
           [value]="search()"
           (input)="search.set($any($event.target).value)"
           placeholder="Nom, e-mail ou identifiant"
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       /></label>
       <div class="team-member-list">
         @for (member of filteredMembers(); track member.id) {
@@ -64,10 +104,17 @@
                 >
                   {{
                     updatingId() === member.id
+<<<<<<< HEAD
+                      ? ('Mise à jour…' | t)
+                      : member.status === 'EN_ATTENTE'
+                        ? ('Approuver' | t)
+                        : ('Réactiver' | t)
+=======
                       ? 'Mise à jour…'
                       : member.status === 'EN_ATTENTE'
                         ? 'Approuver'
                         : 'Réactiver'
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                   }}
                 </button>
               } @else {
@@ -77,12 +124,26 @@
                   [disabled]="updatingId() === member.id"
                   (click)="setStatus(member, 'SUSPENDU')"
                 >
+<<<<<<< HEAD
+                  {{ updatingId() === member.id ? ('Mise à jour…' | t) : ('Suspendre' | t) }}
+=======
                   {{ updatingId() === member.id ? 'Mise à jour…' : 'Suspendre' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                 </button>
               }
             </span>
           </article>
         } @empty {
+<<<<<<< HEAD
+          <p class="team-filter-empty">{{ 'Aucun membre ne correspond à cette recherche.' | t }}</p>
+        }
+      </div>
+      <footer class="team-access-note">
+        <strong>{{ 'À propos des suspensions' | t }}</strong><span>{{
+          'Le compte concerné perd l’accès à la prochaine requête. Vous pourrez le réactiver depuis cette liste.'
+            | t
+        }}</span>
+=======
           <p class="team-filter-empty">Aucun membre ne correspond à cette recherche.</p>
         }
       </div>
@@ -92,6 +153,7 @@
           >Le compte concerné perd l’accès à la prochaine requête. Vous pourrez le réactiver depuis
           cette liste.</span
         >
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       </footer>
     }
   </section>

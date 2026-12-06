@@ -11,6 +11,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin, of } from 'rxjs';
 import { DirtyFormPage } from '../../core/auth/unsaved-changes.guard';
+<<<<<<< HEAD
+import { LanguageService } from '../../core/i18n/language.service';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 import { Country } from '../../core/countries/country.models';
 import { CountryService } from '../../core/countries/country.service';
 import { WarehouseInput } from '../../core/warehouses/warehouse.models';
@@ -18,7 +23,11 @@ import { WarehouseService } from '../../core/warehouses/warehouse.service';
 
 @Component({
   selector: 'app-warehouse-form-page',
+<<<<<<< HEAD
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
+=======
   imports: [ReactiveFormsModule, RouterLink],
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './warehouse-form-page.html',
   styleUrl: './warehouse-form-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,6 +39,10 @@ export class WarehouseFormPage implements OnInit, DirtyFormPage {
   private readonly warehouses = inject(WarehouseService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+<<<<<<< HEAD
+  readonly i18n = inject(LanguageService);
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly countryId = signal(0);
   readonly country = signal<Country | null>(null);
   readonly countryOptions = signal<Country[]>([]);
@@ -100,7 +113,13 @@ export class WarehouseFormPage implements OnInit, DirtyFormPage {
   canLeave(): boolean {
     return (
       !this.form.dirty ||
+<<<<<<< HEAD
+      window.confirm(
+        this.i18n.translate('Vos modifications ne sont pas enregistrées. Quitter cette page ?'),
+      )
+=======
       window.confirm('Vos modifications ne sont pas enregistrées. Quitter cette page ?')
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     );
   }
 

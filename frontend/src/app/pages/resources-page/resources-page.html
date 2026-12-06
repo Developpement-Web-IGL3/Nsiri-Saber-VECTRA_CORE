@@ -1,12 +1,23 @@
 <section class="page-wrap">
   <header class="page-heading">
     <div>
+<<<<<<< HEAD
+      <p class="eyebrow">{{ 'EXPLOITATION · INVENTAIRE' | t }}</p>
+      <h1>{{ 'Ressources de l’entreprise' | t }}</h1>
+      <p class="page-subtitle">
+        {{ 'Consultez et gérez l’inventaire partagé de votre entreprise.' | t }}
+      </p>
+    </div>
+    <button type="button" class="button button-primary" (click)="openCreate()">
+      {{ 'Ajouter une ressource' | t }}
+=======
       <p class="eyebrow">EXPLOITATION · INVENTAIRE</p>
       <h1>Ressources de l’entreprise</h1>
       <p class="page-subtitle">Consultez et gérez l’inventaire partagé de votre entreprise.</p>
     </div>
     <button type="button" class="button button-primary" (click)="openCreate()">
       Ajouter une ressource
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </button>
   </header>
 
@@ -15,7 +26,11 @@
       class="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
       role="alert"
     >
+<<<<<<< HEAD
+      {{ error() | t }}
+=======
       {{ error() }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
   }
   @if (notice()) {
@@ -23,7 +38,11 @@
       class="mt-5 rounded-xl border border-emerald-900 bg-emerald-950/50 px-4 py-3 text-sm text-emerald-200"
       role="status"
     >
+<<<<<<< HEAD
+      {{ notice() | t }}
+=======
       {{ notice() }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
   }
 
@@ -31,9 +50,17 @@
     <section class="panel resource-editor" aria-labelledby="resource-form-heading">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
+<<<<<<< HEAD
+          <p class="eyebrow">{{ 'FICHE RESSOURCE' | t }}</p>
+          <h2 id="resource-form-heading">
+            {{
+              editingId() === null ? ('Ajouter à l’inventaire' | t) : ('Modifier la ressource' | t)
+            }}
+=======
           <p class="eyebrow">FICHE RESSOURCE</p>
           <h2 id="resource-form-heading">
             {{ editingId() === null ? 'Ajouter à l’inventaire' : 'Modifier la ressource' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </h2>
         </div>
         <button
@@ -41,12 +68,37 @@
           class="min-h-10 rounded-lg px-3 text-sm text-slate-400 hover:bg-slate-800 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
           (click)="cancelEdit()"
         >
+<<<<<<< HEAD
+          {{ 'Fermer' | t }}
+=======
           Fermer
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </button>
       </div>
 
       <form class="resource-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
         <label class="block text-sm font-medium text-slate-300"
+<<<<<<< HEAD
+          >{{ 'Nom' | t }}<span class="text-rose-300" aria-hidden="true"> *</span>
+          <input formControlName="nom" class="field" maxlength="120" autocomplete="off" />
+          @if (form.controls.nom.touched && form.controls.nom.invalid) {
+            <span class="mt-1 block text-xs text-rose-300">{{
+              'Saisissez un nom de 2 à 120 caractères.' | t
+            }}</span>
+          }
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >{{ 'Catégorie' | t }}<span class="text-rose-300" aria-hidden="true"> *</span>
+          <input formControlName="categorie" class="field" maxlength="60" autocomplete="off" />
+          @if (form.controls.categorie.touched && form.controls.categorie.invalid) {
+            <span class="mt-1 block text-xs text-rose-300">{{
+              'Saisissez une catégorie de 2 à 60 caractères.' | t
+            }}</span>
+          }
+        </label>
+        <label class="block text-sm font-medium text-slate-300 sm:col-span-2"
+          >{{ 'Description' | t }}
+=======
           >Nom<span class="text-rose-300" aria-hidden="true"> *</span>
           <input formControlName="nom" class="field" maxlength="120" autocomplete="off" />
           @if (form.controls.nom.touched && form.controls.nom.invalid) {
@@ -66,6 +118,7 @@
         </label>
         <label class="block text-sm font-medium text-slate-300 sm:col-span-2"
           >Description
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <textarea
             formControlName="description"
             class="field min-h-24 resize-y"
@@ -73,7 +126,11 @@
           ></textarea>
         </label>
         <label class="block text-sm font-medium text-slate-300"
+<<<<<<< HEAD
+          >{{ 'Quantité' | t }}
+=======
           >Quantité
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <input
             formControlName="quantite"
             class="field"
@@ -83,6 +140,32 @@
             step="1"
           />
           @if (form.controls.quantite.touched && form.controls.quantite.invalid) {
+<<<<<<< HEAD
+            <span class="mt-1 block text-xs text-rose-300">{{
+              'Entrez un entier entre 0 et 1 000 000.' | t
+            }}</span>
+          }
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >{{ 'Unité' | t }}
+          <input formControlName="unite" class="field" maxlength="24" />
+          @if (form.controls.unite.touched && form.controls.unite.invalid) {
+            <span class="mt-1 block text-xs text-rose-300">{{
+              'L’unité doit contenir entre 1 et 24 caractères.' | t
+            }}</span>
+          }
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >{{ 'Emplacement' | t }}
+          <input formControlName="emplacement" class="field" maxlength="120" />
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >{{ 'Statut' | t }}
+          <select formControlName="statut" class="field">
+            <option value="DISPONIBLE">{{ 'Disponible' | t }}</option>
+            <option value="UTILISEE">{{ 'Utilisée' | t }}</option>
+            <option value="MAINTENANCE">{{ 'Maintenance' | t }}</option>
+=======
             <span class="mt-1 block text-xs text-rose-300"
               >Entrez un entier entre 0 et 1 000 000.</span
             >
@@ -107,6 +190,7 @@
             <option value="DISPONIBLE">Disponible</option>
             <option value="UTILISEE">Utilisée</option>
             <option value="MAINTENANCE">Maintenance</option>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </select>
         </label>
         <footer class="resource-form-actions">
@@ -115,7 +199,11 @@
             class="min-h-11 rounded-xl border border-slate-700 px-4 py-2.5 text-sm text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-300"
             (click)="cancelEdit()"
           >
+<<<<<<< HEAD
+            {{ 'Annuler' | t }}
+=======
             Annuler
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </button>
           <button
             type="submit"
@@ -124,10 +212,17 @@
           >
             {{
               saving()
+<<<<<<< HEAD
+                ? ('Enregistrement…' | t)
+                : editingId() === null
+                  ? ('Ajouter une ressource' | t)
+                  : ('Enregistrer les changements' | t)
+=======
                 ? 'Enregistrement…'
                 : editingId() === null
                   ? 'Ajouter la ressource'
                   : 'Enregistrer les changements'
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             }}
           </button>
         </footer>
@@ -135,43 +230,74 @@
     </section>
   }
 
+<<<<<<< HEAD
+  <section class="resource-heading" [attr.aria-label]="'Filtres d’inventaire' | t">
+    <label class="block text-sm font-medium text-slate-300"
+      >{{ 'Rechercher dans l’inventaire' | t }}
+=======
   <section class="resource-heading" aria-label="Filtres d’inventaire">
     <label class="block text-sm font-medium text-slate-300"
       >Rechercher dans l’inventaire
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       <input
         class="field"
         type="search"
         [value]="query()"
         (input)="query.set($any($event.target).value)"
+<<<<<<< HEAD
+        [placeholder]="'Nom, catégorie, lieu ou description' | t"
+=======
         placeholder="Nom, catégorie, lieu ou description"
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       />
     </label>
     <p class="pb-2 text-sm text-slate-500">
       <span class="font-semibold text-slate-200">{{ filteredResources().length }}</span> /
+<<<<<<< HEAD
+      {{ resources().length }} {{ 'ressource(s)' | t }}
+=======
       {{ resources().length }} ressource(s)
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </p>
   </section>
 
   @if (loading()) {
+<<<<<<< HEAD
+    <div class="loading-panel" role="status">{{ 'Chargement de l’inventaire…' | t }}</div>
+  } @else if (!resources().length) {
+    <section class="empty-panel">
+      <div class="empty-symbol" aria-hidden="true">R</div>
+      <h2>{{ 'Aucune ressource enregistrée' | t }}</h2>
+      <p>{{ 'Ajoutez le premier équipement ou consommable de l’inventaire partagé.' | t }}</p>
+=======
     <div class="loading-panel" role="status">Chargement de l’inventaire…</div>
   } @else if (!resources().length) {
     <section class="empty-panel">
       <div class="empty-symbol" aria-hidden="true">R</div>
       <h2>Aucune ressource enregistrée</h2>
       <p>Ajoutez le premier équipement ou consommable de l’inventaire partagé.</p>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       <button
         type="button"
         class="mt-5 min-h-11 rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium hover:border-cyan-700 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
         (click)="openCreate()"
       >
+<<<<<<< HEAD
+        {{ 'Ajouter une ressource' | t }}
+=======
         Ajouter une ressource
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       </button>
     </section>
   } @else if (!filteredResources().length) {
     <p
       class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/30 px-6 py-12 text-center text-sm text-slate-400"
     >
+<<<<<<< HEAD
+      {{ 'Aucune ressource ne correspond à « {query} ».' | t: { query: query() } }}
+=======
       Aucune ressource ne correspond à « {{ query() }} ».
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </p>
   } @else {
     <div class="resource-grid">
@@ -195,16 +321,28 @@
           }
           <dl class="resource-meta">
             <div>
+<<<<<<< HEAD
+              <dt class="text-xs text-slate-500">{{ 'Quantité' | t }}</dt>
+              <dd class="mt-1 font-medium tabular-nums">
+                {{ resource.quantite | number: '1.0-3' : i18n.locale() }}
+=======
               <dt class="text-xs text-slate-500">Quantité</dt>
               <dd class="mt-1 font-medium tabular-nums">
                 {{ resource.quantite | number }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                 <span class="font-normal text-slate-400">{{ resource.unite }}</span>
               </dd>
             </div>
             <div>
+<<<<<<< HEAD
+              <dt class="text-xs text-slate-500">{{ 'Emplacement' | t }}</dt>
+              <dd class="mt-1 break-words font-medium">
+                {{ resource.emplacement || ('Non renseigné' | t) }}
+=======
               <dt class="text-xs text-slate-500">Emplacement</dt>
               <dd class="mt-1 break-words font-medium">
                 {{ resource.emplacement || 'Non renseigné' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               </dd>
             </div>
           </dl>
@@ -213,7 +351,11 @@
               type="button"
               class="min-h-10 rounded-lg border border-slate-700 px-3 text-xs font-medium text-slate-300 hover:border-cyan-700 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
               (click)="edit(resource)"
+<<<<<<< HEAD
+              [attr.aria-label]="'Modifier {name}' | t: { name: resource.nom }"
+=======
               [attr.aria-label]="'Modifier ' + resource.nom"
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             >
               Modifier
             </button>
@@ -222,9 +364,15 @@
               class="min-h-10 rounded-lg border border-slate-800 px-3 text-xs font-medium text-rose-300 hover:border-rose-900 hover:bg-rose-950/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-300 disabled:opacity-50"
               [disabled]="deletingId() === resource.id"
               (click)="remove(resource)"
+<<<<<<< HEAD
+              [attr.aria-label]="'Retirer {name}' | t: { name: resource.nom }"
+            >
+              {{ deletingId() === resource.id ? ('Suppression…' | t) : ('Retirer' | t) }}
+=======
               [attr.aria-label]="'Retirer ' + resource.nom"
             >
               {{ deletingId() === resource.id ? 'Suppression…' : 'Retirer' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             </button>
           </footer>
         </article>

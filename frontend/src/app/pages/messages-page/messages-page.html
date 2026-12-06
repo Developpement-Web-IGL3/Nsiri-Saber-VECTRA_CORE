@@ -1,6 +1,16 @@
 <section class="page-wrap">
   <header class="page-heading">
     <div>
+<<<<<<< HEAD
+      <p class="eyebrow">{{ 'ÉQUIPE · MESSAGERIE' | t }}</p>
+      <h1>{{ 'Messagerie interne' | t }}</h1>
+      <p class="page-subtitle">
+        {{ 'Échangez des messages privés avec les membres actifs de votre entreprise.' | t }}
+      </p>
+    </div>
+    <button type="button" class="button button-primary" (click)="openComposer()">
+      {{ 'Nouveau message' | t }}
+=======
       <p class="eyebrow">ÉQUIPE · MESSAGERIE</p>
       <h1>Messagerie interne</h1>
       <p class="page-subtitle">
@@ -9,6 +19,7 @@
     </div>
     <button type="button" class="button button-primary" (click)="openComposer()">
       Nouveau message
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </button>
   </header>
 
@@ -17,7 +28,11 @@
       class="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
       role="alert"
     >
+<<<<<<< HEAD
+      {{ error() | t }}
+=======
       {{ error() }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
   }
   @if (notice()) {
@@ -25,7 +40,11 @@
       class="mt-5 rounded-xl border border-emerald-900 bg-emerald-950/50 px-4 py-3 text-sm text-emerald-200"
       role="status"
     >
+<<<<<<< HEAD
+      {{ notice() | t }}
+=======
       {{ notice() }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
   }
 
@@ -37,28 +56,64 @@
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p class="text-xs font-semibold uppercase tracking-[.16em] text-cyan-300">
+<<<<<<< HEAD
+            {{ 'NOUVEL ÉCHANGE' | t }}
+          </p>
+          <h2 id="compose-heading" class="mt-2 text-xl font-semibold">
+            {{ 'Composer un message' | t }}
+          </h2>
+=======
             NOUVEL ÉCHANGE
           </p>
           <h2 id="compose-heading" class="mt-2 text-xl font-semibold">Composer un message</h2>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </div>
         <button
           type="button"
           class="min-h-10 rounded-lg px-3 text-sm text-slate-400 hover:bg-slate-800 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
           (click)="closeComposer()"
         >
+<<<<<<< HEAD
+          {{ 'Fermer' | t }}
+=======
           Fermer
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </button>
       </div>
       <form class="mt-6 grid gap-5" [formGroup]="form" (ngSubmit)="send()" novalidate>
         <label class="block text-sm font-medium text-slate-300"
+<<<<<<< HEAD
+          >{{ 'Destinataire' | t }}<span class="text-rose-300" aria-hidden="true"> *</span>
+          <select formControlName="recipientId" class="field">
+            <option [ngValue]="0" disabled>{{ 'Choisir un membre actif' | t }}</option>
+=======
           >Destinataire<span class="text-rose-300" aria-hidden="true"> *</span>
           <select formControlName="recipientId" class="field">
             <option [ngValue]="0" disabled>Choisir un membre actif</option>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             @for (person of people(); track person.id) {
               <option [ngValue]="person.id">{{ person.nomComplet }} · {{ person.username }}</option>
             }
           </select>
           @if (!people().length && !peopleLoading()) {
+<<<<<<< HEAD
+            <span class="mt-1 block text-xs text-slate-500">{{
+              'Aucun autre membre actif n’est disponible.' | t
+            }}</span>
+          }
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >{{ 'Objet' | t }}<span class="text-rose-300" aria-hidden="true"> *</span>
+          <input formControlName="sujet" class="field" maxlength="160" autocomplete="off" />
+          @if (form.controls.sujet.touched && form.controls.sujet.invalid) {
+            <span class="mt-1 block text-xs text-rose-300">{{
+              'L’objet est requis (160 caractères maximum).' | t
+            }}</span>
+          }
+        </label>
+        <label class="block text-sm font-medium text-slate-300"
+          >{{ 'Message' | t }}<span class="text-rose-300" aria-hidden="true"> *</span>
+=======
             <span class="mt-1 block text-xs text-slate-500"
               >Aucun autre membre actif n’est disponible.</span
             >
@@ -75,15 +130,22 @@
         </label>
         <label class="block text-sm font-medium text-slate-300"
           >Message<span class="text-rose-300" aria-hidden="true"> *</span>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <textarea
             formControlName="contenu"
             class="field min-h-40 resize-y"
             maxlength="10000"
           ></textarea>
           @if (form.controls.contenu.touched && form.controls.contenu.invalid) {
+<<<<<<< HEAD
+            <span class="mt-1 block text-xs text-rose-300">{{
+              'Le message est requis (10 000 caractères maximum).' | t
+            }}</span>
+=======
             <span class="mt-1 block text-xs text-rose-300"
               >Le message est requis (10 000 caractères maximum).</span
             >
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           }
         </label>
         <footer class="flex flex-wrap justify-end gap-3 border-t border-slate-800 pt-5">
@@ -92,23 +154,37 @@
             class="min-h-11 rounded-xl border border-slate-700 px-4 py-2.5 text-sm text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-300"
             (click)="closeComposer()"
           >
+<<<<<<< HEAD
+            {{ 'Annuler' | t }}
+=======
             Annuler
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </button>
           <button
             type="submit"
             class="min-h-11 rounded-xl bg-cyan-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
             [disabled]="sending() || peopleLoading() || !people().length"
           >
+<<<<<<< HEAD
+            {{ sending() ? ('Envoi…' | t) : ('Envoyer le message' | t) }}
+=======
             {{ sending() ? 'Envoi…' : 'Envoyer le message' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </button>
         </footer>
       </form>
     </section>
   }
 
+<<<<<<< HEAD
+  <section class="mail-layout panel" [attr.aria-label]="'Messages' | t">
+    <aside class="mail-sidebar">
+      <div class="mail-folder-tabs" role="group" [attr.aria-label]="'Dossiers de messagerie' | t">
+=======
   <section class="mail-layout panel" aria-label="Messages">
     <aside class="mail-sidebar">
       <div class="mail-folder-tabs" role="group" aria-label="Dossiers de messagerie">
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         <button
           type="button"
           class="min-h-10 flex-1 rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
@@ -118,7 +194,11 @@
           [attr.aria-pressed]="folder() === 'inbox'"
           (click)="setFolder('inbox')"
         >
+<<<<<<< HEAD
+          {{ 'Réception' | t }}
+=======
           Réception
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           @if (unreadCount()) {
             <span class="ml-1 rounded-full bg-cyan-950 px-2 py-0.5 text-xs text-cyan-200">{{
               unreadCount()
@@ -134,26 +214,46 @@
           [attr.aria-pressed]="folder() === 'sent'"
           (click)="setFolder('sent')"
         >
+<<<<<<< HEAD
+          {{ 'Envoyés' | t }}
+=======
           Envoyés
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </button>
       </div>
 
       @if (loading()) {
         <p class="px-5 py-12 text-center text-sm text-slate-400" role="status">
+<<<<<<< HEAD
+          {{ 'Chargement des messages…' | t }}
+=======
           Chargement des messages…
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </p>
       } @else if (!visibleMessages().length) {
         <div class="px-5 py-12 text-center">
           <p class="font-medium">
             {{
+<<<<<<< HEAD
+              (folder() === 'inbox' ? 'Votre boîte de réception est vide' : 'Aucun message envoyé')
+                | t
+=======
               folder() === 'inbox' ? 'Votre boîte de réception est vide' : 'Aucun message envoyé'
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             }}
           </p>
           <p class="mt-2 text-sm leading-5 text-slate-400">
             {{
+<<<<<<< HEAD
+              (folder() === 'inbox'
+                ? 'Les nouveaux messages apparaîtront ici.'
+                : 'Les messages envoyés apparaîtront ici.'
+              ) | t
+=======
               folder() === 'inbox'
                 ? 'Les nouveaux messages apparaîtront ici.'
                 : 'Les messages envoyés apparaîtront ici.'
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             }}
           </p>
         </div>
@@ -169,8 +269,13 @@
                 (click)="openMessage(message)"
                 [attr.aria-label]="
                   (folder() === 'inbox'
+<<<<<<< HEAD
+                    ? ('Message de {name}' | t: { name: message.sender.nomComplet })
+                    : ('Message à {name}' | t: { name: message.recipient.nomComplet })) +
+=======
                     ? 'Message de ' + message.sender.nomComplet
                     : 'Message à ' + message.recipient.nomComplet) +
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                   ': ' +
                   message.sujet
                 "
@@ -190,7 +295,11 @@
                   <time
                     class="shrink-0 text-[11px] text-slate-500"
                     [dateTime]="message.createdAt"
+<<<<<<< HEAD
+                    >{{ message.createdAt | date: 'short' : '' : i18n.locale() }}</time
+=======
                     >{{ message.createdAt | date: 'short' }}</time
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                   >
                 </div>
                 <p
@@ -203,8 +312,13 @@
                 @if (folder() === 'inbox' && message.luAt === null) {
                   <span
                     class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-cyan-300"
+<<<<<<< HEAD
+                    ><span class="size-1.5 rounded-full bg-cyan-300" aria-hidden="true"></span
+                    >{{ 'Non lu' | t }}</span
+=======
                     ><span class="size-1.5 rounded-full bg-cyan-300" aria-hidden="true"></span>Non
                     lu</span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                   >
                 }
               </button>
@@ -218,23 +332,41 @@
       @if (selected(); as message) {
         <header class="border-b border-slate-800 pb-5">
           <p class="text-xs font-semibold uppercase tracking-[.16em] text-cyan-300">
+<<<<<<< HEAD
+            {{ (folder() === 'inbox' ? 'MESSAGE REÇU' : 'MESSAGE ENVOYÉ') | t }}
+=======
             {{ folder() === 'inbox' ? 'MESSAGE REÇU' : 'MESSAGE ENVOYÉ' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </p>
           <h2 class="mt-2 break-words text-2xl font-semibold">{{ message.sujet }}</h2>
           <div class="mt-4 grid gap-1 text-sm text-slate-400">
             <p>
+<<<<<<< HEAD
+              {{ 'De' | t }} :
+=======
               De :
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               <span class="text-slate-200"
                 >{{ message.sender.nomComplet }} · {{ message.sender.username }}</span
               >
             </p>
             <p>
+<<<<<<< HEAD
+              {{ 'À' | t }} :
+=======
               À :
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               <span class="text-slate-200"
                 >{{ message.recipient.nomComplet }} · {{ message.recipient.username }}</span
               >
             </p>
+<<<<<<< HEAD
+            <p class="mt-1 text-xs text-slate-500">
+              {{ message.createdAt | date: 'medium' : '' : i18n.locale() }}
+            </p>
+=======
             <p class="mt-1 text-xs text-slate-500">{{ message.createdAt | date: 'medium' }}</p>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </div>
         </header>
         <p class="whitespace-pre-wrap break-words py-6 text-sm leading-7 text-slate-200">
@@ -242,19 +374,33 @@
         </p>
         @if (message.luAt) {
           <p class="border-t border-slate-800 pt-3 text-xs text-slate-500">
+<<<<<<< HEAD
+            {{ 'Lu le' | t }} {{ message.luAt | date: 'short' : '' : i18n.locale() }}
+=======
             Lu le {{ message.luAt | date: 'short' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </p>
         }
       } @else if (loading()) {
         <div class="grid min-h-60 place-items-center text-center" role="status">
+<<<<<<< HEAD
+          {{ 'Chargement des messages…' | t }}
+=======
           Chargement des messages…
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </div>
       } @else if (!visibleMessages().length) {
         <div class="grid min-h-60 place-items-center px-6 text-center">
           <div>
+<<<<<<< HEAD
+            <h2 class="text-lg font-semibold">{{ 'Aucun message à afficher' | t }}</h2>
+            <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
+              {{ 'Cette boîte ne contient aucun message pour le moment.' | t }}
+=======
             <h2 class="text-lg font-semibold">Aucun message à afficher</h2>
             <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
               Cette boîte ne contient aucun message pour le moment.
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             </p>
           </div>
         </div>
@@ -266,10 +412,19 @@
               aria-hidden="true"
               >M</span
             >
+<<<<<<< HEAD
+            <h2 class="mt-4 text-lg font-semibold">{{ 'Choisissez un message' | t }}</h2>
+            <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-400">
+              {{
+                'Sélectionnez un message pour afficher son contenu. Les messages reçus sont marqués comme lus à leur ouverture.'
+                  | t
+              }}
+=======
             <h2 class="mt-4 text-lg font-semibold">Choisissez un message</h2>
             <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-400">
               Sélectionnez un message pour afficher son contenu. Les messages reçus sont marqués
               comme lus à leur ouverture.
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             </p>
           </div>
         </div>

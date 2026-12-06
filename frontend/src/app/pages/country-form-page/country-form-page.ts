@@ -13,10 +13,19 @@ import { finalize } from 'rxjs';
 import { CountryService } from '../../core/countries/country.service';
 import { CountryInput } from '../../core/countries/country.models';
 import { DirtyFormPage } from '../../core/auth/unsaved-changes.guard';
+<<<<<<< HEAD
+import { LanguageService } from '../../core/i18n/language.service';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
+
+@Component({
+  selector: 'app-country-form-page',
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
+=======
 
 @Component({
   selector: 'app-country-form-page',
   imports: [ReactiveFormsModule, RouterLink],
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './country-form-page.html',
   styleUrl: './country-form-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,6 +36,10 @@ export class CountryFormPage implements OnInit, DirtyFormPage {
   private readonly countries = inject(CountryService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+<<<<<<< HEAD
+  readonly i18n = inject(LanguageService);
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly editing = signal(false);
   readonly loading = signal(false);
   readonly saving = signal(false);
@@ -68,7 +81,13 @@ export class CountryFormPage implements OnInit, DirtyFormPage {
   canLeave(): boolean {
     return (
       !this.form.dirty ||
+<<<<<<< HEAD
+      window.confirm(
+        this.i18n.translate('Vos modifications ne sont pas enregistrées. Quitter cette page ?'),
+      )
+=======
       window.confirm('Vos modifications ne sont pas enregistrées. Quitter cette page ?')
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     );
   }
 

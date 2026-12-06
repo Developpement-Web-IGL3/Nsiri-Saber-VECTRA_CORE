@@ -1,10 +1,10 @@
 # Vectra Core
 
-Multi-tenant logistics management platform based on the requirements in [`project_spec.md`](project_spec.md).
+Multi-tenant logistics management platform based on the requirements in [`project_spec.md`](docs/project_spec.md).
 
 ## Project status
 
-The repository contains an Angular 22 standalone frontend, an Express 5 API written in strict TypeScript, Prisma 7, and PostgreSQL. Feature work F01–F10 and the Q01 route-catalogue check are merged into `main`. Several acceptance checks remain open; see [`tasks.md`](tasks.md) for verified evidence and outstanding work.
+The repository contains an Angular 22 standalone frontend, an Express 5 API written in strict TypeScript, Prisma 7, and PostgreSQL. Feature work F01–F10 and the Q01 route-catalogue check are merged into `main`. Several acceptance checks remain open; see [`tasks.md`](docs/tasks.md) for verified evidence and outstanding work.
 
 ## Requirements
 
@@ -13,18 +13,23 @@ The repository contains an Angular 22 standalone frontend, an Express 5 API writ
 
 ## Run the full stack with Docker
 
-From the repository root, create a local environment file and set its placeholder values:
+From the repository root, the example environment file provides local-only demo credentials and lets the stack start with the required single command:
 
 ```sh
 cp .env.example .env
 ```
 
-On Windows PowerShell, use `Copy-Item .env.example .env` instead. Set a local `POSTGRES_PASSWORD` and a `JWT_SECRET` with at least 32 characters. Keep `.env` private; it is ignored by Git.
+On Windows PowerShell, use `Copy-Item .env.example .env` instead if you want a private local `.env` file. The checked-in credentials are for local demonstration only; replace them before any deployment or shared environment. `.env` remains ignored by Git.
 
-Build and start PostgreSQL, the API, the frontend, and the standalone Swagger UI:
+Build and start PostgreSQL, the API, the frontend, and Swagger UI with one command:
 
 ```sh
-docker compose up --build -d
+docker compose up --build
+```
+
+In another terminal, check the service status if needed:
+
+```sh
 docker compose ps
 ```
 
@@ -34,11 +39,16 @@ The API waits for PostgreSQL's health check and applies pending Prisma migration
 | --- | --- |
 | Angular app (served by Nginx) | <http://localhost:4200> |
 | API health | <http://localhost:5000/health/> |
-| Swagger UI container | <http://localhost:8081/> |
+| Swagger UI | <http://localhost:4200/swagger/> |
+| Swagger UI container (direct) | <http://localhost:8081/> |
 | OpenAPI JSON | <http://localhost:5000/swagger.json> |
 | PostgreSQL from the host | `localhost:5433` |
 
-The Nginx frontend proxies `/api/` and `/health/` requests to the API. Swagger UI runs independently in its own container and loads the OpenAPI JSON from the API. To view service logs, run `docker compose logs -f api` or `docker compose logs -f swagger-ui`.
+The Nginx frontend proxies `/api/` and `/health/` to the API and `/swagger/` to the standalone Swagger UI container. The UI loads the OpenAPI JSON from the API. To view service logs, run `docker compose logs -f api` or `docker compose logs -f swagger-ui`.
+
+Swagger UI preview:
+
+![Swagger UI for the REST API](docs/swagger-ui.png)
 
 ## Run apps directly
 
@@ -94,4 +104,17 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the architecture overview
 - `backend/` — Express API, Prisma schema, migrations, and seed command.
 - `docs/` — architecture and API documentation.
 - `rapport/`, `presentation/` — final project delivery materials.
-- `project_spec.md`, `agent.md`, `tasks.md` — product specification, working rules, and task evidence.
+- `docs/project_spec.md`, `agent.md`, `docs/tasks.md` — product specification, working rules, and task evidence.
+
+## Sources and credits
+
+Official technical references:
+
+- [Angular documentation](https://angular.dev/)
+- [Express documentation](https://expressjs.com/)
+- [Prisma documentation](https://www.prisma.io/docs/)
+- [PostgreSQL documentation](https://www.postgresql.org/docs/)
+- [Docker Compose documentation](https://docs.docker.com/compose/)
+- [OpenAPI Specification](https://spec.openapis.org/oas/v3.1.0)
+
+Add any other external sources, code, templates, or assets used in the project here with their URLs and attribution.
