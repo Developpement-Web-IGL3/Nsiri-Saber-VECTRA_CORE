@@ -15,7 +15,9 @@ import {
 } from './modules/platform/index.js';
 import { resourceRouter } from './modules/resources/index.js';
 import { shipmentRouter } from './modules/shipments/index.js';
+<<<<<<< HEAD
 import { taskRouter } from './modules/tasks/index.js';
+>>>>>>> origin/main
 import { teamRouter } from './modules/team/index.js';
 import { warehouseRouter } from './modules/warehouses/index.js';
 
