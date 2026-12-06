@@ -1,7 +1,7 @@
 import { Prisma } from '../../../generated/prisma/client.js';
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
-import { IdentityError } from '../../identity/application/identity.service.js';
-import type { AuthenticatedUser } from '../../identity/http/auth.middleware.js';
+import { ApplicationError } from '../../../shared/application-error.js';
+import type { AuthenticatedUser } from '../../../shared/authenticated-user.js';
 import type {
   CreateShipmentInput,
   ShipmentListQuery,
@@ -69,7 +69,7 @@ async function requireWarehouse(
     select: { id: true, capaciteActuelle: true, capaciteTotale: true, archivee: true },
   });
   if (!warehouse)
-    throw new IdentityError(
+    throw new ApplicationError(
       404,
       'WAREHOUSE_NOT_FOUND',
       'Entrepôt introuvable dans votre périmètre.',
@@ -135,7 +135,7 @@ export async function listWarehouseShipments(
     select: { id: true },
   });
   if (!warehouse)
-    throw new IdentityError(
+    throw new ApplicationError(
       404,
       'WAREHOUSE_NOT_FOUND',
       'Entrepôt introuvable dans votre périmètre.',
@@ -169,7 +169,7 @@ export async function getShipment(id: number, companyId: number, user: Authentic
     select: shipmentFields,
   });
   if (!shipment)
-    throw new IdentityError(
+    throw new ApplicationError(
       404,
       'SHIPMENT_NOT_FOUND',
       'Expédition introuvable dans votre périmètre.',
@@ -185,7 +185,7 @@ async function requireMutableShipment(
 ) {
   const shipment = await tx.shipment.findFirst({ where: { id, companyId } });
   if (!shipment)
-    throw new IdentityError(
+    throw new ApplicationError(
       404,
       'SHIPMENT_NOT_FOUND',
       'Expédition introuvable dans votre entreprise.',
@@ -205,7 +205,7 @@ async function reserveDestination(
     where: { id: warehouseId, companyId, archivee: false },
   });
   if (!warehouse)
-    throw new IdentityError(
+    throw new ApplicationError(
       404,
       'WAREHOUSE_NOT_FOUND',
       'Le site de destination est introuvable ou archivé.',
@@ -220,7 +220,7 @@ async function reserveDestination(
     data: { capaciteActuelle: { increment: volume } },
   });
   if (!updated.count)
-    throw new IdentityError(
+    throw new ApplicationError(
       409,
       'CAPACITY_EXCEEDED',
       'La capacité disponible à destination est insuffisante.',
@@ -238,7 +238,7 @@ async function releaseDestination(
     data: { capaciteActuelle: { decrement: volume } },
   });
   if (!updated.count)
-    throw new IdentityError(
+    throw new ApplicationError(
       409,
       'CAPACITY_INCONSISTENT',
       'La capacité du site ne correspond plus aux réservations de ce transport.',
@@ -250,14 +250,14 @@ async function translateTransactionError<T>(operation: () => Promise<T>): Promis
     return await operation();
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-      throw new IdentityError(
+      throw new ApplicationError(
         409,
         'SHIPMENT_REFERENCE_IN_USE',
         'Cette référence d’expédition existe déjà dans votre entreprise.',
       );
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034') {
-      throw new IdentityError(
+      throw new ApplicationError(
         409,
         'SHIPMENT_CONFLICT',
         'Les capacités ont changé pendant l’opération. Rechargez puis réessayez.',
@@ -276,7 +276,7 @@ export async function createShipment(
     prisma.$transaction(
       async (tx) => {
         if (input.entrepotDepartId === input.entrepotArriveeId) {
-          throw new IdentityError(
+          throw new ApplicationError(
             400,
             'SHIPMENT_ROUTE_INVALID',
             'Le départ et l’arrivée doivent être deux sites différents.',
@@ -318,7 +318,7 @@ export async function updateShipment(
         const entrepotDepartId = input.entrepotDepartId ?? existing.entrepotDepartId;
         const entrepotArriveeId = input.entrepotArriveeId ?? existing.entrepotArriveeId;
         if (entrepotDepartId === entrepotArriveeId) {
-          throw new IdentityError(
+          throw new ApplicationError(
             400,
             'SHIPMENT_ROUTE_INVALID',
             'Le départ et l’arrivée doivent être deux sites différents.',

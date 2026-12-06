@@ -1,6 +1,6 @@
 import { Prisma } from '../../../generated/prisma/client.js';
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
-import { IdentityError } from '../../identity/application/identity.service.js';
+import { ApplicationError } from '../../../shared/application-error.js';
 import type { CreateCountryInput, UpdateCountryInput } from '../domain/country.schemas.js';
 
 const countryFields = {
@@ -26,7 +26,7 @@ export async function createCountry(companyId: number, input: CreateCountryInput
     return await prisma.country.create({ data: { ...input, companyId }, select: countryFields });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-      throw new IdentityError(
+      throw new ApplicationError(
         409,
         'COUNTRY_ISO_EXISTS',
         'Un pays utilise déjà ce code ISO dans votre entreprise.',
@@ -41,7 +41,7 @@ export async function getCountry(id: number, companyId: number) {
     where: { id, companyId },
     select: countryFields,
   });
-  if (!country) throw new IdentityError(404, 'COUNTRY_NOT_FOUND', 'Pays introuvable.');
+  if (!country) throw new ApplicationError(404, 'COUNTRY_NOT_FOUND', 'Pays introuvable.');
   return country;
 }
 
@@ -56,11 +56,12 @@ export async function updateCountry(id: number, companyId: number, input: Update
     data.budgetInfrastructure = input.budgetInfrastructure;
   try {
     const result = await prisma.country.updateMany({ where: { id, companyId }, data });
-    if (result.count === 0) throw new IdentityError(404, 'COUNTRY_NOT_FOUND', 'Pays introuvable.');
+    if (result.count === 0)
+      throw new ApplicationError(404, 'COUNTRY_NOT_FOUND', 'Pays introuvable.');
     return await getCountry(id, companyId);
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-      throw new IdentityError(
+      throw new ApplicationError(
         409,
         'COUNTRY_ISO_EXISTS',
         'Un pays utilise déjà ce code ISO dans votre entreprise.',
@@ -73,11 +74,12 @@ export async function updateCountry(id: number, companyId: number, input: Update
 export async function deleteCountry(id: number, companyId: number) {
   try {
     const result = await prisma.country.deleteMany({ where: { id, companyId } });
-    if (result.count === 0) throw new IdentityError(404, 'COUNTRY_NOT_FOUND', 'Pays introuvable.');
+    if (result.count === 0)
+      throw new ApplicationError(404, 'COUNTRY_NOT_FOUND', 'Pays introuvable.');
     return { id, deleted: true };
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2003') {
-      throw new IdentityError(
+      throw new ApplicationError(
         409,
         'COUNTRY_HAS_WAREHOUSES',
         'Ce pays ne peut pas être supprimé tant que des entrepôts y sont rattachés.',

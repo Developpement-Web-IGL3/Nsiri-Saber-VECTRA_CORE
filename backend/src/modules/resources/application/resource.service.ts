@@ -1,6 +1,6 @@
 import { Prisma } from '../../../generated/prisma/client.js';
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
-import { IdentityError } from '../../identity/application/identity.service.js';
+import { ApplicationError } from '../../../shared/application-error.js';
 import type { CreateResourceInput, UpdateResourceInput } from '../domain/resource.schemas.js';
 
 const resourceFields = {
@@ -51,7 +51,7 @@ export async function getResource(id: number, companyId: number) {
     where: resourceIdWhere(id, companyId),
     select: resourceFields,
   });
-  if (!resource) throw new IdentityError(404, 'RESOURCE_NOT_FOUND', 'Ressource introuvable.');
+  if (!resource) throw new ApplicationError(404, 'RESOURCE_NOT_FOUND', 'Ressource introuvable.');
   return resource;
 }
 
@@ -67,13 +67,13 @@ export async function updateResource(id: number, companyId: number, input: Updat
 
   const result = await prisma.resource.updateMany({ where: resourceIdWhere(id, companyId), data });
   if (result.count === 0)
-    throw new IdentityError(404, 'RESOURCE_NOT_FOUND', 'Ressource introuvable.');
+    throw new ApplicationError(404, 'RESOURCE_NOT_FOUND', 'Ressource introuvable.');
   return getResource(id, companyId);
 }
 
 export async function deleteResource(id: number, companyId: number) {
   const result = await prisma.resource.deleteMany({ where: resourceIdWhere(id, companyId) });
   if (result.count === 0)
-    throw new IdentityError(404, 'RESOURCE_NOT_FOUND', 'Ressource introuvable.');
+    throw new ApplicationError(404, 'RESOURCE_NOT_FOUND', 'Ressource introuvable.');
   return { id, deleted: true as const };
 }

@@ -1,5 +1,5 @@
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
-import { IdentityError } from '../../identity/application/identity.service.js';
+import { ApplicationError } from '../../../shared/application-error.js';
 import type { SendMessageInput } from '../domain/message.schemas.js';
 
 const personFields = { id: true, nomComplet: true, username: true } as const;
@@ -73,7 +73,7 @@ export function listSentMessages(companyId: number, senderId: number) {
 
 export async function sendMessage(companyId: number, senderId: number, input: SendMessageInput) {
   if (input.recipientId === senderId) {
-    throw new IdentityError(
+    throw new ApplicationError(
       404,
       'MESSAGE_RECIPIENT_NOT_FOUND',
       'Destinataire introuvable dans votre entreprise.',
@@ -84,7 +84,7 @@ export async function sendMessage(companyId: number, senderId: number, input: Se
     select: { id: true },
   });
   if (!recipient) {
-    throw new IdentityError(
+    throw new ApplicationError(
       404,
       'MESSAGE_RECIPIENT_NOT_FOUND',
       'Destinataire introuvable dans votre entreprise.',
@@ -111,6 +111,7 @@ export async function markReceivedMessageRead(id: number, companyId: number, rec
     where: receivedMessageWhere(id, companyId, recipientId),
     select: messageFields,
   });
-  if (!message) throw new IdentityError(404, 'MESSAGE_NOT_RECEIVED', 'Message reçu introuvable.');
+  if (!message)
+    throw new ApplicationError(404, 'MESSAGE_NOT_RECEIVED', 'Message reçu introuvable.');
   return message;
 }
