@@ -2,13 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { env } from '../../../config/env.js';
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
-
-export interface AuthenticatedUser {
-  id: number;
-  role: 'ADMIN' | 'PDG' | 'CHEF_EQUIPE' | 'EMPLOYE';
-  status: 'EN_ATTENTE' | 'ACTIF' | 'SUSPENDU';
-  companyId: number | null;
-}
+import type { AuthenticatedUser } from '../../../shared/authenticated-user.js';
 
 export function isActiveAccount(user: Pick<AuthenticatedUser, 'status'>): boolean {
   return user.status === 'ACTIF';

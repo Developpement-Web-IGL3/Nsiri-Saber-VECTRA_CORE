@@ -1,7 +1,7 @@
 import { Prisma } from '../../../generated/prisma/client.js';
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
-import { IdentityError } from '../../identity/application/identity.service.js';
-import type { AuthenticatedUser } from '../../identity/http/auth.middleware.js';
+import { ApplicationError } from '../../../shared/application-error.js';
+import type { AuthenticatedUser } from '../../../shared/authenticated-user.js';
 import type { CreateWarehouseInput, UpdateWarehouseInput } from '../domain/warehouse.schemas.js';
 
 const warehouseFields = {
@@ -53,7 +53,7 @@ export async function getWarehouse(id: number, companyId: number, user: Authenti
     },
     select: warehouseFields,
   });
-  if (!warehouse) throw new IdentityError(404, 'WAREHOUSE_NOT_FOUND', 'Entrepôt introuvable.');
+  if (!warehouse) throw new ApplicationError(404, 'WAREHOUSE_NOT_FOUND', 'Entrepôt introuvable.');
   return warehouse;
 }
 
@@ -66,7 +66,7 @@ export async function listWarehousesByCountry(
     where: { id: countryId, companyId },
     select: { id: true },
   });
-  if (!country) throw new IdentityError(404, 'COUNTRY_NOT_FOUND', 'Pays introuvable.');
+  if (!country) throw new ApplicationError(404, 'COUNTRY_NOT_FOUND', 'Pays introuvable.');
   return listWarehouses(companyId, user, countryId);
 }
 
@@ -76,7 +76,7 @@ export async function createWarehouse(companyId: number, input: CreateWarehouseI
     select: { id: true },
   });
   if (!country)
-    throw new IdentityError(404, 'COUNTRY_NOT_FOUND', 'Pays introuvable dans cette entreprise.');
+    throw new ApplicationError(404, 'COUNTRY_NOT_FOUND', 'Pays introuvable dans cette entreprise.');
   return prisma.warehouse.create({ data: { ...input, companyId }, select: warehouseFields });
 }
 
@@ -87,7 +87,8 @@ export async function updateWarehouse(id: number, companyId: number, input: Upda
         const existing = await tx.warehouse.findFirst({
           where: { id, companyId, archivee: false },
         });
-        if (!existing) throw new IdentityError(404, 'WAREHOUSE_NOT_FOUND', 'Entrepôt introuvable.');
+        if (!existing)
+          throw new ApplicationError(404, 'WAREHOUSE_NOT_FOUND', 'Entrepôt introuvable.');
         const paysId = input.paysId ?? existing.paysId;
         if (input.paysId !== undefined) {
           const country = await tx.country.findFirst({
@@ -95,7 +96,7 @@ export async function updateWarehouse(id: number, companyId: number, input: Upda
             select: { id: true },
           });
           if (!country)
-            throw new IdentityError(
+            throw new ApplicationError(
               404,
               'COUNTRY_NOT_FOUND',
               'Pays introuvable dans cette entreprise.',
@@ -104,7 +105,7 @@ export async function updateWarehouse(id: number, companyId: number, input: Upda
         const capaciteActuelle = input.capaciteActuelle ?? existing.capaciteActuelle;
         const capaciteTotale = input.capaciteTotale ?? existing.capaciteTotale;
         if (capaciteActuelle > capaciteTotale) {
-          throw new IdentityError(
+          throw new ApplicationError(
             400,
             'CAPACITY_EXCEEDED',
             'La capacité actuelle ne peut pas dépasser la capacité totale.',
@@ -124,7 +125,7 @@ export async function updateWarehouse(id: number, companyId: number, input: Upda
     );
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034') {
-      throw new IdentityError(
+      throw new ApplicationError(
         409,
         'CAPACITY_CONFLICT',
         'L’entrepôt a changé pendant la mise à jour. Rechargez puis réessayez.',
@@ -143,7 +144,7 @@ export async function archiveWarehouse(id: number, companyId: number) {
           select: { id: true },
         });
         if (!warehouse)
-          throw new IdentityError(404, 'WAREHOUSE_NOT_FOUND', 'Entrepôt introuvable.');
+          throw new ApplicationError(404, 'WAREHOUSE_NOT_FOUND', 'Entrepôt introuvable.');
         const activeShipments = await tx.shipment.count({
           where: {
             companyId,
@@ -152,7 +153,7 @@ export async function archiveWarehouse(id: number, companyId: number) {
           },
         });
         if (activeShipments)
-          throw new IdentityError(
+          throw new ApplicationError(
             409,
             'WAREHOUSE_HAS_ACTIVE_SHIPMENTS',
             'Cet entrepôt est lié à des expéditions en cours.',
@@ -164,7 +165,7 @@ export async function archiveWarehouse(id: number, companyId: number) {
     );
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034') {
-      throw new IdentityError(
+      throw new ApplicationError(
         409,
         'WAREHOUSE_CONFLICT',
         "L'entrepôt a changé pendant l'opération. Rechargez puis réessayez.",
@@ -183,7 +184,7 @@ async function assertAssignableWarehouse(
     where: { id: warehouseId, companyId, archivee: false },
     select: { id: true },
   });
-  if (!warehouse) throw new IdentityError(404, 'WAREHOUSE_NOT_FOUND', 'Entrepôt introuvable.');
+  if (!warehouse) throw new ApplicationError(404, 'WAREHOUSE_NOT_FOUND', 'Entrepôt introuvable.');
 }
 
 export async function getWarehouseAssignments(warehouseId: number, companyId: number) {
@@ -213,7 +214,7 @@ export async function setWarehouseAssignments(
           })
         : 0;
       if (matchedUsers !== userIds.length) {
-        throw new IdentityError(
+        throw new ApplicationError(
           400,
           'INVALID_WAREHOUSE_ASSIGNMENT',
           'Seuls les chefs d’équipe actifs de votre entreprise peuvent être affectés.',

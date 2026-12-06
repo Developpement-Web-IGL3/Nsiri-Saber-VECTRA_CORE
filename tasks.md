@@ -28,7 +28,7 @@
 - [x] B11 Mettre en place les contrôles statiques des règles Angular natives. Preuve : Angular ESLint analyse TS, templates et accessibilité; `backend/scripts/quality-gates.mjs` interdit router tiers, HTTP direct en composant, NgModule, composants explicitement non standalone et navigation `window/document.location`; `npm run lint`, gate et tests passent.
 - [x] B12 Mettre en place les contrôles interdisant SQLite dans dépendances, configuration et tests. Preuve : `backend/scripts/quality-gates.mjs` inspecte package.json/lockfiles et code/tests/config DB; 5 tests de gates passent; scan actuel ne trouve aucune dépendance ni configuration SQLite dans son périmètre.
 - [x] B13 Définir les conventions de nommage, erreurs, logs et configuration. Preuve : `docs/CONVENTIONS.md` décrit conventions TypeScript/Angular, enveloppe d'erreur, journalisation sans données sensibles et validation Zod des variables.
-- [ ] B14 Valider les frontières Clean Architecture et modular monolith. Audit : zéro cycle et domaines sans dépendances externes, mais application importe directement Prisma et certaines routes appellent les services d'autres modules (`docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md`). Frontières incomplètes; refactor nécessaire avant validation.
+- [ ] B14 Valider les frontières Clean Architecture et modular monolith. Frontières du monolithe modulaire explicites : API publiques `modules/*/index.ts`, contrats communs dans `src/shared/`, composition root par API publique et gate contre imports internes inter-modules. Reste ouvert pour les ports/adaptateurs de persistance : les services d'application utilisent encore Prisma directement.
 - [x] B15 Créer le socle PostgreSQL, healthcheck, Prisma et migrations initiales. Preuve : schéma Company/User et migration SQL ajoutés; Prisma Client 7.10.1 généré pendant le build.
 - [ ] B16 Vérifier migrations depuis une base PostgreSQL vide. Le job `postgres-migrations` exécute les migrations deux fois sur une instance PostgreSQL vierge; ce workflow n'a pas encore tourné. Vérification locale bloquée par l'absence de Docker daemon; garder ouvert jusqu'au résultat CI observé.
 - [ ] B17 Configurer les seeds sûrs et reproductibles. Le seed admin valide une adresse et un mot de passe de 12+ caractères, hash bcrypt, refuse l'élévation d'un compte non-admin et utilise upsert. La CI prévoit deux exécutions sur PostgreSQL, mais aucune exécution runtime n'est encore observée; validation en attente.
@@ -93,7 +93,7 @@
 - [ ] Q12 Exécuter tests intégration PostgreSQL.
 - [ ] Q13 Exécuter tests API et permissions.
 - [ ] Q14 Exécuter tests E2E des workflows métier complets.
-- [ ] Q15 Exécuter tests d'architecture et frontières.
+- [x] Q15 Exécuter tests d'architecture et frontières. Preuve : `backend npm run architecture:test` passe (7 tests, incluant API publiques inter-modules et interdiction application → HTTP); `backend npm run architecture:check` passe sur le graphe backend sans cycle.
 - [ ] Q16 Actualiser Graphify et analyser cycles/dépendances.
 - [ ] Q17 Vérifier absence de SQLite dans tout le dépôt.
 - [ ] Q18 Générer rapport de couverture fonctionnalités/routes/API/données.

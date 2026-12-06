@@ -1,12 +1,7 @@
-import { Router, type ErrorRequestHandler } from 'express';
+import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { loginSchema, registerSchema } from '../domain/auth.schemas.js';
-import {
-  IdentityError,
-  listSignupCompanies,
-  login,
-  register,
-} from '../application/identity.service.js';
+import { listSignupCompanies, login, register } from '../application/identity.service.js';
 
 export const authRouter = Router();
 const registerLimit = rateLimit({
@@ -63,11 +58,3 @@ authRouter.post('/login', loginLimit, async (request, response, next) => {
     next(error);
   }
 });
-
-export const identityErrorHandler: ErrorRequestHandler = (error, _request, response, next) => {
-  if (error instanceof IdentityError)
-    return response
-      .status(error.status)
-      .json({ error: { code: error.code, message: error.message } });
-  next(error);
-};

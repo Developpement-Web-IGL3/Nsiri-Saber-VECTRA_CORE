@@ -6,7 +6,9 @@ These conventions describe the current Angular/Express/TypeScript codebase and t
 
 - Use kebab-case file names. Use PascalCase for classes/types and camelCase for variables, functions, and methods.
 - Keep Angular pages and components standalone, named with the `app-` selector prefix, and grouped under `frontend/src/app/` by page or domain.
-- Keep backend features under `backend/src/modules/<feature>/` with `domain/`, `application/`, and `http/` folders. Put shared infrastructure under `backend/src/infrastructure/`.
+- Keep backend features under `backend/src/modules/<feature>/` with `domain/`, `application/`, `http/`, and a public `index.ts` module API. Put cross-module contracts under `backend/src/shared/` and technical infrastructure under `backend/src/infrastructure/`.
+- Import another feature only through its `modules/<feature>/index.ts`; never reach into another module's `domain/`, `application/`, or `http/` internals. Keep the Express composition root as the only place that mounts module routers.
+- Keep application code independent of HTTP. Domain code must only depend on its own domain and shared, framework-free contracts.
 - Define request DTOs with Zod schemas and validate route input before calling application services.
 
 ## API errors and logging
@@ -38,6 +40,6 @@ Run scripts from `frontend/` or `backend/` as appropriate. Both applications exp
 - Use semantic elements, visible keyboard focus, accessible names, and sufficient contrast. Keep navigation landmarks labelled. Use Tailwind responsive breakpoints (`sm`, `md`, `lg`, `xl`) to adapt layouts and preserve usable touch targets on narrow screens.
 - Verify keyboard and screen-reader behavior and responsive layouts in a running browser before claiming runtime accessibility or visual parity; static lint alone does not establish those results.
 
-## Known architecture follow-up
+## Known architecture limitation
 
-The current backend has no import cycles and keeps domain modules independent from HTTP and persistence. However, some application services import the Prisma client directly, and a few HTTP route files import other modules' application services. These are known Clean Architecture/modular-boundary violations; see `tasks.md` B14. Do not treat the current dependency graph checks as proof that these remaining boundaries are fully resolved.
+Cross-module calls now use public module APIs, shared identity/error contracts no longer depend on identity internals, and architecture gates reject imports into another module's internals or application-to-HTTP dependencies. Application services still use Prisma directly; repository ports/adapters are not yet implemented, so the full Clean Architecture dependency rule remains open in `docs/tasks.md` B14.

@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { requireAuth, requireRoles } from '../../identity/http/auth.middleware.js';
-import { IdentityError } from '../../identity/application/identity.service.js';
+import { requireAuth, requireRoles } from '../../identity/index.js';
+import { ApplicationError } from '../../../shared/application-error.js';
 import { listCompanyMembers, updateCompanyMemberStatus } from '../application/team.service.js';
 import { teamMemberParamsSchema, updateTeamMemberSchema } from '../domain/team.schemas.js';
 
@@ -54,7 +54,7 @@ teamRouter.patch('/members/:id', async (request, response, next) => {
       await updateCompanyMemberStatus(user.companyId!, user.id, params.data.id, body.data.status),
     );
   } catch (error) {
-    if (error instanceof IdentityError)
+    if (error instanceof ApplicationError)
       return response
         .status(error.status)
         .json({ error: { code: error.code, message: error.message } });

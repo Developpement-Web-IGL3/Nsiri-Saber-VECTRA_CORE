@@ -1,5 +1,5 @@
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
-import { IdentityError } from '../../identity/application/identity.service.js';
+import { ApplicationError } from '../../../shared/application-error.js';
 import { logSecurityEvent } from '../../../infrastructure/logging/security-audit.js';
 
 const memberSelect = {
@@ -37,7 +37,7 @@ export async function updateCompanyMemberStatus(
   status: 'ACTIF' | 'SUSPENDU',
 ) {
   if (memberId === presidentId) {
-    throw new IdentityError(
+    throw new ApplicationError(
       404,
       'TEAM_MEMBER_NOT_FOUND',
       'Membre introuvable dans cette entreprise.',
@@ -49,7 +49,7 @@ export async function updateCompanyMemberStatus(
     data: { status },
   });
   if (result.count === 0) {
-    throw new IdentityError(
+    throw new ApplicationError(
       404,
       'TEAM_MEMBER_NOT_FOUND',
       'Membre introuvable dans cette entreprise.',
@@ -61,7 +61,7 @@ export async function updateCompanyMemberStatus(
     select: memberSelect,
   });
   if (!member) {
-    throw new IdentityError(
+    throw new ApplicationError(
       404,
       'TEAM_MEMBER_NOT_FOUND',
       'Membre introuvable dans cette entreprise.',

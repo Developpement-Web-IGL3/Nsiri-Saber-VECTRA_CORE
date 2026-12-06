@@ -1,7 +1,7 @@
 import { Prisma } from '../../../generated/prisma/client.js';
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
 import { logSecurityEvent } from '../../../infrastructure/logging/security-audit.js';
-import { IdentityError } from '../../identity/application/identity.service.js';
+import { ApplicationError } from '../../../shared/application-error.js';
 import type { CreateCompanyInput, UpdateUserInput } from '../domain/admin.schemas.js';
 
 const slugify = (name: string) =>
@@ -38,7 +38,7 @@ export async function createCompany(input: CreateCompanyInput) {
     return company;
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-      throw new IdentityError(
+      throw new ApplicationError(
         409,
         'COMPANY_SLUG_IN_USE',
         'Une entreprise utilise déjà ce nom ou ce slug.',
@@ -93,7 +93,7 @@ export async function updateUser(id: number, input: UpdateUserInput) {
     return user;
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
-      throw new IdentityError(404, 'USER_NOT_FOUND', 'Utilisateur introuvable.');
+      throw new ApplicationError(404, 'USER_NOT_FOUND', 'Utilisateur introuvable.');
     }
     throw error;
   }
