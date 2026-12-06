@@ -115,6 +115,7 @@ svg {
 .brand {
   display: flex;
   align-items: center;
+<<<<<<< HEAD
   width: max-content;
   max-width: 100%;
 }
@@ -127,6 +128,37 @@ svg {
   display: block;
   width: 100%;
   height: auto;
+=======
+  gap: 8px;
+  width: max-content;
+  color: white;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #6a7caa;
+  border-radius: 9px;
+  color: white;
+  font: 800 16px var(--font-display);
+  background: #344a78;
+}
+.brand > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.brand strong {
+  font: 800 13px var(--font-display);
+  letter-spacing: 0.13em;
+}
+.brand small {
+  color: #aebbd3;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 }
 .status-dot {
   flex: 0 0 7px;
@@ -1408,6 +1440,20 @@ input[type='week']::-webkit-calendar-picker-indicator:hover {
   color: #287251;
   background: #f1fbf6;
 }
+<<<<<<< HEAD
+=======
+.brand {
+  color: #27334f;
+}
+.brand-mark {
+  border-color: #cad3f6;
+  color: #4f5b9c;
+  background: #e1e7ff;
+}
+.brand small {
+  color: #818ba6;
+}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 .avatar {
   border-color: #d7def5;
   color: #48558d;

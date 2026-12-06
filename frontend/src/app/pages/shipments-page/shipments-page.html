@@ -3,11 +3,16 @@
     <a
       [routerLink]="['/entrepots', warehouseId()]"
       class="text-sm text-slate-400 hover:text-cyan-200"
+<<<<<<< HEAD
       >← {{ 'Retour au site' | t }}</a
+=======
+      >← Retour au site</a
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     >
   }
   <header class="page-heading">
     <div>
+<<<<<<< HEAD
       <p class="eyebrow">{{ 'OPÉRATIONS · TRANSPORT' | t }}</p>
       <h1>
         {{ warehouseId() ? ('Mouvements du site' | t) : ('Expéditions' | t) }}
@@ -24,20 +29,46 @@
     <label class="text-sm font-medium text-slate-300"
       >{{ 'Rechercher' | t
       }}<input
+=======
+      <p class="eyebrow">OPÉRATIONS · TRANSPORT</p>
+      <h1>
+        {{ warehouseId() ? 'Mouvements du site' : 'Expéditions' }}
+      </h1>
+      <p class="page-subtitle">
+        Suivez les cargaisons et les réservations de capacité à destination.
+      </p>
+    </div>
+    <a routerLink="/expeditions/nouveau" class="button button-primary">Nouvelle expédition</a>
+  </header>
+  <section class="filter-bar shipment-filters">
+    <label class="text-sm font-medium text-slate-300"
+      >Rechercher<input
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         class="field"
         type="search"
         [value]="search()"
         (input)="search.set($any($event.target).value); load()"
+<<<<<<< HEAD
         [placeholder]="'Référence, site ou ville' | t"
     /></label>
     <label class="text-sm font-medium text-slate-300"
       >{{ 'Statut' | t
       }}<select
+=======
+        placeholder="Référence, site ou ville"
+    /></label>
+    <label class="text-sm font-medium text-slate-300"
+      >Statut<select
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         class="field"
         [value]="status()"
         (change)="status.set($any($event.target).value); load()"
       >
+<<<<<<< HEAD
         <option value="">{{ 'Tous les statuts' | t }}</option>
+=======
+        <option value="">Tous les statuts</option>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         @for (item of statuses; track item) {
           <option [value]="item">{{ label(item) }}</option>
         }
@@ -45,15 +76,25 @@
     >
     @if (warehouseId()) {
       <label class="text-sm font-medium text-slate-300"
+<<<<<<< HEAD
         >{{ 'Mouvement' | t
         }}<select
+=======
+        >Mouvement<select
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           class="field"
           [value]="direction()"
           (change)="direction.set($any($event.target).value); load()"
         >
+<<<<<<< HEAD
           <option value="all">{{ 'Tous' | t }}</option>
           <option value="incoming">{{ 'Entrants' | t }}</option>
           <option value="outgoing">{{ 'Sortants' | t }}</option>
+=======
+          <option value="all">Tous</option>
+          <option value="incoming">Entrants</option>
+          <option value="outgoing">Sortants</option>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </select></label
       >
     }
@@ -63,6 +104,7 @@
       class="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
       role="alert"
     >
+<<<<<<< HEAD
       {{ error() | t }}
     </p>
   }
@@ -78,6 +120,19 @@
       [disabled]="loading()"
       (action)="load()"
     />
+=======
+      {{ error() }}
+    </p>
+  }
+  @if (loading()) {
+    <p class="loading-panel" role="status">Chargement des expéditions…</p>
+  } @else if (!shipments().length) {
+    <section class="empty-panel">
+      <p class="eyebrow">AUCUN RÉSULTAT</p>
+      <h2>Aucune expédition à afficher</h2>
+      <p>Essayez une autre recherche ou créez une expédition.</p>
+    </section>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   } @else {
     <section class="panel shipment-list">
       <div class="divide-y divide-slate-800">
@@ -90,8 +145,13 @@
               <p class="mt-1 text-xs text-slate-500">
                 {{
                   item.dateExpedition
+<<<<<<< HEAD
                     ? (item.dateExpedition | date: 'mediumDate' : '' : i18n.locale())
                     : ('Date non définie' | t)
+=======
+                    ? (item.dateExpedition | date: 'mediumDate')
+                    : 'Date non définie'
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                 }}
               </p>
             </div>
@@ -105,14 +165,22 @@
             <span
               class="w-fit rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300"
               >{{ label(item.statut) }}</span><span class="text-sm tabular-nums text-slate-400"
+<<<<<<< HEAD
               >{{ item.volumeUnites }} {{ 'unités' | t }}</span
+=======
+              >{{ item.volumeUnites }} unités</span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             >
           </a>
         }
       </div>
     </section>
   }
+<<<<<<< HEAD
   <p class="mt-4 text-right text-xs text-slate-500">
     {{ shipments().length }} {{ 'expédition(s)' | t }}
   </p>
+=======
+  <p class="mt-4 text-right text-xs text-slate-500">{{ shipments().length }} expédition(s)</p>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 </section>

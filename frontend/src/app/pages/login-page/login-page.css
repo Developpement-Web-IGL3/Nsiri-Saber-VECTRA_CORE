@@ -54,10 +54,21 @@
   padding: 26px clamp(28px, 5vw, 75px) 19px;
 }
 .login-brand {
+<<<<<<< HEAD
   animation: login-arrive 0.55s 0.08s ease-out both;
 }
 .login-brand .brand-artwork {
   width: 240px;
+=======
+  color: var(--ink);
+  animation: login-arrive 0.55s 0.08s ease-out both;
+}
+.login-brand .brand-mark {
+  color: white;
+}
+.login-brand small {
+  color: #8190a3;
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 }
 .login-content {
   width: min(380px, 100%);
@@ -844,6 +855,14 @@
   --ink: #172337;
   color: #172337;
 }
+<<<<<<< HEAD
+=======
+.login-brand .brand-mark {
+  border-color: #6a7caa;
+  color: #fff;
+  background: #344a78;
+}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 .login-page .login-submit {
   border-color: #344bc4;
   color: #fff;
@@ -952,6 +971,7 @@
     width: min(100%, calc(100vw - 44px));
   }
 }
+<<<<<<< HEAD
 .login-topline {
   display: flex;
   align-items: center;
@@ -979,3 +999,5 @@
   border-color: var(--indigo);
   background: var(--indigo-pale);
 }
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18

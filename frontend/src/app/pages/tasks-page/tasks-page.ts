@@ -21,6 +21,7 @@ import {
   taskStatuses,
 } from '../../core/tasks/task.models';
 import { TaskService } from '../../core/tasks/task.service';
+<<<<<<< HEAD
 import { LanguageService } from '../../core/i18n/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { EmptyState } from '../../shared/empty-state/empty-state';
@@ -28,6 +29,12 @@ import { EmptyState } from '../../shared/empty-state/empty-state';
 @Component({
   selector: 'app-tasks-page',
   imports: [DatePipe, ReactiveFormsModule, TranslatePipe, EmptyState],
+=======
+
+@Component({
+  selector: 'app-tasks-page',
+  imports: [DatePipe, ReactiveFormsModule],
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './tasks-page.html',
   styleUrl: './tasks-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,7 +44,10 @@ export class TasksPage implements OnInit {
   private readonly formBuilder = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly service = inject(TaskService);
+<<<<<<< HEAD
   readonly i18n = inject(LanguageService);
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 
   readonly taskStatuses = taskStatuses;
   readonly isTeamLead = computed(() => this.auth.user()?.role === 'CHEF_EQUIPE');
@@ -133,10 +143,14 @@ export class TasksPage implements OnInit {
             priority: 'NORMAL',
           });
           this.notice.set(
+<<<<<<< HEAD
             this.i18n.translate('La tâche « {title} » a été assignée à {name}.', {
               title: task.title,
               name: task.assignedTo.nomComplet,
             }),
+=======
+            `La tâche « ${task.title} » a été assignée à ${task.assignedTo.nomComplet}.`,
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           );
         },
         error: (error: Error) => this.error.set(error.message),
@@ -170,10 +184,14 @@ export class TasksPage implements OnInit {
             return remaining;
           });
           this.notice.set(
+<<<<<<< HEAD
             this.i18n.translate('L’état de « {title} » est maintenant « {status} ».', {
               title: updated.title,
               status: this.statusLabel(updated.status),
             }),
+=======
+            `L’état de « ${updated.title} » est maintenant « ${this.statusLabel(updated.status)} ».`,
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           );
         },
         error: (error: Error) => this.error.set(error.message),
@@ -181,6 +199,7 @@ export class TasksPage implements OnInit {
   }
 
   statusLabel(status: TaskStatus): string {
+<<<<<<< HEAD
     return this.i18n.translate(
       {
         TODO: 'À faire',
@@ -200,6 +219,23 @@ export class TasksPage implements OnInit {
         URGENT: 'Urgente',
       }[priority],
     );
+=======
+    return {
+      TODO: 'À faire',
+      IN_PROGRESS: 'En cours',
+      BLOCKED: 'Bloquée',
+      DONE: 'Terminée',
+    }[status];
+  }
+
+  priorityLabel(priority: TaskPriority): string {
+    return {
+      LOW: 'Priorité basse',
+      NORMAL: 'Priorité normale',
+      HIGH: 'Priorité haute',
+      URGENT: 'Urgente',
+    }[priority];
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   }
 
   isOverdue(task: Task): boolean {

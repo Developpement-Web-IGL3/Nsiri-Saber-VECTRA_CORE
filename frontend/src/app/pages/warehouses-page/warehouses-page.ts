@@ -8,20 +8,30 @@ import {
   inject,
   signal,
 } from '@angular/core';
+<<<<<<< HEAD
 import { DecimalPipe } from '@angular/common';
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize, forkJoin, of } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { CountryService } from '../../core/countries/country.service';
 import { Country } from '../../core/countries/country.models';
 import { WarehouseService } from '../../core/warehouses/warehouse.service';
+<<<<<<< HEAD
 import { LanguageService } from '../../core/i18n/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 import { Warehouse } from '../../core/warehouses/warehouse.models';
 
 @Component({
   selector: 'app-warehouses-page',
+<<<<<<< HEAD
   imports: [DecimalPipe, RouterLink, TranslatePipe],
+=======
+  imports: [RouterLink],
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './warehouses-page.html',
   styleUrl: './warehouses-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,7 +42,10 @@ export class WarehousesPage implements OnInit {
   private readonly countries = inject(CountryService);
   private readonly route = inject(ActivatedRoute);
   private readonly auth = inject(AuthService);
+<<<<<<< HEAD
   readonly i18n = inject(LanguageService);
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly countryId = signal<number | null>(null);
   readonly country = signal<Country | null>(null);
   readonly warehouses = signal<Warehouse[]>([]);
@@ -80,9 +93,13 @@ export class WarehousesPage implements OnInit {
   archive(warehouse: Warehouse): void {
     if (
       !window.confirm(
+<<<<<<< HEAD
         this.i18n.translate('Archiver « {name} » ? Le site sera masqué des listes actives.', {
           name: warehouse.nomEntrepot,
         }),
+=======
+        `Archiver « ${warehouse.nomEntrepot} » ? Le site sera masqué des listes actives.`,
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       )
     )
       return;

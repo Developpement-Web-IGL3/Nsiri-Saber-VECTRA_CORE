@@ -1,20 +1,32 @@
 <section class="page-wrap">
   <header class="page-heading">
     <div>
+<<<<<<< HEAD
       <p class="eyebrow">{{ 'RÉSEAU INTERNATIONAL' | t }}</p>
       <h1>{{ 'Marchés & pays' | t }}</h1>
       <p class="page-subtitle">
         {{ 'Pilotez l’empreinte logistique et les paramètres économiques de chaque zone.' | t }}
+=======
+      <p class="eyebrow">RÉSEAU INTERNATIONAL</p>
+      <h1>Marchés & pays</h1>
+      <p class="page-subtitle">
+        Pilotez l’empreinte logistique et les paramètres économiques de chaque zone.
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       </p>
     </div>
     @if (canManage()) {
       <a class="button button-primary" routerLink="/pays/nouveau"
+<<<<<<< HEAD
         ><span class="plus">+</span> {{ 'Ajouter un pays' | t }}</a
+=======
+        ><span class="plus">+</span> Ajouter un pays</a
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       >
     }
   </header>
   <div class="summary-strip">
     <div>
+<<<<<<< HEAD
       <strong>{{ countries().length }}</strong><span>{{ 'Marchés connectés' | t }}</span>
     </div>
     <div>
@@ -23,17 +35,32 @@
     <div>
       <strong>{{ averageDuty() | number: '1.1-1' : i18n.locale() }}%</strong
       ><span>{{ 'Taux douanier moyen' | t }}</span>
+=======
+      <strong>{{ countries().length }}</strong><span>Marchés connectés</span>
+    </div>
+    <div>
+      <strong>{{ warehousesCount() }}</strong><span>Entrepôts actifs</span>
+    </div>
+    <div>
+      <strong>{{ averageDuty() | number: '1.1-1' }}%</strong><span>Taux douanier moyen</span>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
     <div class="summary-note">
       <span class="summary-note-icon">◎</span
       ><span
+<<<<<<< HEAD
         ><strong>{{ 'Couverture multi-zone' | t }}</strong
         ><small>{{ 'Indicateurs calculés depuis les données de l’API' | t }}</small></span
+=======
+        ><strong>Couverture multi-zone</strong
+        ><small>Indicateurs calculés depuis les données de l’API</small></span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       >
     </div>
   </div>
   @if (error()) {
     <div class="callout callout-error" role="alert">
+<<<<<<< HEAD
       {{ error() | t }}
       <button class="button button-secondary" type="button" (click)="load()">
         {{ 'Réessayer' | t }}
@@ -42,6 +69,14 @@
   }
   @if (success()) {
     <div class="callout callout-success" role="status">{{ success() | t }}</div>
+=======
+      {{ error() }}
+      <button class="button button-secondary" type="button" (click)="load()">Réessayer</button>
+    </div>
+  }
+  @if (success()) {
+    <div class="callout callout-success" role="status">{{ success() }}</div>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   }
   <div class="filter-bar">
     <label class="search-field"
@@ -50,6 +85,7 @@
         type="search"
         [value]="query()"
         (input)="query.set($any($event.target).value)"
+<<<<<<< HEAD
         [placeholder]="'Nom, ISO ou responsable' | t"
         [attr.aria-label]="'Rechercher un pays' | t" /></label
     ><span class="record-count">{{ filteredCountries().length }} {{ 'marchés' | t }}</span>
@@ -58,6 +94,14 @@
     <div class="loading-panel">
       <span class="spinner"></span>{{ 'Chargement des marchés…' | t }}
     </div>
+=======
+        placeholder="Nom, ISO ou responsable"
+        aria-label="Rechercher un pays" /></label
+    ><span class="record-count">{{ filteredCountries().length }} marchés</span>
+  </div>
+  @if (loading()) {
+    <div class="loading-panel"><span class="spinner"></span>Chargement des marchés…</div>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   }
   <div class="country-grid">
     @for (country of filteredCountries(); track country.id) {
@@ -66,11 +110,16 @@
           <span class="country-monogram">{{ country.codeIso }}</span><a
             class="text-link"
             [routerLink]="['/pays', country.id, 'entrepots']"
+<<<<<<< HEAD
             >{{ 'Explorer' | t }} <span>→</span></a
+=======
+            >Explorer <span>→</span></a
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
         </header>
         <h2>{{ country.nomPays }}</h2>
         <p class="country-director">
+<<<<<<< HEAD
           {{ 'Zone dirigée par' | t }} <strong>{{ country.directeurZone }}</strong>
         </p>
         <div class="country-economy">
@@ -99,6 +148,28 @@
                 (click)="remove(country)"
               >
                 {{ 'Supprimer' | t }}
+=======
+          Zone dirigée par <strong>{{ country.directeurZone }}</strong>
+        </p>
+        <div class="country-economy">
+          <div>
+            <span>Budget infrastructure</span
+            ><strong>{{ country.budgetInfrastructure | number: '1.0-0' }}</strong>
+          </div>
+          <div>
+            <span>Taxe douanière</span
+            ><strong>{{ country.taxeDouanierePourcentage | number: '1.0-2' }}%</strong>
+          </div>
+        </div>
+        <footer class="country-card-foot">
+          <span>Marché actif</span
+          ><span class="country-actions"
+            ><a [routerLink]="['/pays', country.id, 'entrepots']">Entrepôts <span>↗</span></a>
+            @if (canManage()) {
+              <a class="table-action" [routerLink]="['/pays', country.id, 'modifier']">Modifier</a
+              ><button class="table-action danger-text" type="button" (click)="remove(country)">
+                Supprimer
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               </button>
             }
           </span>
@@ -108,6 +179,7 @@
       @if (!loading()) {
         <div class="empty-panel">
           <span class="empty-symbol">◎</span>
+<<<<<<< HEAD
           <h2>{{ (query() ? 'Aucun résultat' : 'Aucun marché enregistré') | t }}</h2>
           <p>
             {{
@@ -121,12 +193,28 @@
             <a class="button button-primary" routerLink="/pays/nouveau">{{
               'Ajouter le premier pays' | t
             }}</a>
+=======
+          <h2>{{ query() ? 'Aucun résultat' : 'Aucun marché enregistré' }}</h2>
+          <p>
+            {{
+              query()
+                ? 'Essayez avec un autre nom, code ISO ou responsable.'
+                : 'Ajoutez un pays pour commencer à structurer votre réseau logistique.'
+            }}
+          </p>
+          @if (canManage() && !query()) {
+            <a class="button button-primary" routerLink="/pays/nouveau">Ajouter le premier pays</a>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           }
         </div>
       }
     }
   </div>
   <p class="page-subtitle">
+<<<<<<< HEAD
     {{ 'Les budgets sont affichés dans l’unité monétaire saisie par votre entreprise.' | t }}
+=======
+    Les budgets sont affichés dans l’unité monétaire saisie par votre entreprise.
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   </p>
 </section>

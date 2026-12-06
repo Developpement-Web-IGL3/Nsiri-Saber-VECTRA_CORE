@@ -1,6 +1,7 @@
 <section class="page-wrap tasks-page">
   <header class="page-heading">
     <div>
+<<<<<<< HEAD
       <h1>{{ (isTeamLead() ? 'Tâches de l’équipe' : 'Mes tâches') | t }}</h1>
       <p class="page-subtitle">
         {{
@@ -8,6 +9,14 @@
             ? 'Assignez le travail et suivez son avancement et ses échéances.'
             : 'Consultez vos tâches, leurs priorités et leurs échéances, puis mettez à jour leur état.'
           ) | t
+=======
+      <h1>{{ isTeamLead() ? 'Tâches de l’équipe' : 'Mes tâches' }}</h1>
+      <p class="page-subtitle">
+        {{
+          isTeamLead()
+            ? 'Assignez le travail et suivez son avancement et ses échéances.'
+            : 'Consultez vos tâches, leurs priorités et leurs échéances, puis mettez à jour leur état.'
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         }}
       </p>
     </div>
@@ -15,32 +24,53 @@
       <svg aria-hidden="true" viewBox="0 0 24 24">
         <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" />
       </svg>
+<<<<<<< HEAD
       {{ loading() ? ('Actualisation…' | t) : ('Actualiser' | t) }}
+=======
+      {{ loading() ? 'Actualisation…' : 'Actualiser' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </button>
   </header>
 
   @if (error()) {
+<<<<<<< HEAD
     <p class="callout callout-error task-feedback" role="alert">{{ error() | t }}</p>
   }
   @if (notice()) {
     <p class="callout callout-success task-feedback" role="status">{{ notice() | t }}</p>
+=======
+    <p class="callout callout-error task-feedback" role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="callout callout-success task-feedback" role="status">{{ notice() }}</p>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   }
 
   @if (isTeamLead()) {
     <section class="panel task-panel" aria-labelledby="create-task-heading">
       <header class="panel-heading task-panel-heading">
         <div>
+<<<<<<< HEAD
           <h2 id="create-task-heading">{{ 'Assigner une tâche' | t }}</h2>
           <p>{{ 'Définissez la personne, le travail attendu et son échéance.' | t }}</p>
+=======
+          <h2 id="create-task-heading">Assigner une tâche</h2>
+          <p>Définissez la personne, le travail attendu et son échéance.</p>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </div>
       </header>
       @if (!assigneesLoading() && !assignees().length) {
         <p class="callout task-availability-note" role="status">
+<<<<<<< HEAD
           {{ 'Aucun employé actif n’est disponible dans votre entreprise.' | t }}
+=======
+          Aucun employé actif n’est disponible dans votre entreprise.
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </p>
       }
       <form class="task-form" [formGroup]="form" (ngSubmit)="create()" novalidate>
         <label class="task-field">
+<<<<<<< HEAD
           <span>{{ 'Employé' | t }}<span class="task-required" aria-hidden="true"> *</span></span>
           <select formControlName="assignedToId" class="form-control" required>
             <option [ngValue]="0" disabled>
@@ -49,6 +79,12 @@
                   ? ('Chargement des employés…' | t)
                   : ('Choisir un employé actif' | t)
               }}
+=======
+          <span>Employé<span class="task-required" aria-hidden="true"> *</span></span>
+          <select formControlName="assignedToId" class="form-control" required>
+            <option [ngValue]="0" disabled>
+              {{ assigneesLoading() ? 'Chargement des employés…' : 'Choisir un employé actif' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             </option>
             @for (assignee of assignees(); track assignee.id) {
               <option [ngValue]="assignee.id">
@@ -58,26 +94,42 @@
           </select>
         </label>
         <label class="task-field">
+<<<<<<< HEAD
           <span
             >{{ 'Titre de la tâche' | t
             }}<span class="task-required" aria-hidden="true"> *</span></span
           >
+=======
+          <span>Titre de la tâche<span class="task-required" aria-hidden="true"> *</span></span>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <input
             formControlName="title"
             class="form-control"
             maxlength="160"
             autocomplete="off"
+<<<<<<< HEAD
             [placeholder]="'Ex. Préparer la commande client' | t"
+=======
+            placeholder="Ex. Préparer la commande client"
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             required
           />
           @if (form.controls.title.touched && form.controls.title.invalid) {
             <span class="task-field-error">
+<<<<<<< HEAD
               {{ 'Le titre est requis et doit contenir 2 à 160 caractères.' | t }}
+=======
+              Le titre est requis et doit contenir 2 à 160 caractères.
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             </span>
           }
         </label>
         <label class="task-field">
+<<<<<<< HEAD
           <span>{{ 'Échéance' | t }}<span class="task-required" aria-hidden="true"> *</span></span>
+=======
+          <span>Échéance<span class="task-required" aria-hidden="true"> *</span></span>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <input
             id="task-due-at"
             formControlName="dueAt"
@@ -87,6 +139,7 @@
             aria-describedby="task-due-hint"
           />
           <span id="task-due-hint" class="task-field-hint">
+<<<<<<< HEAD
             {{ 'Choisissez le jour et l’heure attendus.' | t }}
           </span>
           @if (form.controls.dueAt.touched && form.controls.dueAt.invalid) {
@@ -104,26 +157,61 @@
         </label>
         <label class="task-field task-field-wide">
           <span>{{ 'Consignes et détails' | t }}</span>
+=======
+            Choisissez le jour et l’heure attendus.
+          </span>
+          @if (form.controls.dueAt.touched && form.controls.dueAt.invalid) {
+            <span class="task-field-error">Choisissez une échéance valide.</span>
+          }
+        </label>
+        <label class="task-field">
+          <span>Priorité</span>
+          <select formControlName="priority" class="form-control">
+            <option value="LOW">Basse</option>
+            <option value="NORMAL">Normale</option>
+            <option value="HIGH">Haute</option>
+            <option value="URGENT">Urgente</option>
+          </select>
+        </label>
+        <label class="task-field task-field-wide">
+          <span>Consignes et détails</span>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <textarea
             formControlName="description"
             class="form-control task-description"
             maxlength="2000"
+<<<<<<< HEAD
             [placeholder]="'Précisez le résultat attendu ou les informations utiles.' | t"
           ></textarea>
           @if (form.controls.description.touched && form.controls.description.invalid) {
             <span class="task-field-error">
               {{ 'Les consignes ne peuvent pas dépasser 2 000 caractères.' | t }}
+=======
+            placeholder="Précisez le résultat attendu ou les informations utiles."
+          ></textarea>
+          @if (form.controls.description.touched && form.controls.description.invalid) {
+            <span class="task-field-error">
+              Les consignes ne peuvent pas dépasser 2 000 caractères.
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             </span>
           }
         </label>
         <footer class="task-form-actions">
+<<<<<<< HEAD
           <span>{{ 'Les champs marqués d’un astérisque sont obligatoires.' | t }}</span>
+=======
+          <span>Les champs marqués d’un astérisque sont obligatoires.</span>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <button
             type="submit"
             class="button button-primary"
             [disabled]="saving() || assigneesLoading() || !assignees().length"
           >
+<<<<<<< HEAD
             {{ saving() ? ('Affectation…' | t) : ('Assigner la tâche' | t) }}
+=======
+            {{ saving() ? 'Affectation…' : 'Assigner la tâche' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </button>
         </footer>
       </form>
@@ -134,6 +222,7 @@
     <header class="panel-heading task-list-heading">
       <div>
         <h2 id="task-list-heading">
+<<<<<<< HEAD
           {{ (isTeamLead() ? 'Tâches assignées' : 'Tâches qui me sont assignées') | t }}
         </h2>
         <p>
@@ -146,11 +235,25 @@
         </p>
       </div>
       <span class="task-count" [attr.aria-label]="tasks().length + ' ' + ('tâche(s)' | t)">
+=======
+          {{ isTeamLead() ? 'Tâches assignées' : 'Tâches qui me sont assignées' }}
+        </h2>
+        <p>
+          {{
+            isTeamLead()
+              ? 'Consultez les échéances et l’avancement communiqués par votre équipe.'
+              : 'Retrouvez ici les consignes, échéances et états de votre travail.'
+          }}
+        </p>
+      </div>
+      <span class="task-count" [attr.aria-label]="tasks().length + ' tâche(s)'">
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         {{ tasks().length }}
       </span>
     </header>
 
     @if (loading()) {
+<<<<<<< HEAD
       <p class="empty-state task-empty-state" role="status">{{ 'Chargement des tâches…' | t }}</p>
     } @else if (!tasks().length) {
       <app-empty-state
@@ -171,6 +274,26 @@
         [disabled]="loading()"
         (action)="load()"
       />
+=======
+      <p class="empty-state task-empty-state" role="status">Chargement des tâches…</p>
+    } @else if (!tasks().length) {
+      <div class="empty-state task-empty-state">
+        <strong>
+          {{
+            isTeamLead()
+              ? 'Aucune tâche assignée pour le moment'
+              : 'Vous n’avez pas encore de tâche'
+          }}
+        </strong>
+        <p>
+          {{
+            isTeamLead()
+              ? 'Les tâches créées apparaîtront ici avec l’état communiqué par chaque employé.'
+              : 'Les nouvelles affectations de votre chef d’équipe apparaîtront ici.'
+          }}
+        </p>
+      </div>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     } @else {
       <div class="task-list">
         @for (task of tasks(); track task.id) {
@@ -185,7 +308,11 @@
                   {{ statusLabel(task.status) }}
                 </span>
                 @if (isOverdue(task)) {
+<<<<<<< HEAD
                   <span class="task-badge task-overdue">{{ 'En retard' | t }}</span>
+=======
+                  <span class="task-badge task-overdue">En retard</span>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                 }
               </div>
             </header>
@@ -194,24 +321,42 @@
             }
             <div class="task-metadata">
               <div>
+<<<<<<< HEAD
                 <span>{{ (isTeamLead() ? 'Assignée à' : 'Assignée par') | t }}</span>
+=======
+                <span>{{ isTeamLead() ? 'Assignée à' : 'Assignée par' }}</span>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                 <strong>
                   {{ isTeamLead() ? task.assignedTo.nomComplet : task.createdBy.nomComplet }}
                 </strong>
               </div>
               <div>
+<<<<<<< HEAD
                 <span>{{ 'Échéance' | t }}</span>
                 <strong [class.task-date-overdue]="isOverdue(task)">
                   <time [attr.datetime]="task.dueAt">{{
                     task.dueAt | date: 'd MMM yyyy, HH:mm' : '' : i18n.locale()
+=======
+                <span>Échéance</span>
+                <strong [class.task-date-overdue]="isOverdue(task)">
+                  <time [attr.datetime]="task.dueAt">{{
+                    task.dueAt | date: 'd MMM yyyy, HH:mm'
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                   }}</time>
                 </strong>
               </div>
               <div>
+<<<<<<< HEAD
                 <span>{{ 'Créée le' | t }}</span>
                 <strong>
                   <time [attr.datetime]="task.createdAt">{{
                     task.createdAt | date: 'd MMM yyyy' : '' : i18n.locale()
+=======
+                <span>Créée le</span>
+                <strong>
+                  <time [attr.datetime]="task.createdAt">{{
+                    task.createdAt | date: 'd MMM yyyy'
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                   }}</time>
                 </strong>
               </div>
@@ -219,10 +364,17 @@
             @if (!isTeamLead()) {
               <div class="task-update">
                 <label class="task-field task-status-field">
+<<<<<<< HEAD
                   <span>{{ 'Mettre à jour l’état' | t }}</span>
                   <select
                     class="form-control"
                     [attr.aria-label]="'Nouvel état pour {title}' | t: { title: task.title }"
+=======
+                  <span>Mettre à jour l’état</span>
+                  <select
+                    class="form-control"
+                    [attr.aria-label]="'Nouvel état pour ' + task.title"
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                     (change)="setStatusDraft(task.id, $event)"
                   >
                     @for (status of taskStatuses; track status) {
@@ -244,9 +396,13 @@
                   "
                   (click)="updateStatus(task)"
                 >
+<<<<<<< HEAD
                   {{
                     statusSavingId() === task.id ? ('Mise à jour…' | t) : ('Enregistrer l’état' | t)
                   }}
+=======
+                  {{ statusSavingId() === task.id ? 'Mise à jour…' : 'Enregistrer l’état' }}
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                 </button>
               </div>
             }

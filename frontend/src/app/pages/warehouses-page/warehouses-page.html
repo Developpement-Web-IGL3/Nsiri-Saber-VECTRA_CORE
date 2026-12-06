@@ -1,4 +1,5 @@
 <section class="page-wrap">
+<<<<<<< HEAD
   <a routerLink="/pays" class="text-xs font-medium text-slate-500 hover:text-cyan-200"
     >← {{ 'Pays' | t }}</a
   >
@@ -14,6 +15,20 @@
             ? 'Entrepôts rattachés à ce territoire.'
             : 'Vue d’ensemble des sites logistiques de votre entreprise.'
           ) | t
+=======
+  <a routerLink="/pays" class="text-xs font-medium text-slate-500 hover:text-cyan-200">← Pays</a>
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">RÉSEAU · SITES LOGISTIQUES</p>
+      <h1>
+        {{ country()?.nomPays ?? 'Entrepôts' }}
+      </h1>
+      <p class="page-subtitle">
+        {{
+          country()
+            ? 'Entrepôts rattachés à ce territoire.'
+            : 'Vue d’ensemble des sites logistiques de votre entreprise.'
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         }}
       </p>
     </div>
@@ -22,10 +37,17 @@
         <a
           [routerLink]="['/pays', countryId(), 'entrepots', 'nouveau']"
           class="button button-primary"
+<<<<<<< HEAD
           >{{ 'Ajouter un entrepôt' | t }}</a
         >
       } @else {
         <a routerLink="/pays" class="button button-secondary">{{ 'Choisir un pays' | t }}</a>
+=======
+          >Ajouter un entrepôt</a
+        >
+      } @else {
+        <a routerLink="/pays" class="button button-secondary">Choisir un pays</a>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       }
     }
   </header>
@@ -35,6 +57,7 @@
       ><span aria-hidden="true">⌕</span
       ><input
         type="search"
+<<<<<<< HEAD
         [attr.aria-label]="'Rechercher un site' | t"
         [value]="query()"
         (input)="query.set($any($event.target).value)"
@@ -67,6 +90,36 @@
     <p class="empty-panel">
       {{ 'Aucun site ne correspond à « {query} ».' | t: { query: query() } }}
     </p>
+=======
+        aria-label="Rechercher un site"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+        placeholder="Nom, ville, pays ou responsable"
+    /></label>
+    <p class="record-count">{{ filteredWarehouses().length }} site(s) actif(s)</p>
+  </section>
+  @if (error()) {
+    <div class="callout callout-error" role="alert">
+      {{ error() }}
+    </div>
+  }
+  @if (loading()) {
+    <div class="loading-panel" role="status">Chargement des sites…</div>
+  } @else if (!warehouses().length) {
+    <section class="empty-panel">
+      <div class="empty-symbol">WH</div>
+      <h2>Aucun entrepôt actif</h2>
+      <p>
+        Les sites actifs de votre réseau apparaîtront ici. Sélectionnez un pays pour ajouter un
+        site.
+      </p>
+      @if (canManage()) {
+        <a routerLink="/pays" class="button button-secondary">Parcourir les pays</a>
+      }
+    </section>
+  } @else if (!filteredWarehouses().length) {
+    <p class="empty-panel">Aucun site ne correspond à « {{ query() }} ».</p>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   } @else {
     <section class="warehouse-grid">
       @for (warehouse of filteredWarehouses(); track warehouse.id) {
@@ -84,16 +137,26 @@
             <a
               [routerLink]="['/entrepots', warehouse.id]"
               class="shrink-0 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-cyan-700 hover:text-cyan-200"
+<<<<<<< HEAD
               >{{ 'Détails' | t }}</a
+=======
+              >Détails</a
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             >
           </div>
           <div class="warehouse-capacity">
             <div class="mb-2 flex justify-between text-xs">
+<<<<<<< HEAD
               <span class="text-slate-500">{{ 'Capacité occupée' | t }}</span><span
                 class="tabular-nums text-slate-300"
                 >{{ warehouse.capaciteActuelle | number: '1.0-0' : i18n.locale() }} /
                 {{ warehouse.capaciteTotale | number: '1.0-0' : i18n.locale() }}
                 {{ 'unités' | t }}</span
+=======
+              <span class="text-slate-500">Capacité occupée</span
+              ><span class="tabular-nums text-slate-300"
+                >{{ warehouse.capaciteActuelle }} / {{ warehouse.capaciteTotale }} unités</span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               >
             </div>
             <div class="h-1.5 overflow-hidden rounded-full bg-slate-800">
@@ -106,7 +169,11 @@
               class="mt-4 flex items-center justify-between gap-3 border-t border-slate-800 pt-3"
             >
               <p class="truncate text-xs text-slate-500">
+<<<<<<< HEAD
                 {{ 'Responsable ·' | t }}
+=======
+                Responsable ·
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                 <span class="text-slate-300">{{ warehouse.responsableSite }}</span>
               </p>
               @if (canManage()) {
@@ -120,12 +187,21 @@
                       'modifier',
                     ]"
                     class="text-xs font-medium text-cyan-300 hover:text-cyan-200"
+<<<<<<< HEAD
                     >{{ 'Modifier' | t }}</a><button
+=======
+                    >Modifier</a
+                  ><button
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                     type="button"
                     class="text-xs text-slate-500 hover:text-rose-300"
                     (click)="archive(warehouse)"
                   >
+<<<<<<< HEAD
                     {{ 'Archiver' | t }}
+=======
+                    Archiver
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                   </button>
                 </div>
               }

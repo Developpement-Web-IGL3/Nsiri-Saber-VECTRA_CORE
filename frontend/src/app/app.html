@@ -1,6 +1,7 @@
 @if (auth.user(); as user) {
   @if (user.companyId !== null) {
     <div class="app-shell" [class.nav-open]="menuOpen()">
+<<<<<<< HEAD
       <a class="skip-link" href="#main-content">{{ 'Aller au contenu principal' | t }}</a>
       <aside
         #sidebar
@@ -19,6 +20,12 @@
               alt="Vectra Core - Global Supply Intelligence"
             />
           </picture>
+=======
+      <aside #sidebar id="primary-navigation" class="sidebar" aria-label="Navigation principale" [attr.inert]="drawerIsInert() ? '' : null" [attr.aria-hidden]="drawerIsInert() ? 'true' : null">
+        <a class="brand" routerLink="/overview" (click)="menuOpen.set(false)">
+          <span class="brand-mark">V</span>
+          <span><strong>VECTRA</strong><small>CORE · GESTION LOGISTIQUE</small></span>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </a>
         <div class="workspace-label">{{ 'ESPACE ENTREPRISE' | t }}</div>
         <div
@@ -28,11 +35,19 @@
           <span class="company-avatar">{{ companyInitial() }}</span>
           <span
             ><strong>{{ companyLabel() }}</strong
+<<<<<<< HEAD
             ><small>{{ roleLabel() | t }}</small></span
           >
           <span class="status-dot"></span>
         </div>
         <nav class="main-nav" [attr.aria-label]="'Navigation de l’espace' | t">
+=======
+            ><small>{{ roleLabel() }}</small></span
+          >
+          <span class="status-dot"></span>
+        </div>
+        <nav class="main-nav" aria-label="Navigation de l’espace">
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <a
             routerLink="/overview"
             routerLinkActive="active"
@@ -43,7 +58,11 @@
                 <path
                   d="M3 13h8V3H3v10Zm10 8h8V11h-8v10ZM3 21h8v-6H3v6Zm10-12h8V3h-8v6Z"
                 /></svg></span
+<<<<<<< HEAD
             >{{ 'Vue d’ensemble' | t }}</a
+=======
+            >Vue d’ensemble</a
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
           <a
             routerLink="/pays"
@@ -54,7 +73,11 @@
               ><svg viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span
+<<<<<<< HEAD
             >{{ 'Marchés' | t }}</a
+=======
+            >Marchés</a
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
           <a
             routerLink="/entrepots"
@@ -65,7 +88,11 @@
               ><svg viewBox="0 0 24 24">
                 <path d="m3 9 9-6 9 6v12H3V9Z" />
                 <path d="M9 21v-8h6v8M3 9h18" /></svg></span
+<<<<<<< HEAD
             >{{ 'Entrepôts' | t }}</a
+=======
+            >Entrepôts</a
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
           <a
             routerLink="/expeditions"
@@ -77,9 +104,15 @@
                 <path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z" />
                 <circle cx="7.5" cy="20" r="1.5" />
                 <circle cx="18" cy="20" r="1.5" /></svg></span
+<<<<<<< HEAD
             >{{ 'Expéditions' | t }}</a
           >
           <div class="nav-section-label">{{ 'COLLABORATION' | t }}</div>
+=======
+            >Expéditions</a
+          >
+          <div class="nav-section-label">COLLABORATION</div>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <a
             routerLink="/ressources"
             routerLinkActive="active"
@@ -89,7 +122,11 @@
               ><svg viewBox="0 0 24 24">
                 <path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z" />
                 <path d="m3 8 9 5 9-5M12 13v8" /></svg></span
+<<<<<<< HEAD
             >{{ 'Ressources' | t }}</a
+=======
+            >Ressources</a
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
           <a
             routerLink="/messagerie"
@@ -100,7 +137,11 @@
               ><svg viewBox="0 0 24 24">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m4 7 8 6 8-6" /></svg></span
+<<<<<<< HEAD
             >{{ 'Messagerie' | t }}</a
+=======
+            >Messagerie</a
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
           @if (user.role === 'CHEF_EQUIPE' || user.role === 'EMPLOYE') {
             <a
@@ -110,27 +151,46 @@
               (click)="closeMenuToMain()"
               ><span class="nav-glyph" aria-hidden="true"
                 ><svg viewBox="0 0 24 24">
+<<<<<<< HEAD
                   <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg></span
               >{{ (user.role === 'CHEF_EQUIPE' ? 'Tâches équipe' : 'Mes tâches') | t }}</a
             >
           }
           @if (user.role === 'PDG') {
             <div class="nav-section-label">{{ 'GOUVERNANCE' | t }}</div>
+=======
+                  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                </svg></span
+              >{{ user.role === 'CHEF_EQUIPE' ? 'Tâches équipe' : 'Mes tâches' }}</a
+            >
+          }
+          @if (user.role === 'PDG') {
+            <div class="nav-section-label">GOUVERNANCE</div>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             <a
               routerLink="/equipe/acces"
               routerLinkActive="active"
               ariaCurrentWhenActive="page"
+<<<<<<< HEAD
               (click)="closeMenuToMain()"
+=======
+            (click)="closeMenuToMain()"
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               ><span class="nav-glyph" aria-hidden="true"
                 ><svg viewBox="0 0 24 24">
                   <path
                     d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16 11l2 2 4-4"
                   /></svg></span
+<<<<<<< HEAD
               >{{ 'Accès équipe' | t }}</a
+=======
+              >Accès équipe</a
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             >
           }
         </nav>
         <div class="sidebar-spacer"></div>
+<<<<<<< HEAD
         <div class="sidebar-footer">
           <div class="network-status">
             <span class="status-dot"></span>
@@ -152,11 +212,32 @@
             (click)="logout()"
             [attr.aria-label]="'Déconnexion' | t"
             [attr.title]="'Déconnexion' | t"
+=======
+        <div class="network-status">
+          <span class="status-dot"></span>
+          <span><strong>Espace isolé</strong><small>Données privées à l’entreprise</small></span>
+        </div>
+        <div class="profile-card">
+          <span class="avatar">{{ initials() }}</span>
+          <span class="profile-copy"
+            ><strong>{{ user.nomComplet }}</strong
+            ><small>{{ user.username }}</small></span
+          >
+          <button
+            class="icon-button logout-button"
+            type="button"
+            (click)="logout()"
+            aria-label="Se déconnecter"
+            title="Se déconnecter"
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
             </svg>
+<<<<<<< HEAD
             <span>{{ 'Déconnexion' | t }}</span>
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </button>
         </div>
       </aside>
@@ -164,7 +245,11 @@
         <button
           class="mobile-scrim"
           type="button"
+<<<<<<< HEAD
           [attr.aria-label]="'Fermer le menu' | t"
+=======
+          aria-label="Fermer le menu"
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           (click)="closeMenu(true)"
         ></button>
       }
@@ -177,6 +262,7 @@
             (click)="toggleMenu()"
             [attr.aria-expanded]="menuOpen()"
             aria-controls="primary-navigation"
+<<<<<<< HEAD
             [attr.aria-label]="i18n.translate(menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu')"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -207,10 +293,40 @@
               >
               <p class="help-note">
                 {{ 'Les droits de douane affichés sont des estimations indicatives.' | t }}
+=======
+            [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <div class="breadcrumb">
+            <span>{{ companyLabel() }}</span
+            ><b aria-hidden="true">/</b><strong>{{ currentPage() }}</strong>
+          </div>
+          <details class="help-menu">
+            <summary><span aria-hidden="true">?</span>Aide</summary>
+            <div class="help-popover">
+              <strong>Repères de l’espace</strong>
+              <p>Retrouvez les opérations courantes par domaine.</p>
+              <a routerLink="/expeditions" (click)="closeMenuToMain()"
+                >Expéditions <small>Suivre les flux et leurs statuts</small></a
+              >
+              <a routerLink="/entrepots" (click)="closeMenuToMain()"
+                >Entrepôts <small>Consulter les sites et leur capacité</small></a
+              >
+              <a routerLink="/ressources" (click)="closeMenuToMain()"
+                >Ressources <small>Voir les moyens partagés</small></a
+              >
+              <a routerLink="/messagerie" (click)="closeMenuToMain()"
+                >Messagerie <small>Échanger avec les membres actifs</small></a
+              >
+              <p class="help-note">
+                Les droits de douane affichés sont des estimations indicatives.
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               </p>
             </div>
           </details>
           <div class="topbar-right">
+<<<<<<< HEAD
             <button
               class="language-toggle"
               type="button"
@@ -230,6 +346,10 @@
             </button>
             <span class="live-badge"><span></span>{{ 'EN DIRECT' | t }}</span
             ><span class="top-date">{{ today() }}</span
+=======
+            <span class="live-badge"><span></span>EN DIRECT</span
+            ><span class="top-date">{{ today }}</span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             ><span class="avatar avatar-small">{{ initials() }}</span>
           </div>
         </header>

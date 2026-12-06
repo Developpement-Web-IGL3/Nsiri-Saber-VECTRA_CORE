@@ -13,12 +13,19 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { Resource, ResourceInput, ResourceStatus } from '../../core/resources/resource.models';
 import { ResourceService } from '../../core/resources/resource.service';
+<<<<<<< HEAD
 import { LanguageService } from '../../core/i18n/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-resources-page',
   imports: [DecimalPipe, ReactiveFormsModule, TranslatePipe],
+=======
+
+@Component({
+  selector: 'app-resources-page',
+  imports: [DecimalPipe, ReactiveFormsModule],
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './resources-page.html',
   styleUrl: './resources-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,7 +34,10 @@ export class ResourcesPage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly service = inject(ResourceService);
+<<<<<<< HEAD
   readonly i18n = inject(LanguageService);
+=======
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly resources = signal<Resource[]>([]);
   readonly query = signal('');
   readonly loading = signal(true);
@@ -161,8 +171,13 @@ export class ResourcesPage implements OnInit {
           this.cancelEdit();
           this.notice.set(
             resourceId === null
+<<<<<<< HEAD
               ? this.i18n.translate('{name} a été ajouté à l’inventaire.', { name: resource.nom })
               : this.i18n.translate('{name} a été mis à jour.', { name: resource.nom }),
+=======
+              ? `${resource.nom} a été ajouté à l’inventaire.`
+              : `${resource.nom} a été mis à jour.`,
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           );
           this.load();
         },
@@ -171,12 +186,16 @@ export class ResourcesPage implements OnInit {
   }
 
   remove(resource: Resource): void {
+<<<<<<< HEAD
     if (
       !window.confirm(
         this.i18n.translate('Retirer « {name} » de l’inventaire ?', { name: resource.nom }),
       )
     )
       return;
+=======
+    if (!window.confirm(`Retirer « ${resource.nom} » de l’inventaire ?`)) return;
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     this.error.set('');
     this.notice.set('');
     this.deletingId.set(resource.id);
@@ -186,9 +205,13 @@ export class ResourcesPage implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
+<<<<<<< HEAD
           this.notice.set(
             this.i18n.translate('{name} a été retiré de l’inventaire.', { name: resource.nom }),
           );
+=======
+          this.notice.set(`${resource.nom} a été retiré de l’inventaire.`);
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           this.load();
         },
         error: (error: Error) => this.error.set(error.message),
@@ -196,9 +219,13 @@ export class ResourcesPage implements OnInit {
   }
 
   statusLabel(status: ResourceStatus): string {
+<<<<<<< HEAD
     return this.i18n.translate(
       { DISPONIBLE: 'Disponible', UTILISEE: 'Utilisée', MAINTENANCE: 'Maintenance' }[status],
     );
+=======
+    return { DISPONIBLE: 'Disponible', UTILISEE: 'Utilisée', MAINTENANCE: 'Maintenance' }[status];
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   }
   statusClass(status: ResourceStatus): string {
     return {

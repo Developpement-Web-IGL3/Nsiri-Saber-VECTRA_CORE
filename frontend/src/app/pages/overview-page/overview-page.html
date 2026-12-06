@@ -1,9 +1,15 @@
 <section class="page-wrap">
   <header class="page-heading">
     <div>
+<<<<<<< HEAD
       <p class="eyebrow">{{ 'RÉSEAU INTERNATIONAL' | t }}</p>
       <h1>{{ 'Vue exécutive' | t }}</h1>
       <p class="page-subtitle">{{ 'La performance opérationnelle, réunie en un regard.' | t }}</p>
+=======
+      <p class="eyebrow">RÉSEAU INTERNATIONAL</p>
+      <h1>Vue exécutive</h1>
+      <p class="page-subtitle">La performance opérationnelle, réunie en un regard.</p>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
     <div class="heading-actions">
       <span class="sync-label" [class.sync-stale]="!!error()" role="status" aria-live="polite"
@@ -14,21 +20,34 @@
         (click)="load()"
         [disabled]="loading()"
       >
+<<<<<<< HEAD
         <span class="refresh-icon" aria-hidden="true">↻</span>{{ 'Actualiser' | t }}
+=======
+        <span class="refresh-icon" aria-hidden="true">↻</span>Actualiser
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       </button>
     </div>
   </header>
   @if (error()) {
     <div class="callout callout-error" role="alert">
+<<<<<<< HEAD
       <strong>{{ 'Connexion interrompue' | t }}</strong><span>{{ error() | t }}</span
       ><button class="button button-secondary" type="button" (click)="load()">
         {{ 'Réessayer' | t }}
       </button>
+=======
+      <strong>Connexion interrompue</strong><span>{{ error() }}</span
+      ><button class="button button-secondary" type="button" (click)="load()">Réessayer</button>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
   }
   @if (loading() && !overview()) {
     <div class="loading-panel" role="status">
+<<<<<<< HEAD
       <span class="spinner"></span>{{ 'Chargement des données du réseau…' | t }}
+=======
+      <span class="spinner"></span>Chargement des données du réseau…
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
   }
   @if (overview(); as data) {
@@ -36,35 +55,55 @@
       <a class="kpi-card" routerLink="/expeditions"
         ><span class="kpi-icon indigo">↗</span
         ><span class="kpi-copy"
+<<<<<<< HEAD
           ><span class="kpi-title">{{ 'Expéditions actives' | t }}</span
           ><strong>{{ data.expeditions.nombreActif | number: '1.0-0' : i18n.locale() }}</strong
           ><span class="kpi-trend">{{ 'Flux en préparation, transit et douane' | t }}</span></span
+=======
+          ><span class="kpi-title">Expéditions actives</span
+          ><strong>{{ data.expeditions.nombreActif | number }}</strong
+          ><span class="kpi-trend">Flux en préparation, transit et douane</span></span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         ></a
       >
       <a class="kpi-card" routerLink="/expeditions"
         ><span class="kpi-icon emerald">€</span
         ><span class="kpi-copy"
+<<<<<<< HEAD
           ><span class="kpi-title">{{ 'Valeur déclarée active' | t }}</span
           ><strong>{{
             data.expeditions.valeurDeclareeActive | number: '1.0-2' : i18n.locale()
           }}</strong
           ><span class="kpi-trend">{{ 'Montants saisis · devise non normalisée' | t }}</span></span
+=======
+          ><span class="kpi-title">Valeur déclarée active</span
+          ><strong>{{ data.expeditions.valeurDeclareeActive | number: '1.0-2' }}</strong
+          ><span class="kpi-trend">Montants saisis · devise non normalisée</span></span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         ></a
       >
       <a class="kpi-card" routerLink="/entrepots"
         ><span class="kpi-icon amber">⌂</span
         ><span class="kpi-copy"
+<<<<<<< HEAD
           ><span class="kpi-title">{{ 'Entrepôts actifs' | t }}</span
           ><strong>{{ data.sites.nombreActif | number: '1.0-0' : i18n.locale() }}</strong
           ><span class="kpi-trend"
             >{{ data.sites.tauxOccupationPourcentage | number: '1.0-1' : i18n.locale() }}%
             {{ 'de capacité occupée' | t }}</span
+=======
+          ><span class="kpi-title">Entrepôts actifs</span
+          ><strong>{{ data.sites.nombreActif | number }}</strong
+          ><span class="kpi-trend"
+            >{{ data.sites.tauxOccupationPourcentage | number: '1.0-1' }}% de capacité occupée</span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           ></span
         ></a
       >
       <a class="kpi-card" routerLink="/expeditions"
         ><span class="kpi-icon slate">⌘</span
         ><span class="kpi-copy"
+<<<<<<< HEAD
           ><span class="kpi-title">{{ 'Droits de douane estimés' | t }}</span
           ><strong>{{
             data.expeditions.droitsDouaniersEstimes | number: '1.0-2' : i18n.locale()
@@ -72,6 +111,11 @@
           ><span class="kpi-trend">{{
             'Estimation selon le taux du pays d’arrivée' | t
           }}</span></span
+=======
+          ><span class="kpi-title">Droits de douane estimés</span
+          ><strong>{{ data.expeditions.droitsDouaniersEstimes | number: '1.0-2' }}</strong
+          ><span class="kpi-trend">Estimation selon le taux du pays d’arrivée</span></span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         ></a
       >
     </div>
@@ -79,10 +123,17 @@
       <section class="panel network-panel">
         <header class="panel-heading">
           <div>
+<<<<<<< HEAD
             <p class="eyebrow">{{ 'COUVERTURE RÉGIONALE' | t }}</p>
             <h2>{{ 'Marchés logistiques' | t }}</h2>
           </div>
           <a routerLink="/pays" class="text-link">{{ 'Tous les marchés' | t }} <span>→</span></a>
+=======
+            <p class="eyebrow">COUVERTURE RÉGIONALE</p>
+            <h2>Marchés logistiques</h2>
+          </div>
+          <a routerLink="/pays" class="text-link">Tous les marchés <span>→</span></a>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </header>
         <div class="market-list">
           @for (country of data.expeditions.repartitionPaysArrivee; track country.id) {
@@ -91,6 +142,7 @@
               ><span class="market-row-main"
                 ><strong>{{ country.nomPays }}</strong
                 ><small
+<<<<<<< HEAD
                   >{{ country.nombreExpeditions }} {{ 'expédition(s)' | t }} ·
                   {{ 'droits estimés' | t }}
                   {{ country.droitsEstimes | number: '1.0-0' : i18n.locale() }}</small
@@ -110,17 +162,44 @@
           <span class="dot dot-indigo"></span>{{ data.expeditions.repartitionPaysArrivee.length }}
           {{ 'marchés connectés' | t }}<span class="foot-separator">·</span
           >{{ data.sites.nombreActif }} {{ 'sites actifs' | t }}
+=======
+                  >{{ country.nombreExpeditions }} expédition(s) · droits estimés
+                  {{ country.droitsEstimes | number: '1.0-0' }}</small
+                ></span
+              ><span class="market-row-meter"
+                ><span><i [style.width.%]="marketPercent(country.valeurDeclaree)"></i></span
+                ><strong>{{ country.valeurDeclaree | number: '1.0-0' }}</strong></span
+              ></a
+            >
+          } @empty {
+            <div class="empty-state">Aucun marché actif pour votre périmètre.</div>
+          }
+        </div>
+        <footer class="panel-foot">
+          <span class="dot dot-indigo"></span
+          >{{ data.expeditions.repartitionPaysArrivee.length }} marchés connectés<span
+            class="foot-separator"
+            >·</span
+          >{{ data.sites.nombreActif }} sites actifs
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </footer>
       </section>
       <section class="panel shipment-panel">
         <header class="panel-heading">
           <div>
+<<<<<<< HEAD
             <p class="eyebrow">{{ 'FLUX EN COURS' | t }}</p>
             <h2>{{ 'Activité récente' | t }}</h2>
           </div>
           <a routerLink="/expeditions" class="text-link"
             >{{ 'Voir le registre' | t }} <span>→</span></a
           >
+=======
+            <p class="eyebrow">FLUX EN COURS</p>
+            <h2>Activité récente</h2>
+          </div>
+          <a routerLink="/expeditions" class="text-link">Voir le registre <span>→</span></a>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </header>
         <div class="activity-list">
           @for (shipment of data.expeditions.recentes; track shipment.id) {
@@ -131,26 +210,45 @@
                 ><small
                   >{{ shipment.entrepotDepart.nomEntrepot }} →
                   {{ shipment.entrepotArrivee.nomEntrepot }} ·
+<<<<<<< HEAD
                   {{ shipment.updatedAt | date: 'd MMM, HH:mm' : '' : i18n.locale() }}</small
                 ></span
               ><span class="activity-value"
                 >{{ shipment.valeurMarchandise | number: '1.0-2' : i18n.locale()
+=======
+                  {{ shipment.updatedAt | date: 'd MMM, HH:mm' }}</small
+                ></span
+              ><span class="activity-value"
+                >{{ shipment.valeurMarchandise | number: '1.0-2'
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                 }}<small>{{ label(shipment.statut) }}</small></span
               ></a
             >
           } @empty {
+<<<<<<< HEAD
             <div class="empty-state">{{ 'Aucun mouvement récent.' | t }}</div>
+=======
+            <div class="empty-state">Aucun mouvement récent.</div>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           }
         </div>
       </section>
       <section class="panel alerts-panel">
         <header class="panel-heading">
           <div>
+<<<<<<< HEAD
             <p class="eyebrow">{{ 'VIGILANCE CAPACITÉ' | t }}</p>
             <h2>{{ 'Sites sous tension' | t }}</h2>
           </div>
           <span class="alert-count" [class.alert-count-hot]="data.sites.alertes.length"
             >{{ data.sites.alertes.length }} {{ 'alertes' | t }}</span
+=======
+            <p class="eyebrow">VIGILANCE CAPACITÉ</p>
+            <h2>Sites sous tension</h2>
+          </div>
+          <span class="alert-count" [class.alert-count-hot]="data.sites.alertes.length"
+            >{{ data.sites.alertes.length }} alertes</span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
         </header>
         @if (data.sites.alertes.length) {
@@ -162,20 +260,30 @@
                   ><strong>{{ site.nomEntrepot }}</strong
                   ><small>{{ site.ville }}, {{ site.pays.nomPays }}</small></span
                 ><span class="alert-percent"
+<<<<<<< HEAD
                   >{{ site.tauxOccupationPourcentage | number: '1.0-0' : i18n.locale() }}%</span
+=======
+                  >{{ site.tauxOccupationPourcentage | number: '1.0-0' }}%</span
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
                 ></a
               >
             }
           </div>
         } @else {
           <div class="calm-state">
+<<<<<<< HEAD
             <span>✓</span><strong>{{ 'Capacité sous contrôle' | t }}</strong
             ><small>{{ 'Aucun site au-dessus du seuil de saturation.' | t }}</small>
+=======
+            <span>✓</span><strong>Capacité sous contrôle</strong
+            ><small>Aucun site au-dessus du seuil de saturation.</small>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </div>
         }
       </section>
       <section class="panel customs-panel">
         <div class="customs-top">
+<<<<<<< HEAD
           <span class="customs-symbol">⌘</span
           ><span class="eyebrow">{{ 'EXPOSITION DOUANIÈRE' | t }}</span>
         </div>
@@ -189,14 +297,31 @@
         <a routerLink="/expeditions" class="text-link"
           >{{ 'Détail des flux' | t }} <span>→</span></a
         >
+=======
+          <span class="customs-symbol">⌘</span><span class="eyebrow">EXPOSITION DOUANIÈRE</span>
+        </div>
+        <h2>{{ data.expeditions.droitsDouaniersEstimes | number: '1.0-2' }}</h2>
+        <p>
+          Droits estimés sur les marchandises en transit actif, selon le taux de chaque pays de
+          destination.
+        </p>
+        <a routerLink="/expeditions" class="text-link">Détail des flux <span>→</span></a>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       </section>
       <section class="panel status-panel">
         <header class="panel-heading">
           <div>
+<<<<<<< HEAD
             <p class="eyebrow">{{ 'SUIVI DES EXPÉDITIONS' | t }}</p>
             <h2>{{ 'Répartition des flux' | t }}</h2>
           </div>
           <span class="status-total">{{ data.expeditions.nombreActif }} {{ 'au total' | t }}</span>
+=======
+            <p class="eyebrow">SUIVI DES EXPÉDITIONS</p>
+            <h2>Répartition des flux</h2>
+          </div>
+          <span class="status-total">{{ data.expeditions.nombreActif }} au total</span>
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </header>
         <div class="status-bars">
           @for (row of data.expeditions.repartitionStatuts; track row.statut) {
@@ -213,9 +338,14 @@
       </section>
     </div>
     <p class="panel-foot">
+<<<<<<< HEAD
       {{ 'Données actualisées le' | t }}
       {{ data.generatedAt | date: 'medium' : '' : i18n.locale() }} ·
       {{ 'Les droits de douane affichés sont des estimations indicatives.' | t }}
+=======
+      Données actualisées le {{ data.generatedAt | date: 'medium' }} · Les droits affichés sont
+      indicatifs.
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </p>
   }
 </section>

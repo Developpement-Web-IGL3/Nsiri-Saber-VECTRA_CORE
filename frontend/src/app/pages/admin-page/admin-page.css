@@ -55,8 +55,13 @@
   min-height: 74px;
   border-bottom: 1px solid #e2e6ec;
 }
+<<<<<<< HEAD
 .admin-top .brand-artwork {
   width: 240px;
+=======
+.admin-top .brand-mark {
+  color: white;
+>>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 }
 .admin-top-right {
   display: flex;
