@@ -1,0 +1,118 @@
+<section class="page-wrap">
+  @if (warehouseId()) {
+    <a
+      [routerLink]="['/entrepots', warehouseId()]"
+      class="text-sm text-slate-400 hover:text-cyan-200"
+      >← {{ 'Retour au site' | t }}</a
+    >
+  }
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">{{ 'OPÉRATIONS · TRANSPORT' | t }}</p>
+      <h1>
+        {{ warehouseId() ? ('Mouvements du site' | t) : ('Expéditions' | t) }}
+      </h1>
+      <p class="page-subtitle">
+        {{ 'Suivez les cargaisons et les réservations de capacité à destination.' | t }}
+      </p>
+    </div>
+    <a routerLink="/expeditions/nouveau" class="button button-primary">{{
+      'Nouvelle expédition' | t
+    }}</a>
+  </header>
+  <section class="filter-bar shipment-filters">
+    <label class="text-sm font-medium text-slate-300"
+      >{{ 'Rechercher' | t
+      }}<input
+        class="field"
+        type="search"
+        [value]="search()"
+        (input)="search.set($any($event.target).value); load()"
+        [placeholder]="'Référence, site ou ville' | t"
+    /></label>
+    <label class="text-sm font-medium text-slate-300"
+      >{{ 'Statut' | t
+      }}<select
+        class="field"
+        [value]="status()"
+        (change)="status.set($any($event.target).value); load()"
+      >
+        <option value="">{{ 'Tous les statuts' | t }}</option>
+        @for (item of statuses; track item) {
+          <option [value]="item">{{ label(item) }}</option>
+        }
+      </select></label
+    >
+    @if (warehouseId()) {
+      <label class="text-sm font-medium text-slate-300"
+        >{{ 'Mouvement' | t
+        }}<select
+          class="field"
+          [value]="direction()"
+          (change)="direction.set($any($event.target).value); load()"
+        >
+          <option value="all">{{ 'Tous' | t }}</option>
+          <option value="incoming">{{ 'Entrants' | t }}</option>
+          <option value="outgoing">{{ 'Sortants' | t }}</option>
+        </select></label
+      >
+    }
+  </section>
+  @if (error()) {
+    <p
+      class="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
+      role="alert"
+    >
+      {{ error() | t }}
+    </p>
+  }
+  @if (loading()) {
+    <p class="loading-panel" role="status">{{ 'Chargement des expéditions…' | t }}</p>
+  } @else if (!shipments().length) {
+    <app-empty-state
+      class="empty-panel"
+      [eyebrow]="'AUCUN RÉSULTAT' | t"
+      [title]="'Aucune expédition à afficher' | t"
+      [description]="'Essayez une autre recherche ou créez une expédition.' | t"
+      [actionLabel]="'Réessayer' | t"
+      [disabled]="loading()"
+      (action)="load()"
+    />
+  } @else {
+    <section class="panel shipment-list">
+      <div class="divide-y divide-slate-800">
+        @for (item of shipments(); track item.id) {
+          <a [routerLink]="['/expeditions', item.id]" class="shipment-row">
+            <div class="min-w-0">
+              <p class="truncate font-mono text-sm font-semibold text-cyan-200">
+                {{ item.referenceCargaison }}
+              </p>
+              <p class="mt-1 text-xs text-slate-500">
+                {{
+                  item.dateExpedition
+                    ? (item.dateExpedition | date: 'mediumDate' : '' : i18n.locale())
+                    : ('Date non définie' | t)
+                }}
+              </p>
+            </div>
+            <p class="text-sm text-slate-300">
+              {{ item.entrepotDepart.nomEntrepot }} <span class="text-slate-600">→</span>
+              {{ item.entrepotArrivee.nomEntrepot
+              }}<span class="block text-xs text-slate-500"
+                >{{ item.entrepotDepart.ville }} → {{ item.entrepotArrivee.ville }}</span
+              >
+            </p>
+            <span
+              class="w-fit rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300"
+              >{{ label(item.statut) }}</span><span class="text-sm tabular-nums text-slate-400"
+              >{{ item.volumeUnites }} {{ 'unités' | t }}</span
+            >
+          </a>
+        }
+      </div>
+    </section>
+  }
+  <p class="mt-4 text-right text-xs text-slate-500">
+    {{ shipments().length }} {{ 'expédition(s)' | t }}
+  </p>
+</section>

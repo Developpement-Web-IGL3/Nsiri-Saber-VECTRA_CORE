@@ -184,18 +184,32 @@ export function analyzeAngularSources(sourceFiles, packageJson) {
 
 export function analyzeBackendArchitecture(graph, sourceFiles) {
   const violations = [];
+  const modulesRoot = path.join(root, 'backend', 'src', 'modules');
   for (const file of sourceFiles) {
-    const relative = path.relative(path.join(root, 'backend', 'src'), file).split(path.sep);
-    if (relative[0] !== 'modules' || relative.length < 3) continue;
-    if (relative.at(-1)?.endsWith('.test.ts')) continue;
-    const layer = relative[2];
-    if (layer !== 'domain') continue;
+    const relative = path.relative(modulesRoot, file).split(path.sep);
+    if (relative.length < 2) continue;
+    const sourceModule = relative[0];
+    const sourceLayer = relative[1];
     const dependencies = graph.get(file) ?? [];
     for (const dependency of dependencies) {
-      const target = path.relative(path.join(root, 'backend', 'src'), dependency).split(path.sep);
-      if (target[0] !== 'modules' || target[1] !== relative[1] || target[2] !== 'domain') {
+      const target = path.relative(modulesRoot, dependency).split(path.sep);
+      if (target.length < 2 || target[0] === '..') continue;
+
+      if (target[0] !== sourceModule && !(target.length === 2 && target[1] === 'index.ts')) {
         violations.push(
-          `${path.relative(root, file)} imports outside its domain: ${path.relative(root, dependency)}`,
+          `${path.relative(root, file)} imports another module's internals: ${path.relative(root, dependency)}; use its index.ts public API`,
+        );
+      }
+
+      if (sourceModule === target[0] && sourceLayer === 'application' && target[1] === 'http') {
+        violations.push(
+          `${path.relative(root, file)} application layer imports HTTP: ${path.relative(root, dependency)}`,
+        );
+      }
+
+      if (sourceLayer === 'domain' && (target[0] !== sourceModule || target[1] !== 'domain')) {
+        violations.push(
+          `${path.relative(root, file)} domain imports outside its module domain: ${path.relative(root, dependency)}`,
         );
       }
     }

@@ -16,7 +16,7 @@
     "format:check": "prettier --check \"src/**/*.ts\" \"scripts/**/*.mjs\" \"*.{js,json}\"",
     "architecture:check": "node scripts/quality-gates.mjs",
     "architecture:test": "node --test scripts/quality-gates.test.mjs",
-    "test": "node --import tsx --test src/modules/identity/application/auth-crypto.test.ts src/modules/identity/http/auth.middleware.test.ts src/modules/team/domain/team.schemas.test.ts src/modules/resources/domain/resource.schemas.test.ts src/modules/messages/domain/message.schemas.test.ts src/infrastructure/logging/security-audit.test.ts src/modules/platform/http/health.routes.test.ts src/modules/platform/http/api-error-handler.test.ts src/modules/platform/http/openapi.contract.test.ts",
+    "test": "node --import tsx --test src/modules/identity/application/auth-crypto.test.ts src/modules/identity/http/auth.middleware.test.ts src/modules/team/domain/team.schemas.test.ts src/modules/resources/domain/resource.schemas.test.ts src/modules/messages/domain/message.schemas.test.ts src/modules/tasks/domain/task.schemas.test.ts src/infrastructure/logging/security-audit.test.ts src/modules/platform/http/health.routes.test.ts src/modules/platform/http/api-error-handler.test.ts src/modules/platform/http/openapi.contract.test.ts",
     "test:postgres": "node --import tsx --test src/modules/platform/http/tenant-isolation.integration.test.ts",
     "prisma:generate": "prisma generate",
     "prisma:migrate:dev": "prisma migrate dev",

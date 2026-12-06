@@ -9,7 +9,7 @@ import {
   updateResourceSchema,
 } from './resource.schemas.js';
 const { resourceTenantWhere, resourceIdWhere } = await import('../application/resource.service.js');
-const { requireRoles } = await import('../../identity/http/auth.middleware.js');
+const { requireRoles } = await import('../../identity/index.js');
 
 describe('resource request schemas and tenant access', () => {
   it('applies resource defaults and accepts optional descriptive fields', () => {

@@ -33,6 +33,20 @@ enum ResourceStatus {
   MAINTENANCE
 }
 
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  BLOCKED
+  DONE
+}
+
+enum TaskPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
 model Company {
   id         Int         @id @default(autoincrement())
   nom        String      @db.VarChar(120)
@@ -46,6 +60,7 @@ model Company {
   shipments  Shipment[]
   resources  Resource[]
   messages   Message[]
+  tasks      Task[]
 }
 
 model Country {
@@ -148,6 +163,27 @@ model Message {
   @@index([companyId, senderId, createdAt])
 }
 
+model Task {
+  id           Int          @id @default(autoincrement())
+  companyId    Int
+  title        String       @db.VarChar(160)
+  description  String?      @db.VarChar(2000)
+  status       TaskStatus   @default(TODO)
+  priority     TaskPriority @default(NORMAL)
+  dueAt        DateTime
+  assignedToId Int
+  createdById  Int
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  company      Company      @relation(fields: [companyId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  assignedTo   User         @relation("TaskAssignee", fields: [assignedToId, companyId], references: [id, companyId], onDelete: Cascade, onUpdate: Cascade)
+  createdBy    User         @relation("TaskCreator", fields: [createdById, companyId], references: [id, companyId], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([companyId, createdById, status])
+  @@index([companyId, assignedToId, status])
+  @@index([companyId, dueAt])
+}
+
 model UserWarehouse {
   userId      Int
   warehouseId Int
@@ -173,6 +209,8 @@ model User {
   createdResources     Resource[]      @relation("ResourceCreator")
   sentMessages         Message[]       @relation("MessageSender")
   receivedMessages     Message[]       @relation("MessageRecipient")
+  createdTasks         Task[]          @relation("TaskCreator")
+  assignedTasks        Task[]          @relation("TaskAssignee")
 
   @@unique([id, companyId])
   @@index([companyId, status])

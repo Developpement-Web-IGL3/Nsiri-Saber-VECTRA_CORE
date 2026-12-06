@@ -1,0 +1,138 @@
+<section class="page-wrap">
+  <a routerLink="/pays" class="text-xs font-medium text-slate-500 hover:text-cyan-200"
+    >← {{ 'Pays' | t }}</a
+  >
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">{{ 'RÉSEAU · SITES LOGISTIQUES' | t }}</p>
+      <h1>
+        {{ country()?.nomPays ?? ('Entrepôts' | t) }}
+      </h1>
+      <p class="page-subtitle">
+        {{
+          (country()
+            ? 'Entrepôts rattachés à ce territoire.'
+            : 'Vue d’ensemble des sites logistiques de votre entreprise.'
+          ) | t
+        }}
+      </p>
+    </div>
+    @if (canManage()) {
+      @if (countryId()) {
+        <a
+          [routerLink]="['/pays', countryId(), 'entrepots', 'nouveau']"
+          class="button button-primary"
+          >{{ 'Ajouter un entrepôt' | t }}</a
+        >
+      } @else {
+        <a routerLink="/pays" class="button button-secondary">{{ 'Choisir un pays' | t }}</a>
+      }
+    }
+  </header>
+
+  <section class="filter-bar warehouse-filters">
+    <label class="search-field"
+      ><span aria-hidden="true">⌕</span
+      ><input
+        type="search"
+        [attr.aria-label]="'Rechercher un site' | t"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+        [placeholder]="'Nom, ville, pays ou responsable' | t"
+    /></label>
+    <p class="record-count">{{ filteredWarehouses().length }} {{ 'site(s) actif(s)' | t }}</p>
+  </section>
+  @if (error()) {
+    <div class="callout callout-error" role="alert">
+      {{ error() | t }}
+    </div>
+  }
+  @if (loading()) {
+    <div class="loading-panel" role="status">{{ 'Chargement des sites…' | t }}</div>
+  } @else if (!warehouses().length) {
+    <section class="empty-panel">
+      <div class="empty-symbol">WH</div>
+      <h2>{{ 'Aucun entrepôt actif' | t }}</h2>
+      <p>
+        {{
+          'Les sites actifs de votre réseau apparaîtront ici. Sélectionnez un pays pour ajouter un site.'
+            | t
+        }}
+      </p>
+      @if (canManage()) {
+        <a routerLink="/pays" class="button button-secondary">{{ 'Parcourir les pays' | t }}</a>
+      }
+    </section>
+  } @else if (!filteredWarehouses().length) {
+    <p class="empty-panel">
+      {{ 'Aucun site ne correspond à « {query} ».' | t: { query: query() } }}
+    </p>
+  } @else {
+    <section class="warehouse-grid">
+      @for (warehouse of filteredWarehouses(); track warehouse.id) {
+        <article class="warehouse-card">
+          <div class="warehouse-card-head">
+            <div class="flex min-w-0 items-start gap-3">
+              <span class="warehouse-symbol">{{ warehouse.pays.codeIso }}</span>
+              <div class="min-w-0">
+                <h2>{{ warehouse.nomEntrepot }}</h2>
+                <p class="warehouse-location">
+                  {{ warehouse.ville }} · {{ warehouse.pays.nomPays }}
+                </p>
+              </div>
+            </div>
+            <a
+              [routerLink]="['/entrepots', warehouse.id]"
+              class="shrink-0 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-cyan-700 hover:text-cyan-200"
+              >{{ 'Détails' | t }}</a
+            >
+          </div>
+          <div class="warehouse-capacity">
+            <div class="mb-2 flex justify-between text-xs">
+              <span class="text-slate-500">{{ 'Capacité occupée' | t }}</span><span
+                class="tabular-nums text-slate-300"
+                >{{ warehouse.capaciteActuelle | number: '1.0-0' : i18n.locale() }} /
+                {{ warehouse.capaciteTotale | number: '1.0-0' : i18n.locale() }}
+                {{ 'unités' | t }}</span
+              >
+            </div>
+            <div class="h-1.5 overflow-hidden rounded-full bg-slate-800">
+              <div
+                class="h-full rounded-full bg-cyan-500 transition-[width]"
+                [style.width.%]="capacityPercent(warehouse)"
+              ></div>
+            </div>
+            <div
+              class="mt-4 flex items-center justify-between gap-3 border-t border-slate-800 pt-3"
+            >
+              <p class="truncate text-xs text-slate-500">
+                {{ 'Responsable ·' | t }}
+                <span class="text-slate-300">{{ warehouse.responsableSite }}</span>
+              </p>
+              @if (canManage()) {
+                <div class="flex shrink-0 gap-3">
+                  <a
+                    [routerLink]="[
+                      '/pays',
+                      warehouse.paysId,
+                      'entrepots',
+                      warehouse.id,
+                      'modifier',
+                    ]"
+                    class="text-xs font-medium text-cyan-300 hover:text-cyan-200"
+                    >{{ 'Modifier' | t }}</a><button
+                    type="button"
+                    class="text-xs text-slate-500 hover:text-rose-300"
+                    (click)="archive(warehouse)"
+                  >
+                    {{ 'Archiver' | t }}
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </section>
+  }
+</section>

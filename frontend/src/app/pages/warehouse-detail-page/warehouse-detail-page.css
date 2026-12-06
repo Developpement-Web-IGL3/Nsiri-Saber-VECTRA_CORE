@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+.panel {
+  border: 1px solid #e0e4f0;
+  border-radius: 1rem;
+  background: #ffffff;
+  padding: 1.25rem;
+}
+
+.warehouse-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 17px 0 13px;
+  padding: 11px 12px;
+  border-radius: 7px;
+  background: #f7f8fa;
+}
+.warehouse-detail > span {
+  display: grid;
+  gap: 4px;
+}
+.warehouse-detail small {
+  color: #8591a2;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.warehouse-detail strong {
+  font-size: 10px;
+  font-weight: 600;
+}
+.warehouse-occupancy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 4px 4px 12px;
+}
+.warehouse-occupancy > span:not(.market-row-meter) {
+  display: grid;
+  gap: 4px;
+}
+.warehouse-occupancy > span > strong {
+  color: var(--ink);
+  font: 650 18px var(--font-display);
+  letter-spacing: -0.03em;
+}
+.warehouse-occupancy small {
+  color: var(--muted);
+  font-size: 9px;
+}
+.warehouse-occupancy .market-row-meter {
+  width: 100%;
+  grid-column: 1 / -1;
+}

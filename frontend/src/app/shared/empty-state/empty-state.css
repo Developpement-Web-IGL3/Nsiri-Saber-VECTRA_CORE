@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 650 18px var(--font-display);
+}
+
+.empty-state p {
+  max-width: 54ch;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.empty-state .eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+}

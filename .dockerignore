@@ -1,0 +1,13 @@
+.git
+.gitignore
+.github
+.vscode
+.agents
+.env
+.env.*
+!.env.example
+**/node_modules
+**/dist
+**/coverage
+**/.angular
+graphify-out

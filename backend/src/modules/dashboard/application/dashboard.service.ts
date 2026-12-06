@@ -1,5 +1,5 @@
 import { prisma } from '../../../infrastructure/database/prisma-client.js';
-import type { AuthenticatedUser } from '../../identity/http/auth.middleware.js';
+import type { AuthenticatedUser } from '../../../shared/authenticated-user.js';
 
 const statuses = ['EN_PREPARATION', 'EN_TRANSIT', 'DEDOUANEMENT', 'LIVRE'] as const;
 

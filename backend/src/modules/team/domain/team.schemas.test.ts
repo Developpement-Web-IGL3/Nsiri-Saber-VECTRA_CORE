@@ -6,7 +6,7 @@ process.env['FRONTEND_ORIGIN'] ??= 'http://localhost:4200';
 import { teamMemberParamsSchema, updateTeamMemberSchema } from './team.schemas.js';
 const { teamMemberListWhere, teamMemberUpdateWhere } =
   await import('../application/team.service.js');
-const { requireRoles } = await import('../../identity/http/auth.middleware.js');
+const { requireRoles } = await import('../../identity/index.js');
 
 describe('team approval request schemas', () => {
   it('accepts positive member identifiers', () => {

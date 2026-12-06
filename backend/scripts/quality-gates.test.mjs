@@ -3,7 +3,12 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { analyzeAngularSources, findCycles, findSqliteViolations } from './quality-gates.mjs';
+import {
+  analyzeAngularSources,
+  analyzeBackendArchitecture,
+  findCycles,
+  findSqliteViolations,
+} from './quality-gates.mjs';
 
 test('dependency graph check accepts acyclic modules', () => {
   const graph = new Map([
@@ -20,6 +25,31 @@ test('dependency graph check reports a module cycle', () => {
     ['identity', new Set(['team'])],
   ]);
   assert.deepEqual(findCycles(graph), [['team', 'identity', 'team']]);
+});
+
+test('module boundary gate requires public APIs for cross-module dependencies', () => {
+  const source = path.resolve('src/modules/countries/http/country.routes.ts');
+  const internal = path.resolve('src/modules/warehouses/application/warehouse.service.ts');
+  const publicApi = path.resolve('src/modules/warehouses/index.ts');
+  const sourceFiles = [source];
+
+  assert.match(
+    analyzeBackendArchitecture(new Map([[source, new Set([internal])]]), sourceFiles)[0] ?? '',
+    /use its index\.ts public API/,
+  );
+  assert.deepEqual(
+    analyzeBackendArchitecture(new Map([[source, new Set([publicApi])]]), sourceFiles),
+    [],
+  );
+});
+
+test('module boundary gate rejects application dependencies on HTTP', () => {
+  const application = path.resolve('src/modules/identity/application/identity.service.ts');
+  const http = path.resolve('src/modules/identity/http/auth.middleware.ts');
+  const violations = analyzeBackendArchitecture(new Map([[application, new Set([http])]]), [
+    application,
+  ]);
+  assert.match(violations[0] ?? '', /application layer imports HTTP/);
 });
 
 test('database gate rejects SQLite packages and datasource configuration', () => {

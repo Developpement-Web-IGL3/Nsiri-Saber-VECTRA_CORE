@@ -6,7 +6,7 @@ import {
   updateUser,
 } from '../application/admin.service.js';
 import { createCompanySchema, idParamsSchema, updateUserSchema } from '../domain/admin.schemas.js';
-import { requireAuth, requireRoles } from '../../identity/http/auth.middleware.js';
+import { requireAuth, requireRoles } from '../../identity/index.js';
 
 export const adminRouter = Router();
 adminRouter.use(requireAuth, requireRoles('ADMIN'));

@@ -1,0 +1,105 @@
+<main class="mx-auto max-w-3xl text-slate-100">
+  <a routerLink="/expeditions" class="text-sm text-slate-400 hover:text-cyan-200"
+    >← {{ 'Expéditions' | t }}</a
+  >
+  <header class="mt-5 border-b border-slate-800 pb-6">
+    <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">
+      {{ 'OPÉRATIONS · CARGAISON' | t }}
+    </p>
+    <h1 class="mt-2 text-3xl font-semibold">
+      {{ editing() ? ('Modifier l’expédition' | t) : ('Nouvelle expédition' | t) }}
+    </h1>
+    <p class="mt-2 text-sm text-slate-400">
+      {{ 'La capacité du site d’arrivée est réservée à l’enregistrement.' | t }}
+    </p>
+  </header>
+  @if (loading()) {
+    <p class="py-12 text-center text-sm text-slate-400">{{ 'Chargement…' | t }}</p>
+  } @else {
+    @if (error()) {
+      <p
+        class="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
+        role="alert"
+      >
+        {{ error() | t }}
+      </p>
+    }
+    <form
+      class="mt-6 grid gap-5 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 sm:grid-cols-2"
+      [formGroup]="form"
+      (ngSubmit)="save()"
+    >
+      <label class="field-label sm:col-span-2"
+        >{{ 'Référence' | t
+        }}<input
+          class="field"
+          formControlName="referenceCargaison"
+          maxlength="80"
+          autocomplete="off"
+        /><small>{{ '3 à 80 caractères, unique dans l’entreprise.' | t }}</small></label
+      >
+      <label class="field-label"
+        >{{ 'Site de départ' | t
+        }}<select class="field" formControlName="entrepotDepartId">
+          <option [ngValue]="0">{{ 'Choisir un site' | t }}</option>
+          @for (site of warehouses(); track site.id) {
+            <option [ngValue]="site.id">{{ site.nomEntrepot }} · {{ site.ville }}</option>
+          }
+        </select></label
+      >
+      <label class="field-label"
+        >{{ 'Site d’arrivée' | t
+        }}<select class="field" formControlName="entrepotArriveeId">
+          <option [ngValue]="0">{{ 'Choisir un site' | t }}</option>
+          @for (site of warehouses(); track site.id) {
+            <option [ngValue]="site.id">{{ site.nomEntrepot }} · {{ site.ville }}</option>
+          }
+        </select></label
+      >
+      <label class="field-label"
+        >{{ 'Valeur de la marchandise' | t
+        }}<input
+          class="field"
+          type="number"
+          min="0.01"
+          step="0.01"
+          formControlName="valeurMarchandise"
+      /></label>
+      <label class="field-label"
+        >{{ 'Volume (unités)' | t
+        }}<input class="field" type="number" min="1" step="1" formControlName="volumeUnites"
+      /></label>
+      <label class="field-label"
+        >{{ 'Statut' | t
+        }}<select class="field" formControlName="statut">
+          <option value="EN_PREPARATION">{{ 'En préparation' | t }}</option>
+          <option value="EN_TRANSIT">{{ 'En transit' | t }}</option>
+          <option value="DEDOUANEMENT">{{ 'Dédouanement' | t }}</option>
+          <option value="LIVRE">{{ 'Livré' | t }}</option>
+        </select></label
+      >
+      <label class="field-label"
+        >{{ 'Date d’expédition' | t
+        }}<input class="field" type="datetime-local" formControlName="dateExpedition" /><small>{{
+          'Facultatif.' | t
+        }}</small></label
+      >
+      @if (routeInvalid()) {
+        <p class="text-sm text-rose-300 sm:col-span-2" role="alert">
+          {{ 'Les sites de départ et d’arrivée doivent être différents.' | t }}
+        </p>
+      }
+      <div class="flex justify-end gap-3 border-t border-slate-800 pt-5 sm:col-span-2">
+        <a
+          routerLink="/expeditions"
+          class="rounded-xl border border-slate-700 px-4 py-2.5 text-sm text-slate-300 hover:border-slate-500"
+          >{{ 'Annuler' | t }}</a><button
+          class="rounded-xl bg-cyan-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600 disabled:opacity-50"
+          [disabled]="saving()"
+        >
+          {{ saving() ? ('Enregistrement…' | t) : ('Enregistrer' | t) }}
+        </button>
+      </div>
+    </form>
+  }
+</main>

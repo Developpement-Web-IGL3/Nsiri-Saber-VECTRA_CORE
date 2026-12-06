@@ -79,3 +79,50 @@ test('health response contract lists both availability outcomes', () => {
   assert.ok(health.get.responses['200']?.content);
   assert.ok(health.get.responses['503']?.content);
 });
+
+test('OpenAPI describes operations, parameters, request schemas, and responses', () => {
+  type Parameter = { name: string; description?: string };
+  type Response = { description?: string };
+  type Operation = {
+    summary?: string;
+    description?: string;
+    parameters?: Parameter[];
+    requestBody?: { content?: Record<string, { schema?: unknown }> };
+    responses?: Record<string, Response>;
+  };
+  type PathItem = Operation & { parameters?: Parameter[] };
+  const methods = new Set(['get', 'post', 'put', 'patch', 'delete']);
+
+  for (const [path, pathItem] of Object.entries(openApiDocument.paths) as [string, PathItem][]) {
+    for (const [method, operation] of Object.entries(pathItem) as [string, Operation][]) {
+      if (!methods.has(method)) continue;
+      const operationName = `${method.toUpperCase()} ${path}`;
+      const parameters = [...(pathItem.parameters ?? []), ...(operation.parameters ?? [])];
+
+      assert.ok(operation.summary || operation.description, `${operationName} needs a description`);
+      for (const parameter of parameters) {
+        assert.ok(
+          parameter.description,
+          `${operationName} parameter ${parameter.name} needs a description`,
+        );
+      }
+      const pathParameters =
+        path.match(/\{[^}]+\}/g)?.map((parameter) => parameter.slice(1, -1)) ?? [];
+      for (const name of pathParameters) {
+        assert.ok(
+          parameters.some((parameter) => parameter.name === name),
+          `${operationName} needs a documented path parameter ${name}`,
+        );
+      }
+      if (operation.requestBody) {
+        assert.ok(
+          Object.values(operation.requestBody.content ?? {}).some((mediaType) => mediaType.schema),
+          `${operationName} needs a documented request schema`,
+        );
+      }
+      for (const [status, response] of Object.entries(operation.responses ?? {})) {
+        assert.ok(response.description, `${operationName} response ${status} needs a description`);
+      }
+    }
+  }
+});

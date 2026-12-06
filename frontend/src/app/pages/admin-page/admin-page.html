@@ -1,0 +1,199 @@
+<main class="admin-page">
+  <header class="admin-top">
+    <a class="brand login-brand" href="/admin">
+      <picture class="brand-artwork">
+        <img
+          class="brand-logo"
+          src="/vectra-logo-light.svg"
+          alt="Vectra Core - Global Supply Intelligence"
+        />
+      </picture>
+    </a>
+    <div class="admin-top-right">
+      <span class="admin-signal"></span>{{ 'ADMINISTRATION SYSTÈME' | t
+      }}<span class="admin-user">{{ auth.user()?.username }}</span
+      ><button
+        class="language-toggle"
+        type="button"
+        (click)="i18n.toggleLanguage()"
+        [attr.aria-label]="
+          i18n.translate(i18n.language() === 'fr' ? 'Basculer en anglais' : 'Basculer en français')
+        "
+        [attr.title]="
+          i18n.translate(i18n.language() === 'fr' ? 'Basculer en anglais' : 'Basculer en français')
+        "
+      >
+        {{ i18n.language() === 'fr' ? 'EN' : 'FR' }}</button
+      ><button class="button button-quiet" type="button" (click)="logout()">
+        {{ 'Déconnexion' | t }}
+      </button>
+    </div>
+  </header>
+  @if (error()) {
+    <p class="auth-error" role="alert">{{ error() | t }}</p>
+  }
+  @if (success()) {
+    <p class="auth-success" role="status">{{ success() | t }}</p>
+  }
+  <section class="admin-heading">
+    <div>
+      <p class="eyebrow">{{ 'CONTRÔLE DE LA PLATEFORME' | t }}</p>
+      <h1>{{ 'Console d’administration' | t }}</h1>
+      <p>
+        {{
+          'Entreprises, demandes d’accès et rôles utilisateurs, réunis dans un seul tableau de bord.'
+            | t
+        }}
+      </p>
+    </div>
+    <div class="admin-stat">
+      <span>{{ 'ORGANISATIONS' | t }}</span><strong>{{
+        companies().length | number: '2.0' : i18n.locale()
+      }}</strong>
+    </div>
+    <div class="admin-stat">
+      <span>{{ 'COMPTES À VALIDER' | t }}</span><strong>{{
+        pendingCount() | number: '2.0' : i18n.locale()
+      }}</strong>
+    </div>
+  </section>
+  <div class="admin-grid">
+    <section class="panel admin-company-panel">
+      <header class="panel-heading">
+        <div>
+          <span class="eyebrow">{{ 'TENANTS' | t }}</span>
+          <h2>{{ 'Entreprises' | t }}</h2>
+        </div>
+        <span class="panel-count">{{ companies().length }}</span>
+      </header>
+      <form class="company-create" [formGroup]="companyForm" (ngSubmit)="submitCompany()">
+        <label for="company-name">{{ 'Ajouter une entreprise' | t }}</label>
+        <div>
+          <input
+            id="company-name"
+            formControlName="nom"
+            [placeholder]="'Nom de l’entreprise' | t"
+            required
+          /><button
+            class="button button-primary"
+            type="submit"
+            [disabled]="companyForm.invalid || savingCompany()"
+          >
+            {{ (savingCompany() ? '…' : 'Créer') | t }}
+          </button>
+        </div>
+      </form>
+      @if (loading()) {
+        <p class="empty-state">{{ 'Chargement des entreprises…' | t }}</p>
+      } @else {
+        <div class="company-list">
+          @for (company of companies(); track company.id) {
+            <article class="company-row">
+              <span class="company-avatar">{{ company.nom.slice(0, 1).toUpperCase() }}</span><span
+                class="company-row-main"
+                ><strong>{{ company.nom }}</strong
+                ><small>{{ company.slug }}</small></span
+              ><span class="company-metrics"
+                ><b>{{ company._count?.users ?? 0 }}</b
+                ><small>{{ 'comptes' | t }}</small></span
+              ><span class="company-active"
+                ><i></i>{{ (company.active ? 'Active' : 'Inactive') | t }}</span
+              >
+            </article>
+          } @empty {
+            <p class="empty-state">{{ 'Aucune entreprise créée.' | t }}</p>
+          }
+        </div>
+      }
+    </section>
+    <section class="panel admin-users-panel">
+      <header class="panel-heading">
+        <div>
+          <span class="eyebrow">{{ 'IDENTITÉS' | t }}</span>
+          <h2>{{ 'Comptes utilisateurs' | t }}</h2>
+        </div>
+        <span class="panel-count">{{ users().length }}</span><button
+          type="button"
+          class="text-link"
+          (click)="load()"
+        >
+          {{ 'Actualiser' | t }}
+        </button>
+      </header>
+      @if (loading()) {
+        <p class="empty-state">{{ 'Chargement des comptes…' | t }}</p>
+      } @else {
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>{{ 'Collaborateur' | t }}</th>
+                <th>{{ 'Entreprise' | t }}</th>
+                <th>{{ 'Fonction' | t }}</th>
+                <th>{{ 'Accès' | t }}</th>
+                <th>{{ 'Action' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of users(); track user.id) {
+                <tr>
+                  <td>
+                    <strong>{{ user.nomComplet }}</strong><small
+                      >{{ user.username }} · {{ user.email }}</small
+                    >
+                  </td>
+                  <td>{{ user.company?.nom ?? ('Administration système' | t) }}</td>
+                  <td>
+                    @if (user.role === 'ADMIN') {
+                      <span class="account-status">{{ 'Administrateur' | t }}</span>
+                    } @else {
+                      <select
+                        [attr.aria-label]="'Rôle du compte' | t"
+                        [value]="draftFor(user).role"
+                        (change)="setRole(user.id, $any($event.target).value)"
+                      >
+                        <option value="EMPLOYE">{{ 'Employé' | t }}</option>
+                        <option value="CHEF_EQUIPE">{{ 'Chef d’équipe' | t }}</option>
+                        <option value="PDG">{{ 'PDG' | t }}</option>
+                      </select>
+                    }
+                  </td>
+                  <td>
+                    <select
+                      [attr.aria-label]="'Statut du compte' | t"
+                      [value]="draftFor(user).status"
+                      (change)="setStatus(user.id, $any($event.target).value)"
+                    >
+                      <option value="EN_ATTENTE">{{ 'En attente' | t }}</option>
+                      <option value="ACTIF">{{ 'Actif' | t }}</option>
+                      <option value="SUSPENDU">{{ 'Suspendu' | t }}</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button
+                      class="table-action"
+                      type="button"
+                      [disabled]="savingUserId() === user.id || !hasChanges(user)"
+                      (click)="saveUser(user)"
+                    >
+                      {{ (savingUserId() === user.id ? '…' : 'Enregistrer') | t }}
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="empty-state">{{ 'Aucun compte utilisateur.' | t }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </div>
+  <footer class="admin-footer">
+    <span>{{ 'VECTRA CORE / SYSTEM CONTROL' | t }}</span><span>{{
+      'Les PDG gèrent les accès de leur entreprise.' | t
+    }}</span>
+  </footer>
+</main>

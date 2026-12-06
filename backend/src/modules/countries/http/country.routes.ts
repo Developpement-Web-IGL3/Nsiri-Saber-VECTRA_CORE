@@ -1,10 +1,7 @@
 import { Router, type Response } from 'express';
-import { IdentityError } from '../../identity/application/identity.service.js';
-import {
-  requireAuth,
-  requireRoles,
-  type AuthenticatedUser,
-} from '../../identity/http/auth.middleware.js';
+import { ApplicationError } from '../../../shared/application-error.js';
+import { requireAuth, requireRoles } from '../../identity/index.js';
+import type { AuthenticatedUser } from '../../../shared/authenticated-user.js';
 import {
   countryIdParamsSchema,
   countryWarehousesParamsSchema,
@@ -18,7 +15,7 @@ import {
   listCountries,
   updateCountry,
 } from '../application/country.service.js';
-import { listWarehousesByCountry } from '../../warehouses/application/warehouse.service.js';
+import { listWarehousesByCountry } from '../../warehouses/index.js';
 
 export const countryRouter = Router();
 countryRouter.use(requireAuth);
@@ -26,14 +23,14 @@ countryRouter.use(requireAuth);
 function companyIdFor(response: Response): number {
   const user = response.locals.authUser as AuthenticatedUser | undefined;
   if (!user?.companyId)
-    throw new IdentityError(403, 'COMPANY_REQUIRED', 'Un compte d’entreprise est requis.');
+    throw new ApplicationError(403, 'COMPANY_REQUIRED', 'Un compte d’entreprise est requis.');
   return user.companyId;
 }
 
 function authenticatedUserFor(response: Response): AuthenticatedUser {
   const user = response.locals.authUser as AuthenticatedUser | undefined;
   if (!user?.companyId)
-    throw new IdentityError(403, 'COMPANY_REQUIRED', 'Un compte d’entreprise est requis.');
+    throw new ApplicationError(403, 'COMPANY_REQUIRED', 'Un compte d’entreprise est requis.');
   return user;
 }
 

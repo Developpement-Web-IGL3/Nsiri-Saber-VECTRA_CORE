@@ -1,0 +1,132 @@
+<section class="page-wrap">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">{{ 'RÉSEAU INTERNATIONAL' | t }}</p>
+      <h1>{{ 'Marchés & pays' | t }}</h1>
+      <p class="page-subtitle">
+        {{ 'Pilotez l’empreinte logistique et les paramètres économiques de chaque zone.' | t }}
+      </p>
+    </div>
+    @if (canManage()) {
+      <a class="button button-primary" routerLink="/pays/nouveau"
+        ><span class="plus">+</span> {{ 'Ajouter un pays' | t }}</a
+      >
+    }
+  </header>
+  <div class="summary-strip">
+    <div>
+      <strong>{{ countries().length }}</strong><span>{{ 'Marchés connectés' | t }}</span>
+    </div>
+    <div>
+      <strong>{{ warehousesCount() }}</strong><span>{{ 'Entrepôts actifs' | t }}</span>
+    </div>
+    <div>
+      <strong>{{ averageDuty() | number: '1.1-1' : i18n.locale() }}%</strong
+      ><span>{{ 'Taux douanier moyen' | t }}</span>
+    </div>
+    <div class="summary-note">
+      <span class="summary-note-icon">◎</span
+      ><span
+        ><strong>{{ 'Couverture multi-zone' | t }}</strong
+        ><small>{{ 'Indicateurs calculés depuis les données de l’API' | t }}</small></span
+      >
+    </div>
+  </div>
+  @if (error()) {
+    <div class="callout callout-error" role="alert">
+      {{ error() | t }}
+      <button class="button button-secondary" type="button" (click)="load()">
+        {{ 'Réessayer' | t }}
+      </button>
+    </div>
+  }
+  @if (success()) {
+    <div class="callout callout-success" role="status">{{ success() | t }}</div>
+  }
+  <div class="filter-bar">
+    <label class="search-field"
+      ><span aria-hidden="true">⌕</span
+      ><input
+        type="search"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+        [placeholder]="'Nom, ISO ou responsable' | t"
+        [attr.aria-label]="'Rechercher un pays' | t" /></label
+    ><span class="record-count">{{ filteredCountries().length }} {{ 'marchés' | t }}</span>
+  </div>
+  @if (loading()) {
+    <div class="loading-panel">
+      <span class="spinner"></span>{{ 'Chargement des marchés…' | t }}
+    </div>
+  }
+  <div class="country-grid">
+    @for (country of filteredCountries(); track country.id) {
+      <article class="country-card">
+        <header class="country-card-head">
+          <span class="country-monogram">{{ country.codeIso }}</span><a
+            class="text-link"
+            [routerLink]="['/pays', country.id, 'entrepots']"
+            >{{ 'Explorer' | t }} <span>→</span></a
+          >
+        </header>
+        <h2>{{ country.nomPays }}</h2>
+        <p class="country-director">
+          {{ 'Zone dirigée par' | t }} <strong>{{ country.directeurZone }}</strong>
+        </p>
+        <div class="country-economy">
+          <div>
+            <span>{{ 'Budget infrastructure' | t }}</span><strong>{{
+              country.budgetInfrastructure | number: '1.0-0' : i18n.locale()
+            }}</strong>
+          </div>
+          <div>
+            <span>{{ 'Taxe douanière' | t }}</span><strong
+              >{{ country.taxeDouanierePourcentage | number: '1.0-2' : i18n.locale() }}%</strong
+            >
+          </div>
+        </div>
+        <footer class="country-card-foot">
+          <span>{{ 'Marché actif' | t }}</span><span class="country-actions"
+            ><a [routerLink]="['/pays', country.id, 'entrepots']"
+              >{{ 'Entrepôts' | t }} <span>↗</span></a
+            >
+            @if (canManage()) {
+              <a class="table-action" [routerLink]="['/pays', country.id, 'modifier']">{{
+                'Modifier' | t
+              }}</a><button
+                class="table-action danger-text"
+                type="button"
+                (click)="remove(country)"
+              >
+                {{ 'Supprimer' | t }}
+              </button>
+            }
+          </span>
+        </footer>
+      </article>
+    } @empty {
+      @if (!loading()) {
+        <div class="empty-panel">
+          <span class="empty-symbol">◎</span>
+          <h2>{{ (query() ? 'Aucun résultat' : 'Aucun marché enregistré') | t }}</h2>
+          <p>
+            {{
+              (query()
+                ? 'Essayez avec un autre nom, code ISO ou responsable.'
+                : 'Ajoutez un pays pour commencer à structurer votre réseau logistique.'
+              ) | t
+            }}
+          </p>
+          @if (canManage() && !query()) {
+            <a class="button button-primary" routerLink="/pays/nouveau">{{
+              'Ajouter le premier pays' | t
+            }}</a>
+          }
+        </div>
+      }
+    }
+  </div>
+  <p class="page-subtitle">
+    {{ 'Les budgets sont affichés dans l’unité monétaire saisie par votre entreprise.' | t }}
+  </p>
+</section>
