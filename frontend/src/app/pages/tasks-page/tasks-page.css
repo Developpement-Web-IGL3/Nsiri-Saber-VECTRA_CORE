@@ -32,7 +32,7 @@
 .task-availability-note {
   margin: 0 20px 18px;
   color: var(--ink-soft);
-  background: #f7f8ff;
+  background: var(--primary-pale);
   font-size: 14px;
 }
 
@@ -68,7 +68,7 @@
 }
 
 .task-field-error {
-  color: #a33e37;
+  color: var(--primary);
   font-size: 13px;
   font-weight: 500;
 }
@@ -186,13 +186,13 @@
 
 .task-priority[data-priority='HIGH'],
 .task-status[data-status='BLOCKED'] {
-  color: #875000;
+  color: var(--primary-hover);
   background: var(--amber-pale);
 }
 
 .task-priority[data-priority='URGENT'],
 .task-overdue {
-  color: #a43e37;
+  color: var(--primary);
   background: var(--red-pale);
 }
 
@@ -202,8 +202,26 @@
 }
 
 .task-status[data-status='DONE'] {
-  color: #0e6555;
+  color: var(--brand-navy);
   background: var(--emerald-pale);
+}
+
+/* Task urgency and completion use the same blue status palette. */
+.task-priority[data-priority='LOW'],
+.task-priority[data-priority='NORMAL'],
+.task-status[data-status='TODO'],
+.task-priority[data-priority='HIGH'],
+.task-status[data-status='BLOCKED'],
+.task-priority[data-priority='URGENT'],
+.task-overdue,
+.task-status[data-status='IN_PROGRESS'],
+.task-status[data-status='DONE'] {
+  color: var(--primary-hover);
+  background: var(--primary-pale);
+}
+.task-required,
+.task-field-error {
+  color: var(--primary-hover);
 }
 
 .task-description-copy {
@@ -242,7 +260,7 @@
 }
 
 .task-date-overdue {
-  color: #a43e37 !important;
+  color: var(--primary) !important;
 }
 
 .task-update {

@@ -12,8 +12,8 @@
   outline: none;
 }
 .search:focus {
-  border-color: #7483dc;
-  box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(37 99 168 / 0.12);
 }
 .search::placeholder {
   color: #8490a2;
@@ -44,7 +44,7 @@
   height: 34px;
   border: 1px solid #e2e7f0;
   border-radius: 7px;
-  color: #4156b2;
+  color: var(--primary);
   background: #f4f5fb;
   font-size: 10px;
   font-weight: 700;
@@ -81,7 +81,7 @@
 }
 .market-card:hover {
   border-color: #cbd3ec;
-  background: #f5f6fc;
+  background: var(--primary-pale);
 }
 .market-info {
   display: grid;

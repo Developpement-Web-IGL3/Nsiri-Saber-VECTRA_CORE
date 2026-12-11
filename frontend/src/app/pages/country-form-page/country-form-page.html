@@ -2,7 +2,6 @@
   <a
     routerLink="/pays"
     class="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-cyan-200"
-<<<<<<< HEAD
     ><span aria-hidden="true">←</span> {{ 'Retour aux pays' | t }}</a
   >
   <header class="mt-6 border-b border-slate-800 pb-6">
@@ -18,22 +17,6 @@
           ? 'Mettez à jour les paramètres et le responsable régional.'
           : 'Renseignez les paramètres douaniers et le responsable de zone.'
         ) | t
-=======
-    ><span aria-hidden="true">←</span> Retour aux pays</a
-  >
-  <header class="mt-6 border-b border-slate-800 pb-6">
-    <p class="text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">
-      CONFIGURATION · TERRITOIRE
-    </p>
-    <h1 class="mt-2 text-3xl font-semibold tracking-tight">
-      {{ editing() ? 'Modifier le pays' : 'Ajouter un pays' }}
-    </h1>
-    <p class="mt-2 text-sm leading-6 text-slate-400">
-      {{
-        editing()
-          ? 'Mettez à jour les paramètres et le responsable régional.'
-          : 'Renseignez les paramètres douaniers et le responsable de zone.'
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       }}
     </p>
   </header>
@@ -41,11 +24,7 @@
     <div
       class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/40 p-10 text-center text-sm text-slate-400"
     >
-<<<<<<< HEAD
       {{ 'Chargement du pays…' | t }}
-=======
-      Chargement du pays…
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
   } @else {
     @if (error()) {
@@ -53,11 +32,7 @@
         class="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
         role="alert"
       >
-<<<<<<< HEAD
         {{ error() | t }}
-=======
-        {{ error() }}
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       </div>
     }
     <form [formGroup]="form" (ngSubmit)="save()" class="mt-6 space-y-6" novalidate>
@@ -68,20 +43,14 @@
             >01</span
           >
           <div>
-<<<<<<< HEAD
             <h2 class="font-semibold">{{ 'Identification' | t }}</h2>
             <p class="text-xs text-slate-500">
               {{ 'Nom du territoire et code international' | t }}
             </p>
-=======
-            <h2 class="font-semibold">Identification</h2>
-            <p class="text-xs text-slate-500">Nom du territoire et code international</p>
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </div>
         </div>
         <div class="grid gap-5 sm:grid-cols-[1fr_10rem]">
           <label class="block text-sm font-medium text-slate-300"
-<<<<<<< HEAD
             >{{ 'Nom du pays' | t
             }}<input
               formControlName="nomPays"
@@ -92,28 +61,14 @@
           <label class="block text-sm font-medium text-slate-300"
             >{{ 'Code ISO' | t
             }}<input
-=======
-            >Nom du pays<input
-              formControlName="nomPays"
-              class="field"
-              placeholder="Ex. Tunisie"
-              maxlength="100"
-          /></label>
-          <label class="block text-sm font-medium text-slate-300"
-            >Code ISO<input
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               formControlName="codeIso"
               class="field font-mono uppercase"
               placeholder="TN"
               maxlength="2"
               autocapitalize="characters"
-<<<<<<< HEAD
             /><span class="mt-1.5 block text-xs text-slate-500">{{
               '2 lettres · ex. TN' | t
             }}</span></label
-=======
-            /><span class="mt-1.5 block text-xs text-slate-500">2 lettres · ex. TN</span></label
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
         </div>
       </section>
@@ -124,23 +79,14 @@
             >02</span
           >
           <div>
-<<<<<<< HEAD
             <h2 class="font-semibold">{{ 'Cadre douanier' | t }}</h2>
             <p class="text-xs text-slate-500">{{ 'Fiscalité et budget d’infrastructure' | t }}</p>
-=======
-            <h2 class="font-semibold">Cadre douanier</h2>
-            <p class="text-xs text-slate-500">Fiscalité et budget d’infrastructure</p>
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </div>
         </div>
         <div class="grid gap-5 sm:grid-cols-2">
           <label class="block text-sm font-medium text-slate-300"
-<<<<<<< HEAD
             >{{ 'Taxe douanière' | t
             }}<input
-=======
-            >Taxe douanière<input
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               formControlName="taxeDouanierePourcentage"
               class="field"
               type="number"
@@ -148,7 +94,6 @@
               max="100"
               step="any"
               placeholder="0"
-<<<<<<< HEAD
             /><span class="mt-1.5 block text-xs text-slate-500">{{
               'Pourcentage, de 0 à 100' | t
             }}</span></label
@@ -156,29 +101,15 @@
           <label class="block text-sm font-medium text-slate-300"
             >{{ 'Budget infrastructure' | t
             }}<input
-=======
-            /><span class="mt-1.5 block text-xs text-slate-500"
-              >Pourcentage, de 0 à 100</span
-            ></label
-          >
-          <label class="block text-sm font-medium text-slate-300"
-            >Budget infrastructure<input
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               formControlName="budgetInfrastructure"
               class="field"
               type="number"
               min="0"
               step="any"
               placeholder="0"
-<<<<<<< HEAD
             /><span class="mt-1.5 block text-xs text-slate-500">{{
               'Montant positif, sans unité imposée' | t
             }}</span></label
-=======
-            /><span class="mt-1.5 block text-xs text-slate-500"
-              >Montant positif, sans unité imposée</span
-            ></label
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
         </div>
       </section>
@@ -189,7 +120,6 @@
             >03</span
           >
           <div>
-<<<<<<< HEAD
             <h2 class="font-semibold">{{ 'Direction de zone' | t }}</h2>
             <p class="text-xs text-slate-500">{{ 'Contact responsable de ce territoire' | t }}</p>
           </div>
@@ -200,22 +130,10 @@
             formControlName="directeurZone"
             class="field"
             [placeholder]="'Nom complet' | t"
-=======
-            <h2 class="font-semibold">Direction de zone</h2>
-            <p class="text-xs text-slate-500">Contact responsable de ce territoire</p>
-          </div>
-        </div>
-        <label class="block text-sm font-medium text-slate-300"
-          >Directeur / directrice de zone<input
-            formControlName="directeurZone"
-            class="field"
-            placeholder="Nom complet"
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             maxlength="120"
         /></label>
       </section>
       <footer class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-800 pt-5">
-<<<<<<< HEAD
         <a
           routerLink="/pays"
           class="rounded-xl px-4 py-2.5 text-sm text-slate-400 hover:text-white"
@@ -226,17 +144,6 @@
               : editing()
                 ? ('Enregistrer les changements' | t)
                 : ('Créer le pays' | t)
-=======
-        <a routerLink="/pays" class="rounded-xl px-4 py-2.5 text-sm text-slate-400 hover:text-white"
-          >Annuler</a
-        ><button type="submit" class="primary" [disabled]="saving()">
-          {{
-            saving()
-              ? 'Enregistrement…'
-              : editing()
-                ? 'Enregistrer les changements'
-                : 'Créer le pays'
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           }}
         </button>
       </footer>

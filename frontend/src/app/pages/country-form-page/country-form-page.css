@@ -13,22 +13,22 @@
   outline: none;
 }
 .field:focus {
-  border-color: #7483dc;
-  box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(37 99 168 / 0.12);
 }
 .field::placeholder {
   color: #8490a2;
 }
 .primary {
   border-radius: 0.75rem;
-  background: #dfe4ff;
+  background: var(--primary-pale);
   padding: 0.78rem 1.1rem;
-  color: #414a83;
+  color: var(--primary-hover);
   font-size: 0.875rem;
   font-weight: 600;
 }
 .primary:hover:not(:disabled) {
-  background: #d2dbff;
+  background: var(--primary-pale);
 }
 .primary:disabled {
   cursor: not-allowed;

@@ -2,32 +2,20 @@
   <a
     [routerLink]="['/pays', warehouse()?.paysId, 'entrepots']"
     class="text-sm text-slate-400 hover:text-cyan-200"
-<<<<<<< HEAD
     >← {{ warehouse()?.pays?.nomPays ?? ('Entrepôts' | t) }}</a
-=======
-    >← {{ warehouse()?.pays?.nomPays ?? 'Entrepôts' }}</a
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   >
   @if (loading()) {
     <div
       class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/40 p-14 text-center text-sm text-slate-400"
     >
-<<<<<<< HEAD
       {{ 'Chargement du site…' | t }}
-=======
-      Chargement du site…
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
   } @else if (error() && !warehouse()) {
     <div
       class="mt-6 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
       role="alert"
     >
-<<<<<<< HEAD
       {{ error() | t }}
-=======
-      {{ error() }}
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     </div>
   } @else if (warehouse(); as site) {
     <header
@@ -40,11 +28,7 @@
         >
         <div>
           <p class="text-xs font-semibold uppercase tracking-[.18em] text-cyan-300">
-<<<<<<< HEAD
             {{ 'SITE · {country}' | t: { country: site.pays.nomPays } }}
-=======
-            SITE · {{ site.pays.nomPays }}
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </p>
           <h1 class="mt-2 text-3xl font-semibold tracking-tight">{{ site.nomEntrepot }}</h1>
           <p class="mt-2 text-slate-400">{{ site.ville }}</p>
@@ -55,21 +39,12 @@
           <a
             [routerLink]="['/pays', site.paysId, 'entrepots', site.id, 'modifier']"
             class="rounded-xl border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:border-cyan-700"
-<<<<<<< HEAD
             >{{ 'Modifier' | t }}</a><button
-=======
-            >Modifier</a
-          ><button
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             type="button"
             class="rounded-xl border border-rose-900/70 px-4 py-2 text-sm font-medium text-rose-300 hover:bg-rose-950/40"
             (click)="archive(site)"
           >
-<<<<<<< HEAD
             {{ 'Archiver' | t }}
-=======
-            Archiver
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </button>
         </div>
       }
@@ -80,11 +55,7 @@
         class="mt-5 rounded-xl border border-emerald-900 bg-emerald-950/50 px-4 py-3 text-sm text-emerald-200"
         role="status"
       >
-<<<<<<< HEAD
         {{ notice() | t }}
-=======
-        {{ notice() }}
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       </div>
     }
     @if (error() && warehouse()) {
@@ -92,22 +63,14 @@
         class="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"
         role="alert"
       >
-<<<<<<< HEAD
         {{ error() | t }}
-=======
-        {{ error() }}
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       </div>
     }
 
     <section class="mt-6 grid gap-4 md:grid-cols-3">
       <article class="panel">
         <p class="text-xs font-semibold uppercase tracking-[.14em] text-slate-500">
-<<<<<<< HEAD
           {{ 'Capacité occupée' | t }}
-=======
-          Capacité occupée
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </p>
         <p class="mt-3 text-3xl font-semibold tabular-nums">
           {{ site.capaciteActuelle }}
@@ -119,7 +82,6 @@
             [style.width.%]="capacityPercent(site)"
           ></div>
         </div>
-<<<<<<< HEAD
         <p class="mt-2 text-xs text-slate-500">
           {{ capacityPercent(site) }}% {{ 'du total configuré' | t }}
         </p>
@@ -127,24 +89,13 @@
       <article class="panel">
         <p class="text-xs font-semibold uppercase tracking-[.14em] text-slate-500">
           {{ 'Responsable du site' | t }}
-=======
-        <p class="mt-2 text-xs text-slate-500">{{ capacityPercent(site) }}% du total configuré</p>
-      </article>
-      <article class="panel">
-        <p class="text-xs font-semibold uppercase tracking-[.14em] text-slate-500">
-          Responsable du site
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </p>
         <p class="mt-3 text-lg font-medium">{{ site.responsableSite }}</p>
         <p class="mt-1 text-sm text-slate-500">{{ site.ville }}, {{ site.pays.nomPays }}</p>
       </article>
       <article class="panel">
         <p class="text-xs font-semibold uppercase tracking-[.14em] text-slate-500">
-<<<<<<< HEAD
           {{ 'Référence géographique' | t }}
-=======
-          Référence géographique
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </p>
         <p class="mt-3 font-mono text-lg font-medium tracking-wider">{{ site.pays.codeIso }}</p>
         <p class="mt-1 text-sm text-slate-500">{{ site.pays.nomPays }}</p>
@@ -153,29 +104,17 @@
     <section class="panel mt-6 flex flex-wrap items-center justify-between gap-4">
       <div>
         <p class="text-xs font-semibold uppercase tracking-[.14em] text-cyan-300">
-<<<<<<< HEAD
           {{ 'MOUVEMENTS DU SITE' | t }}
         </p>
         <h2 class="mt-2 text-lg font-semibold">{{ 'Expéditions entrantes et sortantes' | t }}</h2>
         <p class="mt-1 text-sm text-slate-400">
           {{ 'Consultez les cargaisons associées à cet entrepôt.' | t }}
-=======
-          MOUVEMENTS DU SITE
-        </p>
-        <h2 class="mt-2 text-lg font-semibold">Expéditions entrantes et sortantes</h2>
-        <p class="mt-1 text-sm text-slate-400">
-          Consultez les cargaisons associées à cet entrepôt.
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </p>
       </div>
       <a
         [routerLink]="['/entrepots', site.id, 'expeditions']"
         class="rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-cyan-700"
-<<<<<<< HEAD
         >{{ 'Voir les mouvements' | t }}</a
-=======
-        >Voir les mouvements</a
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       >
     </section>
 
@@ -184,7 +123,6 @@
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p class="text-xs font-semibold uppercase tracking-[.14em] text-cyan-300">
-<<<<<<< HEAD
               {{ 'PÉRIMÈTRE D’ÉQUIPE' | t }}
             </p>
             <h2 class="mt-2 text-xl font-semibold">{{ 'Chefs d’équipe affectés' | t }}</h2>
@@ -203,31 +141,11 @@
           <p class="py-8 text-center text-sm text-slate-400">
             {{ 'Chargement des chefs d’équipe…' | t }}
           </p>
-=======
-              PÉRIMÈTRE D’ÉQUIPE
-            </p>
-            <h2 class="mt-2 text-xl font-semibold">Chefs d’équipe affectés</h2>
-            <p class="mt-1 max-w-2xl text-sm leading-6 text-slate-400">
-              Un chef affecté voit uniquement ses sites. Un chef sans affectation voit tous les
-              sites de l’entreprise.
-            </p>
-          </div>
-          <span class="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-400"
-            >{{ selectedIds().length }} affectation(s)</span
-          >
-        </div>
-        @if (assignmentLoading()) {
-          <p class="py-8 text-center text-sm text-slate-400">Chargement des chefs d’équipe…</p>
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         } @else if (!assignments()?.candidates?.length) {
           <p
             class="mt-5 rounded-xl border border-dashed border-slate-700 px-4 py-7 text-center text-sm text-slate-400"
           >
-<<<<<<< HEAD
             {{ 'Aucun chef d’équipe actif dans votre entreprise.' | t }}
-=======
-            Aucun chef d’équipe actif dans votre entreprise.
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           </p>
         } @else {
           <div class="mt-5 divide-y divide-slate-800 rounded-xl border border-slate-800">
@@ -250,11 +168,7 @@
           </div>
           <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p class="text-xs text-slate-500">
-<<<<<<< HEAD
               {{ 'Les changements s’appliquent immédiatement après enregistrement.' | t }}
-=======
-              Les changements s’appliquent immédiatement après enregistrement.
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             </p>
             <button
               type="button"
@@ -262,13 +176,9 @@
               [disabled]="savingAssignments() || !assignmentsChanged()"
               (click)="saveAssignments()"
             >
-<<<<<<< HEAD
               {{
                 savingAssignments() ? ('Enregistrement…' | t) : ('Enregistrer les affectations' | t)
               }}
-=======
-              {{ savingAssignments() ? 'Enregistrement…' : 'Enregistrer les affectations' }}
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             </button>
           </div>
         }

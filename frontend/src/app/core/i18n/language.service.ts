@@ -91,6 +91,12 @@ const englishTranslations: Record<string, string> = {
   'Créer un mot de passe': 'Create a password',
   'Confirmer le mot de passe': 'Confirm password',
   'Les mots de passe ne correspondent pas.': 'The passwords do not match.',
+  'Ce champ est obligatoire.': 'This field is required.',
+  'Saisissez une adresse e-mail valide.': 'Enter a valid email address.',
+  'Utilisez uniquement des lettres, chiffres, points, tirets ou soulignés.':
+    'Use only letters, numbers, periods, hyphens, or underscores.',
+  'Saisissez au moins {count} caractères.': 'Enter at least {count} characters.',
+  'Saisissez au maximum {count} caractères.': 'Enter no more than {count} characters.',
   'Envoi…': 'Sending…',
   'Envoi en cours': 'Sending',
   'Demander un accès': 'Request access',

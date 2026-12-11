@@ -13,8 +13,8 @@
   outline: none;
 }
 .field:focus {
-  border-color: #7483dc;
-  box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(37 99 168 / 0.12);
 }
 
 .compose-card label {
@@ -77,8 +77,8 @@
   margin-bottom: 8px;
   place-items: center;
   border-radius: 12px;
-  color: #5363b6;
-  background: #f0f2fc;
+  color: var(--primary);
+  background: var(--primary-pale);
   font-size: 22px;
 }
 .mail-empty h2 {
@@ -114,7 +114,7 @@
   letter-spacing: 0.08em;
 }
 .mail-count strong {
-  color: #4f60b5;
+  color: var(--primary);
   font-size: 12px;
 }
 .mail-sidebar > button {
@@ -141,7 +141,7 @@
   font-size: 9px;
 }
 .mail-sidebar > button.active {
-  color: #4153a8;
+  color: var(--primary-hover);
   background: #eef0fc;
   font-weight: 650;
 }
@@ -204,7 +204,7 @@
   height: 34px;
   place-items: center;
   border-radius: 50%;
-  color: #5362ad;
+  color: var(--primary);
   background: #eef0fb;
   font-size: 9px;
   font-weight: 700;
@@ -382,7 +382,7 @@
   cursor: pointer;
 }
 .mail-folder-tabs button[aria-pressed='true'] {
-  color: #4153a8;
+  color: var(--primary-hover);
   background: white;
   box-shadow: 0 1px 4px #1b2b4317;
 }

@@ -43,8 +43,6 @@ export async function register(input: RegisterInput) {
   const passwordHash = await hashPassword(input.password);
   try {
     const user = await prisma.$transaction(async (tx) => {
-      const firstPresident =
-        (await tx.user.count({ where: { companyId: company.id, role: 'PDG' } })) === 0;
       return tx.user.create({
         data: {
           nomComplet: input.nomComplet,
@@ -52,7 +50,7 @@ export async function register(input: RegisterInput) {
           email: input.email,
           passwordHash,
           role: input.role,
-          status: firstPresident && input.role === 'PDG' ? 'ACTIF' : 'EN_ATTENTE',
+          status: input.role === 'PDG' ? 'ACTIF' : 'EN_ATTENTE',
           companyId: company.id,
         },
       });

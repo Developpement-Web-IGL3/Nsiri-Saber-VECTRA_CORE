@@ -14,19 +14,12 @@ import { finalize } from 'rxjs';
 import { DashboardOverview } from '../../core/dashboard/dashboard.models';
 import { DashboardService } from '../../core/dashboard/dashboard.service';
 import { ShipmentStatus } from '../../core/shipments/shipment.models';
-<<<<<<< HEAD
 import { LanguageService } from '../../core/i18n/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-overview-page',
   imports: [DatePipe, DecimalPipe, RouterLink, TranslatePipe],
-=======
-
-@Component({
-  selector: 'app-overview-page',
-  imports: [DatePipe, DecimalPipe, RouterLink],
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './overview-page.html',
   styleUrl: './overview-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,41 +27,24 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 export class OverviewPage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly service = inject(DashboardService);
-<<<<<<< HEAD
   readonly i18n = inject(LanguageService);
-=======
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly overview = signal<DashboardOverview | null>(null);
   readonly loading = signal(true);
   readonly error = signal('');
 
   freshnessLabel(): string {
-<<<<<<< HEAD
     if (this.loading()) return this.i18n.translate('Actualisation…');
     const generatedAt = this.overview()?.generatedAt;
     if (!generatedAt) return this.i18n.translate('Aucune donnée actualisée');
     const timestamp = Date.parse(generatedAt);
     if (!Number.isFinite(timestamp)) return this.i18n.translate('Date d’actualisation inconnue');
     const formatted = new Intl.DateTimeFormat(this.i18n.locale(), {
-=======
-    if (this.loading()) return 'Actualisation en cours…';
-    const generatedAt = this.overview()?.generatedAt;
-    if (!generatedAt) return 'Aucune donnée actualisée';
-    const timestamp = Date.parse(generatedAt);
-    if (!Number.isFinite(timestamp)) return 'Date d’actualisation inconnue';
-    const formatted = new Intl.DateTimeFormat('fr-FR', {
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       dateStyle: 'short',
       timeStyle: 'short',
     }).format(timestamp);
     return this.error()
-<<<<<<< HEAD
       ? this.i18n.translate('Données du {date} · échec de mise à jour', { date: formatted })
       : this.i18n.translate('Données au {date}', { date: formatted });
-=======
-      ? `Données du ${formatted} · échec de mise à jour`
-      : `Données au ${formatted}`;
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   }
   readonly maxStatusCount = computed(() =>
     Math.max(
@@ -109,7 +85,6 @@ export class OverviewPage implements OnInit {
     return max ? Math.round((value / max) * 100) : 0;
   }
   label(status: ShipmentStatus) {
-<<<<<<< HEAD
     return this.i18n.translate(
       {
         EN_PREPARATION: 'En préparation',
@@ -118,13 +93,5 @@ export class OverviewPage implements OnInit {
         LIVRE: 'Livré',
       }[status],
     );
-=======
-    return {
-      EN_PREPARATION: 'En préparation',
-      EN_TRANSIT: 'En transit',
-      DEDOUANEMENT: 'Dédouanement',
-      LIVRE: 'Livré',
-    }[status];
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   }
 }

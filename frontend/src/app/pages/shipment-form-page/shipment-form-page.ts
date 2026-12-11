@@ -11,11 +11,8 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin, of } from 'rxjs';
 import { DirtyFormPage } from '../../core/auth/unsaved-changes.guard';
-<<<<<<< HEAD
 import { LanguageService } from '../../core/i18n/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-=======
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 import { WarehouseService } from '../../core/warehouses/warehouse.service';
 import { Warehouse } from '../../core/warehouses/warehouse.models';
 import { ShipmentInput, ShipmentStatus } from '../../core/shipments/shipment.models';
@@ -23,11 +20,7 @@ import { ShipmentService } from '../../core/shipments/shipment.service';
 
 @Component({
   selector: 'app-shipment-form-page',
-<<<<<<< HEAD
   imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
-=======
-  imports: [ReactiveFormsModule, RouterLink],
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './shipment-form-page.html',
   styleUrl: './shipment-form-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,10 +32,7 @@ export class ShipmentFormPage implements OnInit, DirtyFormPage {
   private readonly service = inject(ShipmentService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-<<<<<<< HEAD
   readonly i18n = inject(LanguageService);
-=======
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly warehouses = signal<Warehouse[]>([]);
   readonly loading = signal(true);
   readonly saving = signal(false);
@@ -91,13 +81,9 @@ export class ShipmentFormPage implements OnInit, DirtyFormPage {
   canLeave() {
     return (
       !this.form.dirty ||
-<<<<<<< HEAD
       window.confirm(
         this.i18n.translate('Vos modifications ne sont pas enregistrées. Quitter cette page ?'),
       )
-=======
-      window.confirm('Vos modifications ne sont pas enregistrées. Quitter cette page ?')
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     );
   }
   save() {

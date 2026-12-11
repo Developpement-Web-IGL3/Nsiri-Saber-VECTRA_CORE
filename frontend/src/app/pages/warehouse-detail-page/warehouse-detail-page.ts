@@ -12,19 +12,12 @@ import { finalize } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { Warehouse, WarehouseAssignments } from '../../core/warehouses/warehouse.models';
 import { WarehouseService } from '../../core/warehouses/warehouse.service';
-<<<<<<< HEAD
 import { LanguageService } from '../../core/i18n/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-warehouse-detail-page',
   imports: [RouterLink, TranslatePipe],
-=======
-
-@Component({
-  selector: 'app-warehouse-detail-page',
-  imports: [RouterLink],
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './warehouse-detail-page.html',
   styleUrl: './warehouse-detail-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,10 +28,7 @@ export class WarehouseDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
-<<<<<<< HEAD
   readonly i18n = inject(LanguageService);
-=======
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly warehouse = signal<Warehouse | null>(null);
   readonly assignments = signal<WarehouseAssignments | null>(null);
   readonly selectedIds = signal<number[]>([]);
@@ -107,11 +97,7 @@ export class WarehouseDetailPage implements OnInit {
         next: (result) => {
           this.savedIds = [...result.userIds];
           this.selectedIds.set(result.userIds);
-<<<<<<< HEAD
           this.notice.set(this.i18n.translate('Les affectations ont été mises à jour.'));
-=======
-          this.notice.set('Les affectations ont été mises à jour.');
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         },
         error: (error: Error) => this.error.set(error.message),
       });
@@ -122,7 +108,6 @@ export class WarehouseDetailPage implements OnInit {
   }
 
   archive(warehouse: Warehouse): void {
-<<<<<<< HEAD
     if (
       !window.confirm(
         this.i18n.translate('Archiver « {name} » ? Le site sera masqué des listes actives.', {
@@ -131,9 +116,6 @@ export class WarehouseDetailPage implements OnInit {
       )
     )
       return;
-=======
-    if (!window.confirm(`Archiver « ${warehouse.nomEntrepot} » ?`)) return;
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
     this.service
       .archive(warehouse.id)
       .pipe(takeUntilDestroyed(this.destroyRef))
