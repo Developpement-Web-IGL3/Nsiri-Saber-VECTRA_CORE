@@ -1,9 +1,6 @@
-<<<<<<< HEAD
 import { registerLocaleData } from '@angular/common';
 import localeEn from '@angular/common/locales/en';
 import localeFr from '@angular/common/locales/fr';
-=======
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
@@ -12,12 +9,9 @@ import { Task, TaskPerson } from '../../core/tasks/task.models';
 import { TaskService } from '../../core/tasks/task.service';
 import { TasksPage } from './tasks-page';
 
-<<<<<<< HEAD
 registerLocaleData(localeEn);
 registerLocaleData(localeFr);
 
-=======
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 const employee: TaskPerson = {
   id: 8,
   nomComplet: 'Employé Exemple',

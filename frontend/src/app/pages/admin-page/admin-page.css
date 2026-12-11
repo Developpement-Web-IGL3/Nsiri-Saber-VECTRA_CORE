@@ -23,19 +23,19 @@
 }
 .field:focus,
 .select:focus {
-  border-color: #7483dc;
-  box-shadow: 0 0 0 3px rgb(83 102 214 / 0.12);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(37 99 168 / 0.12);
 }
 .primary {
   width: 100%;
   border-radius: 0.7rem;
-  background: #dfe4ff;
+  background: var(--primary-pale);
   padding: 0.75rem 1rem;
-  color: #414a83;
+  color: var(--primary-hover);
   font-weight: 600;
 }
 .primary:hover:not(:disabled) {
-  background: #d2dbff;
+  background: var(--primary-pale);
 }
 .primary:disabled {
   cursor: not-allowed;
@@ -55,13 +55,8 @@
   min-height: 74px;
   border-bottom: 1px solid #e2e6ec;
 }
-<<<<<<< HEAD
 .admin-top .brand-artwork {
   width: 240px;
-=======
-.admin-top .brand-mark {
-  color: white;
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 }
 .admin-top-right {
   display: flex;
@@ -76,15 +71,15 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #37a17a;
-  box-shadow: 0 0 0 3px #37a17a20;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-alpha-12);
 }
 .company-active i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #37a17a;
-  box-shadow: 0 0 0 3px #37a17a20;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-alpha-12);
 }
 .admin-user {
   margin-left: 10px;
@@ -144,6 +139,149 @@
 }
 .admin-users-panel {
   min-width: 0;
+}
+
+/* Platform controls use the shared VECTRA brand palette. */
+.admin-page {
+  color: var(--ink);
+  background: var(--paper);
+}
+.admin-top {
+  border-color: var(--line);
+}
+.admin-top-right {
+  color: var(--muted);
+  font-size: 11px;
+}
+.admin-signal {
+  background: var(--brand-sky);
+  box-shadow: 0 0 0 3px var(--sky-alpha-14);
+}
+.admin-user {
+  border-radius: 5px;
+  color: var(--ink-soft);
+  background: var(--primary-pale);
+}
+.admin-heading {
+  padding-block: 38px 27px;
+}
+.admin-heading h1 {
+  color: var(--ink);
+  font-size: clamp(32px, 3.5vw, 46px);
+  letter-spacing: -0.055em;
+}
+.admin-heading p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 14px;
+}
+.admin-stat,
+.admin-page .panel {
+  border-color: var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #17212b08;
+}
+.admin-stat span,
+.company-metrics small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.admin-stat strong {
+  color: var(--brand-navy);
+  font-size: 30px;
+}
+.admin-page .field,
+.admin-page .select {
+  border-color: var(--line-strong);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--surface);
+}
+.admin-page .field:focus,
+.admin-page .select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-alpha-11);
+}
+.admin-page .primary {
+  border-radius: 5px;
+  color: var(--surface);
+  background: var(--brand-navy);
+}
+.admin-page .primary:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--brand-sky);
+}
+.admin-table th {
+  color: var(--muted);
+  background: var(--paper);
+}
+.admin-table tr {
+  border-color: var(--line);
+}
+.account-status {
+  border-radius: 4px;
+}
+.admin-page {
+  font-size: 14px;
+}
+.admin-page .admin-table {
+  color: #26313c;
+  font-size: 13px;
+}
+.admin-page .admin-table th {
+  color: var(--muted);
+  font-size: 10px;
+  background: var(--paper);
+}
+.admin-page .admin-table td {
+  color: #303a44;
+}
+.admin-page .admin-table td:first-child strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+.admin-page .admin-table td:first-child small {
+  color: var(--muted-light);
+  font-size: 11px;
+}
+.admin-page .admin-table a,
+.admin-page .text-link {
+  color: var(--primary-hover);
+}
+.admin-page .admin-table a:hover,
+.admin-page .text-link:hover {
+  color: #172a3c;
+}
+.admin-page .admin-table select {
+  min-height: 38px;
+  border-color: var(--line-strong);
+  border-radius: 5px;
+  color: #303a44;
+  background: var(--surface);
+}
+.admin-page .admin-table .button,
+.admin-page .admin-table button {
+  border-radius: 5px;
+  color: var(--primary-hover);
+}
+.admin-page .admin-users-panel .panel-heading,
+.admin-page .admin-company-panel .panel-heading {
+  padding: 21px 22px 16px;
+}
+.admin-page .admin-heading .eyebrow {
+  color: #556371;
+}
+.admin-page .language-toggle {
+  border-radius: 5px;
+  color: var(--brand-navy);
+}
+@media (max-width: 760px) {
+  .admin-heading {
+    grid-template-columns: 1fr 1fr;
+  }
+  .admin-heading > div:first-child {
+    grid-column: 1 / -1;
+  }
 }
 .admin-company-panel .panel-heading {
   padding: 18px 20px 14px;
@@ -231,7 +369,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #328164;
+  color: var(--primary-hover);
   font-size: 8px;
 }
 .company-active i {
@@ -373,4 +511,107 @@
   .admin-table select {
     max-width: 100px;
   }
+}
+
+/* Match the platform administration screen to the shared blue product theme. */
+.admin-page.admin-page {
+  color: var(--ink);
+  background: var(--paper);
+}
+.admin-page .admin-top {
+  border-color: var(--line);
+}
+.admin-page .admin-top-right {
+  color: #486b89;
+}
+.admin-page .admin-signal {
+  background: var(--brand-sky-strong);
+  box-shadow: 0 0 0 3px var(--sky-alpha-14);
+}
+.admin-page .admin-user {
+  color: var(--primary-hover);
+  background: var(--primary-pale);
+}
+.admin-page .admin-heading h1 {
+  color: var(--ink);
+}
+.admin-page .admin-heading p:not(.eyebrow) {
+  color: var(--muted);
+}
+.admin-page .admin-stat,
+.admin-page .panel {
+  border-color: var(--line);
+  background: #fff;
+}
+.admin-page .admin-stat span,
+.admin-page .company-metrics small {
+  color: var(--muted);
+}
+.admin-page .admin-stat strong {
+  color: var(--primary);
+}
+.admin-page .field,
+.admin-page .select {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: #fff;
+}
+.admin-page .field:focus,
+.admin-page .select:focus {
+  border-color: var(--brand-sky-strong);
+  box-shadow: 0 0 0 3px var(--sky-alpha-14);
+}
+.admin-page .primary {
+  color: #fff;
+  background: var(--primary);
+}
+.admin-page .primary:hover:not(:disabled) {
+  color: #fff;
+  background: var(--primary-hover);
+}
+.admin-page .admin-table th {
+  color: #476887;
+  background: #f0f6fc;
+}
+.admin-page .admin-table tr {
+  border-color: var(--line);
+}
+.admin-page .admin-table,
+.admin-page .admin-table td {
+  color: var(--ink-soft);
+}
+.admin-page .admin-table td:first-child strong {
+  color: var(--ink);
+}
+.admin-page .admin-table td:first-child small {
+  color: var(--muted);
+}
+.admin-page .admin-table a,
+.admin-page .text-link {
+  color: var(--primary);
+}
+.admin-page .admin-table a:hover,
+.admin-page .text-link:hover {
+  color: var(--primary-hover);
+}
+.admin-page .admin-table select {
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+  background: #fff;
+}
+.admin-page .admin-table .button,
+.admin-page .admin-table button {
+  color: var(--primary);
+}
+.admin-page .admin-heading .eyebrow {
+  color: var(--primary);
+}
+.admin-page .language-toggle {
+  color: var(--primary-hover);
+}
+.admin-page .company-active {
+  color: var(--primary);
+}
+.admin-page .company-active i {
+  background: var(--primary);
 }

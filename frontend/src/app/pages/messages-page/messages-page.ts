@@ -13,21 +13,14 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { Message, MessagePerson, SendMessageInput } from '../../core/messages/message.models';
 import { MessageService } from '../../core/messages/message.service';
-<<<<<<< HEAD
 import { LanguageService } from '../../core/i18n/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-=======
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
 
 type MessageFolder = 'inbox' | 'sent';
 
 @Component({
   selector: 'app-messages-page',
-<<<<<<< HEAD
   imports: [DatePipe, ReactiveFormsModule, TranslatePipe],
-=======
-  imports: [DatePipe, ReactiveFormsModule],
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './messages-page.html',
   styleUrl: './messages-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,10 +29,7 @@ export class MessagesPage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly service = inject(MessageService);
-<<<<<<< HEAD
   readonly i18n = inject(LanguageService);
-=======
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly folder = signal<MessageFolder>('inbox');
   readonly inboxMessages = signal<Message[]>([]);
   readonly sentMessages = signal<Message[]>([]);
@@ -156,15 +146,11 @@ export class MessagesPage implements OnInit {
       .subscribe({
         next: (message) => {
           this.closeComposer();
-<<<<<<< HEAD
           this.notice.set(
             this.i18n.translate('Message envoyé à {name}.', {
               name: message.recipient.nomComplet,
             }),
           );
-=======
-          this.notice.set(`Message envoyé à ${message.recipient.nomComplet}.`);
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           this.loadFolder('sent');
         },
         error: (error: Error) => this.error.set(error.message),

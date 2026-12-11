@@ -1,6 +1,5 @@
 <main class="login-page">
   @if (error()) {
-<<<<<<< HEAD
     <p class="auth-error" role="alert">{{ error() | t }}</p>
   }
   <section class="login-panel">
@@ -46,30 +45,6 @@
         }}
       </p>
       <div class="auth-tabs" role="tablist" [attr.aria-label]="'Connexion ou inscription' | t">
-=======
-    <p class="auth-error" role="alert">{{ error() }}</p>
-  }
-  <section class="login-panel">
-    <a class="brand login-brand" href="/login"
-      ><span class="brand-mark">V</span
-      ><span><strong>VECTRA</strong><small>CORE · LOGISTICS OS</small></span></a
-    >
-    <div class="login-content" [class.registering]="registering()">
-      <p class="eyebrow">
-        {{ registering() ? 'REJOINDRE UNE ORGANISATION' : 'VOTRE RÉSEAU, EN TEMPS RÉEL' }}
-      </p>
-      <h1>
-        {{ registering() ? 'Un même cap. Toute votre équipe.' : 'Le mouvement en perspective.' }}
-      </h1>
-      <p class="login-intro">
-        {{
-          registering()
-            ? 'Créez votre identité professionnelle et demandez l’accès à votre entreprise.'
-            : 'Opérations, ressources et échanges de votre entreprise dans un seul espace.'
-        }}
-      </p>
-      <div class="auth-tabs" role="tablist" aria-label="Connexion ou inscription">
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         <button
           type="button"
           role="tab"
@@ -77,11 +52,7 @@
           [class.selected]="!registering()"
           (click)="setMode(false)"
         >
-<<<<<<< HEAD
           {{ 'Connexion' | t }}
-=======
-          Connexion
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </button>
         <button
           type="button"
@@ -90,11 +61,7 @@
           [class.selected]="registering()"
           (click)="setMode(true)"
         >
-<<<<<<< HEAD
           {{ 'Créer un compte' | t }}
-=======
-          Créer un compte
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         </button>
       </div>
       @if (!registering()) {
@@ -104,55 +71,33 @@
           class="login-form"
           [attr.aria-busy]="loading()"
         >
-<<<<<<< HEAD
           <label for="identifier">{{ 'Nom d’utilisateur ou e-mail' | t }}</label>
-=======
-          <label for="identifier">Nom d’utilisateur ou e-mail</label>
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <input
             id="identifier"
             formControlName="identifier"
             autocomplete="username"
-<<<<<<< HEAD
             [placeholder]="'admin ou nom@entreprise.com' | t"
             required
           />
           <label for="login-password">{{ 'Mot de passe' | t }}</label>
-=======
-            placeholder="admin ou nom@entreprise.com"
-            required
-          />
-          <label for="login-password">Mot de passe</label>
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <div class="password-field">
             <input
               id="login-password"
               [type]="showPassword() ? 'text' : 'password'"
               formControlName="password"
               autocomplete="current-password"
-<<<<<<< HEAD
               [placeholder]="'Votre mot de passe' | t"
-=======
-              placeholder="Votre mot de passe"
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               required
             /><button
               type="button"
               (click)="showPassword.update((v) => !v)"
               [attr.aria-label]="
-<<<<<<< HEAD
                 i18n.translate(
                   showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
                 )
               "
             >
               {{ (showPassword() ? 'Masquer' : 'Afficher') | t }}
-=======
-                showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
-              "
-            >
-              {{ showPassword() ? 'Masquer' : 'Afficher' }}
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             </button>
           </div>
           <button
@@ -160,7 +105,6 @@
             type="submit"
             [disabled]="loginForm.invalid || loading()"
           >
-<<<<<<< HEAD
             <span>{{ (loading() ? 'Connexion…' : 'Entrer dans mon espace') | t }}</span>
             @if (loading()) {
               <span
@@ -168,11 +112,6 @@
                 role="status"
                 [attr.aria-label]="'Connexion en cours' | t"
               ></span>
-=======
-            <span>{{ loading() ? 'Connexion…' : 'Entrer dans mon espace' }}</span>
-            @if (loading()) {
-              <span class="login-spinner" role="status" aria-label="Connexion en cours"></span>
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             } @else {
               <span aria-hidden="true">→</span>
             }
@@ -181,19 +120,11 @@
         <div class="demo-note">
           <span class="demo-dot"></span
           ><span
-<<<<<<< HEAD
             ><strong>{{ 'Compte administrateur local' | t }}</strong
             ><small>{{
               'Utilisez le compte système créé par seed et les identifiants configurés dans le fichier .env local.'
                 | t
             }}</small></span
-=======
-            ><strong>Compte administrateur local</strong
-            ><small
-              >Utilisez le compte système créé par seed et les identifiants configurés dans le
-              fichier .env local.</small
-            ></span
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           >
         </div>
       } @else if (registered()) {
@@ -201,7 +132,6 @@
           <div class="registration-success" role="status">
             <span aria-hidden="true">✓</span>
             <div>
-<<<<<<< HEAD
               <strong>{{ 'Compte PDG actif' | t }}</strong>
               <p>
                 {{
@@ -212,20 +142,12 @@
               <button type="button" class="text-link" (click)="setMode(false)">
                 {{ 'Se connecter' | t }}
               </button>
-=======
-              <strong>Compte PDG actif</strong>
-              <p>
-                Le premier PDG de l’entreprise peut se connecter sans attendre une autorisation.
-              </p>
-              <button type="button" class="text-link" (click)="setMode(false)">Se connecter</button>
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             </div>
           </div>
         } @else {
           <div class="registration-success" role="status">
             <span aria-hidden="true">✓</span>
             <div>
-<<<<<<< HEAD
               <strong>{{ 'Demande envoyée' | t }}</strong>
               <p>
                 {{
@@ -235,15 +157,6 @@
               </p>
               <button type="button" class="text-link" (click)="setMode(false)">
                 {{ 'Retour à la connexion' | t }}
-=======
-              <strong>Demande envoyée</strong>
-              <p>
-                Le PDG de l’entreprise doit autoriser votre compte. Vous pourrez ensuite vous
-                connecter ici.
-              </p>
-              <button type="button" class="text-link" (click)="setMode(false)">
-                Retour à la connexion
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               </button>
             </div>
           </div>
@@ -253,45 +166,43 @@
           [formGroup]="registerForm"
           (ngSubmit)="submitRegistration()"
           class="login-form register-form"
+          novalidate
           [attr.aria-busy]="loading()"
         >
-<<<<<<< HEAD
           <label for="full-name">{{ 'Nom complet' | t }}</label><input
             id="full-name"
             formControlName="nomComplet"
             autocomplete="name"
+            [class.input-invalid]="registrationFieldError('nomComplet') !== null"
+            [attr.aria-invalid]="registrationFieldError('nomComplet') !== null"
+            [attr.aria-describedby]="
+              registrationFieldError('nomComplet') ? 'full-name-error' : null
+            "
             [placeholder]="'Prénom et nom' | t"
             required
           />
+          @if (registrationFieldError('nomComplet'); as fieldError) {
+            <small id="full-name-error" class="field-error" role="alert">{{
+              fieldError.message | t: fieldError.params
+            }}</small>
+          }
           <label for="username">{{ 'Nom d’utilisateur' | t }}</label><input
             id="username"
             formControlName="username"
             autocomplete="username"
+            [class.input-invalid]="registrationFieldError('username') !== null"
+            [attr.aria-invalid]="registrationFieldError('username') !== null"
+            [attr.aria-describedby]="registrationFieldError('username') ? 'username-error' : null"
             [placeholder]="'prenom.nom' | t"
             required
           />
+          @if (registrationFieldError('username'); as fieldError) {
+            <small id="username-error" class="field-error" role="alert">{{
+              fieldError.message | t: fieldError.params
+            }}</small>
+          }
           <fieldset class="role-options">
             <legend>{{ 'Je rejoins l’entreprise en tant que' | t }}</legend>
-=======
-          <label for="full-name">Nom complet</label
-          ><input
-            id="full-name"
-            formControlName="nomComplet"
-            autocomplete="name"
-            placeholder="Prénom et nom"
-            required
-          />
-          <label for="username">Nom d’utilisateur</label
-          ><input
-            id="username"
-            formControlName="username"
-            autocomplete="username"
-            placeholder="prenom.nom"
-            required
-          />
-          <fieldset class="role-options">
-            <legend>Je rejoins l’entreprise en tant que</legend>
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             <div class="role-choice-grid">
               <label
                 class="role-choice"
@@ -299,14 +210,10 @@
                 ><input type="radio" formControlName="role" value="PDG" /><span
                   class="role-choice-mark"
                   >↗</span
-<<<<<<< HEAD
                 ><span
                   ><strong>{{ 'PDG' | t }}</strong
                   ><small>{{ 'Direction générale' | t }}</small></span
                 ></label
-=======
-                ><span><strong>PDG</strong><small>Direction générale</small></span></label
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               >
               <label
                 class="role-choice"
@@ -314,14 +221,10 @@
                 ><input type="radio" formControlName="role" value="CHEF_EQUIPE" /><span
                   class="role-choice-mark"
                   >⌘</span
-<<<<<<< HEAD
                 ><span
                   ><strong>{{ 'Chef de projet' | t }}</strong
                   ><small>{{ 'Pilotage d’équipe' | t }}</small></span
                 ></label
-=======
-                ><span><strong>Chef de projet</strong><small>Pilotage d’équipe</small></span></label
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
               >
               <label
                 class="role-choice"
@@ -329,7 +232,6 @@
                 ><input type="radio" formControlName="role" value="EMPLOYE" /><span
                   class="role-choice-mark"
                   >○</span
-<<<<<<< HEAD
                 ><span
                   ><strong>{{ 'Employé' | t }}</strong
                   ><small>{{ 'Collaborateur' | t }}</small></span
@@ -338,42 +240,42 @@
             </div>
           </fieldset>
           <label for="register-email">{{ 'E-mail professionnel' | t }}</label><input
-=======
-                ><span><strong>Employé</strong><small>Collaborateur</small></span></label
-              >
-            </div>
-          </fieldset>
-          <label for="register-email">E-mail professionnel</label
-          ><input
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             id="register-email"
             type="email"
             formControlName="email"
             autocomplete="email"
-<<<<<<< HEAD
+            [class.input-invalid]="registrationFieldError('email') !== null"
+            [attr.aria-invalid]="registrationFieldError('email') !== null"
+            [attr.aria-describedby]="
+              registrationFieldError('email') ? 'register-email-error' : null
+            "
             [placeholder]="'nom@entreprise.com' | t"
             required
           />
+          @if (registrationFieldError('email'); as fieldError) {
+            <small id="register-email-error" class="field-error" role="alert">{{
+              fieldError.message | t: fieldError.params
+            }}</small>
+          }
           <label for="company">{{ 'Entreprise' | t }}</label><select
             id="company"
             formControlName="companyId"
+            [class.input-invalid]="registrationFieldError('companyId') !== null"
+            [attr.aria-invalid]="registrationFieldError('companyId') !== null"
+            [attr.aria-describedby]="registrationFieldError('companyId') ? 'company-error' : null"
             required
           >
             <option value="">{{ 'Choisir une entreprise' | t }}</option>
-=======
-            placeholder="nom@entreprise.com"
-            required
-          />
-          <label for="company">Entreprise</label
-          ><select id="company" formControlName="companyId" required>
-            <option value="">Choisir une entreprise</option>
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             @for (company of companies(); track company.id) {
               <option [value]="company.id">{{ company.nom }}</option>
             }
           </select>
+          @if (registrationFieldError('companyId'); as fieldError) {
+            <small id="company-error" class="field-error" role="alert">{{
+              fieldError.message | t: fieldError.params
+            }}</small>
+          }
           @if (!companies().length && !loadingCompanies()) {
-<<<<<<< HEAD
             <small class="field-error">{{
               'Aucune entreprise disponible. Contactez l’administrateur système.' | t
             }}</small>
@@ -381,23 +283,24 @@
           <label for="register-password"
             >{{ 'Mot de passe' | t }}
             <span class="label-hint">{{ '10 caractères minimum' | t }}</span></label
-=======
-            <small class="field-error"
-              >Aucune entreprise disponible. Contactez l’administrateur système.</small
-            >
-          }
-          <label for="register-password"
-            >Mot de passe <span class="label-hint">10 caractères minimum</span></label
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           ><input
             id="register-password"
             type="password"
             formControlName="password"
             autocomplete="new-password"
-<<<<<<< HEAD
+            [class.input-invalid]="registrationFieldError('password') !== null"
+            [attr.aria-invalid]="registrationFieldError('password') !== null"
+            [attr.aria-describedby]="
+              registrationFieldError('password') ? 'register-password-error' : null
+            "
             [placeholder]="'Créer un mot de passe' | t"
             required
           />
+          @if (registrationFieldError('password'); as fieldError) {
+            <small id="register-password-error" class="field-error" role="alert">{{
+              fieldError.message | t: fieldError.params
+            }}</small>
+          }
           <label for="register-confirm-password">{{ 'Confirmer le mot de passe' | t }}</label>
           <input
             id="register-confirm-password"
@@ -405,48 +308,37 @@
             formControlName="confirmPassword"
             autocomplete="new-password"
             [placeholder]="'Confirmer le mot de passe' | t"
-            [attr.aria-invalid]="
-              registerForm.hasError('fieldsMismatch') &&
-              registerForm.controls.confirmPassword.touched
-            "
+            [class.input-invalid]="registrationFieldError('confirmPassword') !== null"
+            [attr.aria-invalid]="registrationFieldError('confirmPassword') !== null"
             [attr.aria-describedby]="
-              registerForm.hasError('fieldsMismatch') &&
-              registerForm.controls.confirmPassword.touched
-                ? 'password-match-error'
-                : null
+              registrationFieldError('confirmPassword') ? 'confirm-password-error' : null
             "
             required
           />
-          @if (
-            registerForm.hasError('fieldsMismatch') && registerForm.controls.confirmPassword.touched
-          ) {
-            <small id="password-match-error" class="field-error" role="alert">
-              {{ 'Les mots de passe ne correspondent pas.' | t }}
-            </small>
+          @if (registrationFieldError('confirmPassword'); as fieldError) {
+            <small id="confirm-password-error" class="field-error" role="alert">{{
+              fieldError.message | t: fieldError.params
+            }}</small>
           }
-=======
-            placeholder="Créer un mot de passe"
-            required
-          />
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           <button
             class="button button-primary login-submit"
             type="submit"
-            [disabled]="registerForm.invalid || loading() || !companies().length"
+            [disabled]="loading() || loadingCompanies() || !companies().length"
           >
-<<<<<<< HEAD
-            <span>{{ (loading() ? 'Envoi…' : 'Demander un accès') | t }}</span>
+            <span>{{
+              (loading()
+                ? 'Envoi…'
+                : registerForm.controls.role.value === 'PDG'
+                  ? 'Créer mon compte'
+                  : 'Demander un accès'
+              ) | t
+            }}</span>
             @if (loading()) {
               <span
                 class="login-spinner"
                 role="status"
                 [attr.aria-label]="'Envoi en cours' | t"
               ></span>
-=======
-            <span>{{ loading() ? 'Envoi…' : 'Demander un accès' }}</span>
-            @if (loading()) {
-              <span class="login-spinner" role="status" aria-label="Envoi en cours"></span>
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
             } @else {
               <span aria-hidden="true">→</span>
             }
@@ -455,7 +347,6 @@
       }
     </div>
     <footer class="login-footer">
-<<<<<<< HEAD
       <span>{{ '© 2026 VECTRA-CORE' | t }}</span><span>{{
         'Un espace privé pour chaque entreprise' | t
       }}</span>
@@ -474,19 +365,6 @@
       role="img"
       [attr.aria-label]="'Réseau de hubs animés' | t"
     >
-=======
-      <span>© 2026 VECTRA-CORE</span><span>Un espace privé pour chaque entreprise</span>
-    </footer>
-  </section>
-  <aside class="login-visual" aria-label="Réseau logistique connecté">
-    <div class="visual-grid"></div>
-    <div class="visual-copy">
-      <span class="eyebrow">PILOTAGE DES OPÉRATIONS LOGISTIQUES</span>
-      <h2>Une chaîne.<br />Une vision.</h2>
-      <p>Les ressources, les opérations et les équipes enfin reliées.</p>
-    </div>
-    <svg class="network-map" viewBox="0 0 760 620" role="img" aria-label="Réseau de hubs animés">
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       <path
         class="route-line route-flow"
         d="M99 412 220 330 353 366 460 250 602 280 674 155M220 330l12-150 151 50 77 20M353 366l34 153 171-39 44-200M460 250l-77-20-30 136"
@@ -504,11 +382,7 @@
       }
     </svg>
     <div class="visual-caption">
-<<<<<<< HEAD
       <span>{{ 'COUVERTURE DU RÉSEAU' | t }}</span><strong>{{ 'EUROPE · MENA · APAC' | t }}</strong
-=======
-      <span>NETWORK COVERAGE</span><strong>EUROPE · MENA · APAC</strong
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
       ><span class="caption-rule"></span><span>VECTRA / 01</span>
     </div>
   </aside>

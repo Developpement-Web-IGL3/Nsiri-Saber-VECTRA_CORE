@@ -15,14 +15,15 @@ import {
 } from './modules/platform/index.js';
 import { resourceRouter } from './modules/resources/index.js';
 import { shipmentRouter } from './modules/shipments/index.js';
-<<<<<<< HEAD
 import { taskRouter } from './modules/tasks/index.js';
->>>>>>> origin/main
 import { teamRouter } from './modules/team/index.js';
 import { warehouseRouter } from './modules/warehouses/index.js';
 
 export const app = express();
 
+// The API sits behind the single Nginx frontend container in Docker Compose.
+// Trust that proxy so rate limiting can read the forwarded client address.
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(helmet());
 app.use(cors({ origin: [env.FRONTEND_ORIGIN, env.SWAGGER_ORIGIN] }));

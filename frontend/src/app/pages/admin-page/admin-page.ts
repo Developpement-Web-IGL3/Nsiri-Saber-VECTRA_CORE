@@ -20,19 +20,12 @@ import {
 } from '../../core/admin/admin.models';
 import { AuthService } from '../../core/auth/auth.service';
 import { UserStatus } from '../../core/auth/auth.models';
-<<<<<<< HEAD
 import { LanguageService } from '../../core/i18n/language.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-admin-page',
   imports: [ReactiveFormsModule, DecimalPipe, TranslatePipe],
-=======
-
-@Component({
-  selector: 'app-admin-page',
-  imports: [ReactiveFormsModule, DecimalPipe],
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   templateUrl: './admin-page.html',
   styleUrl: './admin-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,10 +36,7 @@ export class AdminPage implements OnInit {
   private readonly admin = inject(AdminService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-<<<<<<< HEAD
   readonly i18n = inject(LanguageService);
-=======
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
   readonly companies = signal<AdminCompany[]>([]);
   readonly users = signal<AdminUser[]>([]);
   readonly drafts = signal<Record<number, UserDraft>>({});
@@ -121,11 +111,7 @@ export class AdminPage implements OnInit {
       .subscribe({
         next: (company) => {
           this.companyForm.reset();
-<<<<<<< HEAD
           this.success.set(this.i18n.translate('{name} a été créée.', { name: company.nom }));
-=======
-          this.success.set(`${company.nom} a été créée.`);
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
           this.load();
         },
         error: (error: Error) => this.error.set(error.message),
@@ -153,15 +139,11 @@ export class AdminPage implements OnInit {
             delete remaining[user.id];
             return remaining;
           });
-<<<<<<< HEAD
           this.success.set(
             this.i18n.translate('Le compte de {name} a été mis à jour.', {
               name: updated.nomComplet,
             }),
           );
-=======
-          this.success.set(`Le compte de ${updated.nomComplet} a été mis à jour.`);
->>>>>>> 5341b98dfed5fa84a659a804ca80f712ec303a18
         },
         error: (error: Error) => this.error.set(error.message),
       });
