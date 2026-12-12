@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import { Title } from '@angular/platform-browser';
 import { describe, expect, it, vi } from 'vitest';
 import { AuthService } from './core/auth/auth.service';
 import { App } from './app';
@@ -42,6 +43,8 @@ describe('App navigation', () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/pays');
     await fixture.whenStable();
+
+    expect(TestBed.inject(Title).getTitle()).toBe('Marchés | Vectra Core');
 
     const activeCountryLinks = fixture.nativeElement.querySelectorAll(
       'a[routerLink="/pays"][aria-current="page"]',

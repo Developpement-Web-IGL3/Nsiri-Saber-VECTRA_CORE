@@ -4,6 +4,7 @@ import {
   Component,
   computed,
   DestroyRef,
+  effect,
   ElementRef,
   HostListener,
   ViewChild,
@@ -11,6 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Title } from '@angular/platform-browser';
 import { filter } from 'rxjs';
 import { AuthService } from './core/auth/auth.service';
 import { LanguageService } from './core/i18n/language.service';
@@ -26,6 +28,7 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
 export class App {
   readonly auth = inject(AuthService);
   readonly i18n = inject(LanguageService);
+  private readonly title = inject(Title);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   @ViewChild('sidebar') private sidebar?: ElementRef<HTMLElement>;
@@ -44,6 +47,9 @@ export class App {
   );
 
   constructor() {
+    effect(() => {
+      this.title.setTitle(`${this.i18n.translate(this.currentPage())} | Vectra Core`);
+    });
     this.updateMobileViewport();
     this.router.events
       .pipe(
